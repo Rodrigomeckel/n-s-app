@@ -20,7 +20,7 @@ svg{flex:none}button{font:inherit;cursor:pointer}
 .lg svg{position:absolute;inset:0;width:100%;height:100%;color:var(--wine)}
 .lg h1{margin:0;font:400 44px/1 "Great Vibes",cursive;color:var(--wine);position:relative;top:-6px;white-space:nowrap}
 .av{width:50px;height:50px;border-radius:50%;background:var(--tile);border:2.5px solid #fff;box-shadow:var(--sh);display:grid;place-items:center;color:var(--wine);font-weight:700;position:relative;flex:none}
-.av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center;display:block}
 .av i{position:absolute;right:0;bottom:1px;width:13px;height:13px;border-radius:50%;background:#34c04a;border:2px solid #fff}
 .av.big{width:84px;height:84px;font-size:28px}
 .bell{position:relative;background:none;border:0;color:var(--txt);width:40px;height:44px;padding:0}
@@ -66,7 +66,7 @@ svg{flex:none}button{font:inherit;cursor:pointer}
 .mg .pl{position:absolute;left:10px;top:10px;color:#fff}
 .mem{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#f4c9d3,#f0c0cd);border-radius:26px;padding:14px 16px;margin-top:16px}
 .mem .pol{width:96px;background:#fff;padding:6px 6px 14px;border-radius:4px;transform:rotate(-8deg);box-shadow:var(--sh);flex:none}
-.mem .pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.mem .pol img,.mem .pol video{width:100%;aspect-ratio:1;object-fit:cover;display:block;pointer-events:none}
 .mem h4{margin:0;color:var(--wine);font-size:19px;display:flex;gap:6px;align-items:center}
 .mem p{margin:4px 0 0;color:var(--wine);font-size:14px}
 .mem .btn{width:auto;height:48px;margin:0;padding:0 20px;background:var(--wine);font-size:16px}
@@ -180,7 +180,6 @@ body{padding:0 0 40px 260px}
 .tape{position:absolute;top:-12px;left:50%;width:92px;height:26px;margin-left:-46px;background:rgba(255,255,255,.6);transform:rotate(-3deg);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .cs{height:76px;border-radius:12px;display:grid;place-items:center;font-size:32px}
 @media(min-width:900px){.sh>.pgm{max-width:680px;height:min(88vh,860px);border-radius:30px}.mg2{grid-template-columns:repeat(3,1fr)}}
-<style>
 .agc{background:var(--card);border-radius:26px;padding:14px;box-shadow:var(--sh)}
 .cal2{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
 .cal2>i{font-style:normal;font-size:12px;color:var(--mut);text-align:center;padding:4px 0}
@@ -197,7 +196,6 @@ body{padding:0 0 40px 260px}
 .ei{font-size:26px}.et{flex:1;display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}.et small{color:var(--mut)}
 .bg2{font-size:12px;border-radius:12px;padding:3px 9px;background:var(--tile);color:var(--wine);white-space:nowrap}
 .ag2>div{min-width:0}
-<style>
 .nav button{min-width:0;flex:1;font-size:12px}
 @media(max-width:380px){.nav button{font-size:11px}}
 body.elab{background:linear-gradient(180deg,#f8e8f4,#efe3fb 55%,#f8e8f4)}
@@ -299,6 +297,89 @@ label.tg{display:flex;align-items:center;gap:12px;padding:10px 4px;font-size:15p
 .ela button:disabled{opacity:.5}
 .ela .esec{animation:in .3s both}
 @media (min-width:700px){.ela .enav button{flex-direction:row;justify-content:center;gap:8px;font-size:14px}.ela .ivc{height:200px}}
+
+/* calendário proporcional em qualquer tela */
+.agc{box-sizing:border-box;width:100%;padding:clamp(10px,3.4vw,16px);overflow:hidden}
+.agc .mh{gap:8px}.agc .mh>div{flex:1;min-width:0;font-size:clamp(16px,5vw,19px);line-height:1.2}
+.agc .mh button{flex:none;width:clamp(34px,10.5vw,42px);height:clamp(34px,10.5vw,42px)}
+.cal2{grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(2px,1.2vw,6px);width:100%;box-sizing:border-box}
+.cal2>i{min-width:0;font-size:clamp(10px,3vw,12.5px)}
+.cal2>span{min-width:0}
+.dy{width:100%;min-width:0;min-height:0;height:auto;align-self:start;aspect-ratio:1/1;font-size:clamp(12.5px,3.9vw,16px);border-radius:clamp(9px,3vw,16px);gap:clamp(1px,.7vw,3px)}
+.dts{height:clamp(4px,1.5vw,6px);gap:clamp(2px,.7vw,3px)}.dts u{width:clamp(4px,1.5vw,6px);height:clamp(4px,1.5vw,6px)}
+.dy.sel{transform:scale(1.04)}
+.chips2 .chip{height:clamp(34px,10vw,42px);font-size:clamp(12px,3.5vw,14px);padding:0 clamp(9px,3vw,14px)}
+body{overflow-x:clip}
+/* ajuste da foto de perfil */
+.crp{position:fixed;inset:0;z-index:90;background:rgba(40,8,22,.72);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));animation:in .2s}
+.crp>div{background:#fdeff2;border-radius:28px;padding:20px 18px 14px;width:100%;max-width:380px;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center;max-height:100%;overflow:auto}
+.crp h3{margin:0 0 4px;color:var(--wine);font-size:20px}
+.crp p{margin:0 0 16px;color:var(--mut);font-size:14px;line-height:1.35}
+.crp-v{position:relative;width:min(70vw,300px);aspect-ratio:1/1;margin:0 auto;border-radius:50%;overflow:hidden;background:var(--tile);touch-action:none;cursor:grab;box-shadow:0 0 0 4px #fff,var(--sh);user-select:none;-webkit-user-select:none}
+.crp-v:active{cursor:grabbing}
+.crp-v img{position:absolute;left:0;top:0;max-width:none;max-height:none;transform-origin:0 0;will-change:transform;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.crp-z{display:flex;align-items:center;gap:12px;margin:20px 4px 2px;color:var(--wine);font-size:22px;font-weight:600}
+.crp-z input{flex:1;accent-color:var(--wine);min-width:0}
+.crp-b{display:flex;gap:10px}.crp-b .btn{flex:1;width:auto;font-size:16px;height:48px;padding:0 12px}
+
+/* aba Calendário e fases */
+.ela .enav{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px}.ela .enav::-webkit-scrollbar{display:none}
+.ela .enav button{flex:1 0 62px}
+.ed{width:100%;min-width:0;min-height:0;align-self:start;font-size:clamp(12.5px,3.9vw,16px);border-radius:clamp(9px,3vw,16px)}
+.ed.pf{background:#fbe3cf}.ed.po{background:#e9d5f7}.ed.pl{background:#d6e6f6}
+.ela .ed.fs{transform:scale(1.08);font-weight:800;box-shadow:0 4px 12px rgba(91,42,134,.28);z-index:1}
+.ela .ed.cp.fs{box-shadow:0 4px 12px rgba(224,86,138,.45)}
+.ela .ed.cpp.fs{box-shadow:inset 0 0 0 2px #e0568a,0 4px 12px rgba(91,42,134,.28)}
+.ela .bg3{font-size:22px;font-weight:700;color:var(--wine);margin-top:4px}
+
+/* ===== Visualizador de memórias (lightbox) ===== */
+body.lbo{overflow:hidden}
+#lb{position:fixed;inset:0;height:100dvh;z-index:60;background:#14060c;color:#fff;display:flex;flex-direction:column;overflow:hidden;animation:lbin .28s ease both;-webkit-user-select:none;user-select:none}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+@keyframes lbl{from{opacity:0;transform:translateX(44px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes lbr{from{opacity:0;transform:translateX(-44px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes lbz{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#lb .lbbg{position:absolute;inset:-60px;background:radial-gradient(circle at 30% 20%,#7a1236 0,#2a0a16 55%,#14060c 100%) center/cover;filter:blur(46px) brightness(.55) saturate(1.4);transform:scale(1.15);transition:background-image .4s}
+#lb .lbtop{position:relative;z-index:3;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 10px}
+#lb .lbtop .ct{flex:1;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;opacity:.9}
+#lb .lbb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;display:grid;place-items:center;padding:0;text-decoration:none;transition:background .2s,transform .15s}
+#lb .lbb:hover{background:rgba(255,255,255,.28)}#lb .lbb:active{transform:scale(.9)}
+#lb .lbst{position:relative;z-index:2;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 14px;touch-action:pan-y}
+#lb .lbm{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:20px;box-shadow:0 18px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);background:#000;animation:lbz .35s ease both}
+#lb .lbm.l{animation:lbl .32s ease both}#lb .lbm.r{animation:lbr .32s ease both}
+#lb video.lbm{min-width:min(100%,320px)}
+#lb .lbn{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:48px;height:48px}
+#lb .lbn.p{left:16px}#lb .lbn.n{right:16px}
+@media(hover:none){#lb .lbn{display:none}}
+#lb .lbinfo{position:relative;z-index:3;margin:8px 12px calc(12px + env(safe-area-inset-bottom,0px));padding:14px 16px;border-radius:26px;background:rgba(255,240,244,.14);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.3);width:calc(100% - 24px);max-width:560px;align-self:center}
+#lb .lbcap{font-size:17px;line-height:1.4;margin:0 0 10px;overflow-wrap:anywhere;font-weight:500}
+#lb .lbrow{display:flex;align-items:center;gap:10px}
+#lb .lbav{width:38px;height:38px;border-radius:50%;background:var(--tile);color:var(--wine);display:grid;place-items:center;font-weight:700;overflow:hidden;flex:none;border:2px solid rgba(255,255,255,.7)}
+#lb .lbav{position:relative}#lb .lbav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+#lb .lbwho{flex:1;min-width:0;line-height:1.25}#lb .lbwho b{display:block;font-size:14px;font-weight:600}#lb .lbwho small{display:flex;align-items:center;gap:5px;font-size:12.5px;opacity:.75}
+#lb .lbact{display:flex;gap:8px;flex:none}
+#lb .lbk{height:46px;border-radius:23px;border:0;padding:0 18px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;background:rgba(255,255,255,.18);color:#fff;transition:transform .15s,background .2s}
+#lb .lbk:active{transform:scale(.92)}
+#lb .lbk.on{background:linear-gradient(135deg,#e0568a,#b04a62);box-shadow:0 6px 18px rgba(224,86,138,.45)}
+#lb .lbk.on svg{animation:lbh .45s}
+@keyframes lbh{40%{transform:scale(1.35)}}
+#lb .lbk.ic{width:46px;padding:0;justify-content:center}
+@media(min-width:900px){#lb .lbst{padding:6px 90px}#lb .lbinfo{margin-bottom:22px}}
+
+/* ===== Janela de confirmação ===== */
+#ask{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(40,6,20,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:lbin .2s both}
+#ask .ab{width:100%;max-width:360px;background:#fff6f8;border-radius:30px;padding:26px 22px 20px;text-align:center;box-shadow:0 24px 60px rgba(60,10,30,.4);animation:askin .28s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes askin{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+#ask .ai{width:68px;height:68px;margin:-58px auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e0568a,#b04a62);color:#fff;border:5px solid #fff6f8;box-shadow:0 10px 24px rgba(176,74,98,.4)}
+#ask .ai.dg{background:linear-gradient(135deg,#c23a5a,#7a1236)}
+#ask h3{margin:0 0 8px;font-size:21px;color:#7a1236}
+#ask p{margin:0 0 20px;font-size:15.5px;line-height:1.45;color:#6b4452;overflow-wrap:anywhere}
+#ask .ar{display:flex;gap:10px}
+#ask .ar button{flex:1;height:50px;border-radius:25px;border:0;font-weight:700;font-size:16px;transition:transform .15s}
+#ask .ar button:active{transform:scale(.95)}
+#ask .ar button:focus{outline:0}#ask .ar button:focus-visible{box-shadow:0 0 0 3px rgba(176,74,98,.45)}#ask .ac{background:#f2cbd5;color:#7a1236}
+#ask .ao{background:#b04a62;color:#fff;box-shadow:0 8px 20px rgba(176,74,98,.35)}
+#ask .ao.dg{background:#7a1236;box-shadow:0 8px 20px rgba(122,18,54,.4)}
 </style></head><body>
 <div id="app"></div><div id="sh"></div><nav class="nav" id="nav"></nav>
 <script>
@@ -306,7 +387,7 @@ const SB_URL='https://puypbbcmtwmrvwepfind.supabase.co',SB_KEY='sb_publishable_h
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let U,C,M=[],po=[],ev=[],it=[],lk=[],url={},on=[],tab='home',flt='all',mon='',ord='desc',q='',sq=false,calM=new Date(),pick=null,files=[],mood='😊',rt=0,seen=+localStorage.seen||0;
-const I={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',img:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.7"/><path d="m21 15-5-5L5 21"/>',heart:'<path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/>',cam:'<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',dots:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',book:'<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 9h7M8 13h5"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',bars:'<path d="M5 20v-6M12 20V9M19 20V4" stroke-width="4"/>',dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r=".9"/><circle cx="16" cy="8" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="8" cy="16" r=".9"/><circle cx="16" cy="16" r=".9"/>',pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',play:'<path d="M7 4l13 8-13 8z"/>',star:'<path d="m12 3 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.8 6.1 21l1.2-6.5L2.5 9.9 9.1 9z"/>',chev:'<path d="m9 6 6 6-6 6"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',arr:'<path d="M5 12h14m-6-6 6 6-6 6"/>',sort:'<path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/>',plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',out:'<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/>'};
+const I={down:'<path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',img:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.7"/><path d="m21 15-5-5L5 21"/>',heart:'<path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/>',cam:'<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',dots:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',book:'<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 9h7M8 13h5"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',bars:'<path d="M5 20v-6M12 20V9M19 20V4" stroke-width="4"/>',dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r=".9"/><circle cx="16" cy="8" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="8" cy="16" r=".9"/><circle cx="16" cy="16" r=".9"/>',pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',play:'<path d="M7 4l13 8-13 8z"/>',star:'<path d="m12 3 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.8 6.1 21l1.2-6.5L2.5 9.9 9.1 9z"/>',chev:'<path d="m9 6 6 6-6 6"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',arr:'<path d="M5 12h14m-6-6 6 6-6 6"/>',sort:'<path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/>',plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',out:'<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/>'};
 Object.assign(I,{gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
 bookF:'<path d="M5 3h12a3 3 0 0 1 3 3v12H8a3 3 0 0 0-3 3z" fill="currentColor"/><path d="M9 8h7M9 12h5" stroke="#f2cbd5"/>',
 checkF:'<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m8 12 3 3 5-6" stroke="#f2cbd5" stroke-width="2.4"/>',
@@ -330,7 +411,20 @@ const av=(m,big)=>`<div class="av${big?' big':''}" ${m&&m.id==U.id?'onclick="ava
 const media=(p,full)=>p.media_type=='video'?`<video src="${url[p.media_path]||''}" ${full?'controls':'muted preload="metadata"'} playsinline></video>`:`<img loading="lazy" src="${url[p.media_path]||''}" alt="">`;
 function go(t){if(tab=='ela'&&t!='ela'&&typeof EL!='undefined'&&EL.dirty)eSave();tab=t;render();scrollTo(0,0);if(t=='ela')loadEla()}
 function sheet(h){const m=h.match(/^<h3>([\s\S]*?)<\/h3>/),t=m?m[1]:'',b=m?h.slice(m[0].length):h,e=$('sh');e.innerHTML=`<div class="pgm" onclick="event.stopPropagation()"><div class="ph2"><button class="bk" onclick="close_()" aria-label="Voltar">${ic('chev',22).replace('<svg','<svg style="transform:rotate(180deg)"')}</button><h2>${t}</h2></div><div class="bd">${b}</div></div>`;e.className='sh';e.onclick=close_}
-function close_(){const e=$('sh');e.innerHTML='';e.className='';e.onclick=null}
+function close_(){const lb=$('lb');if(lb){lb.remove();document.body.classList.remove('lbo')}const e=$('sh');e.innerHTML='';e.className='';e.onclick=null}
+
+function askBox(msg,o){o=o||{};return new Promise(res=>{const old=$('ask');if(old)old.remove();
+ const w=(String(msg).match(/^\s*(\S+)/)||[])[1]||'',dg=/^(Excluir|Apagar|Encerrar|Remover)/i.test(w),
+ ok=o.ok||(dg?w.replace(/[^\p{L}]/gu,''):/^Enviar/i.test(w)?'Enviar':'Confirmar'),
+ ti=o.title||(dg?'Tem certeza?':/^Enviar/i.test(w)?'Enviar convite':'Confirmar'),
+ e=document.createElement('div');e.id='ask';
+ e.innerHTML=`<div class="ab" role="alertdialog" aria-modal="true"><div class="ai ${dg?'dg':''}">${ic(dg?'trash':'heart',30,dg?0:1)}</div><h3>${esc(ti)}</h3><p>${esc(msg)}</p><div class="ar"><button class="ac">${dg?'Cancelar':'Agora não'}</button><button class="ao ${dg?'dg':''}">${esc(ok)}</button></div></div>`;
+ document.body.appendChild(e);
+ const done=v=>{document.removeEventListener('keydown',kd,true);e.remove();res(v)},
+ kd=t=>{if(t.key=='Escape'){t.stopImmediatePropagation();t.preventDefault();done(false)}else if(t.key=='Enter'){t.stopImmediatePropagation();t.preventDefault();done(true)}};
+ document.addEventListener('keydown',kd,true);
+ e.querySelector('.ac').onclick=()=>done(false);e.querySelector('.ao').onclick=()=>done(true);
+ e.onclick=t=>{if(t.target===e)done(false)};e.querySelector('.ac').focus()})}
 /* ---------- AUTH ---------- */
 function authUI(){$('nav').style.display='none';$('app').innerHTML=`<div class="pg auth">${logo()}<div class="card"><h3>Nosso espaço particular ❤️</h3><input id="em" placeholder="Nome de usuário" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"><input id="pw" type="password" placeholder="Senha (mínimo 6 caracteres)" onkeydown="if(event.key==='Enter')auth(1)" autocomplete="current-password"><button class="btn" onclick="auth(1)">Entrar</button><button class="btn s" onclick="auth(0)">Criar conta</button></div></div>`}
 const uemail=u=>{const n=u.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9._-]/g,'');return n.length>=3?n+'@gmail.com':''};
@@ -382,11 +476,11 @@ function agPick(ds){agSel=ds;document.querySelectorAll('.dy.sel').forEach(b=>b.c
 function agGo(ds){calM=new Date(+ds.slice(0,4),+ds.slice(5,7)-1,1);agSel=ds;render();agDir=''}
 function agToday(){agDir=calM<new Date()?'r':'l';agGo(today())}
 function agMonth(n){calM=new Date(calM.getFullYear(),calM.getMonth()+n,1);agDir=n>0?'r':'l';agSel=today().slice(0,7)==dsOf(calM.getFullYear(),calM.getMonth(),1).slice(0,7)?today():dsOf(calM.getFullYear(),calM.getMonth(),1);render();agDir=''}
-function evDet(id){const e=ev.find(x=>x.id==id);if(!e)return;sheet(`<h3>${EK[e.kind]||'📌'} ${esc(e.title)}</h3><div class="pr"><b>${new Date(e.date+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</b><br>${e.time?'Às '+e.time.slice(0,5)+' • ':''}${EN[e.kind]||''}<br><small>${cd(e)}${e.kind=='aniversario'?' • repete todo ano':''}</small></div><small style="color:var(--mut)">Criado por ${esc(nm(e.created_by))}</small><button class="btn s" onclick="evForm('${id}')">${ic('edit',20)} Editar</button><button class="btn s" onclick="evDel('${id}');close_()">${ic('trash',20)} Excluir</button>`)}
+function evDet(id){const e=ev.find(x=>x.id==id);if(!e)return;sheet(`<h3>${EK[e.kind]||'📌'} ${esc(e.title)}</h3><div class="pr"><b>${new Date(e.date+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</b><br>${e.time?'Às '+e.time.slice(0,5)+' • ':''}${EN[e.kind]||''}<br><small>${cd(e)}${e.kind=='aniversario'?' • repete todo ano':''}</small></div><small style="color:var(--mut)">Criado por ${esc(nm(e.created_by))}</small><button class="btn s" onclick="evForm('${id}')">${ic('edit',20)} Editar</button><button class="btn s" onclick="evDel('${id}')">${ic('trash',20)} Excluir</button>`)}
 document.addEventListener('touchstart',e=>{tx=e.target.closest&&e.target.closest('.cal2')?e.touches[0].clientX:null},{passive:true});
 document.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>60)agMonth(d<0?1:-1)});
 const MT=(i,l,k)=>`<button class="mt" onclick="tool('${k}')">${ic(i,30)}<span>${l}</span></button>`;
-function mais(){return `<div class="top"><div class="lg2">${logo()}</div></div><div class="sec"><span>💞 Juntos</span></div><div class="mg2">${MT('bookF','Nossa História','hist')}${MT('star','Datas especiais','dat')}${MT('book','Diário','diar')}${MT('mailF','Cartinhas','cart')}${MT('calF','Como foi meu dia?','dia')}${MT('bars','Contador','cont')}</div><div class="sec"><span>🗺️ Planos</span></div><div class="mg2">${MT('checkF','Lista de desejos','wish')}${MT('pinF','Lugares','lug')}${MT('diceF','Sorteador','sort')}</div><div class="sec"><span>🖼️ Memórias</span></div><div class="mg2">${MT('camF','Foto do dia','fdd')}${MT('star','Retrospectiva','retro')}</div><div class="sec"><span>${ic('gear',24)} Perfil e configurações</span></div><div class="card"><div style="display:flex;align-items:center;gap:14px">${av(me(),1)}<div style="flex:1"><label>Seu nome</label><input id="cn" value="${esc(me().name)}"></div></div><label>Início do relacionamento</label><input id="cs" type="date" value="${C.start_date||''}"><button class="btn s" onclick="cfg()">Salvar</button><button class="btn s" onclick="avatarUp()">Alterar minha foto de perfil</button><button class="btn s" onclick="heroUp()">Alterar foto de capa do casal</button><p style="color:var(--mut);font-size:14px">Código de convite: <b style="color:var(--wine)">${C.invite_code}</b></p><button class="btn s" onclick="sb.auth.signOut()">${ic('out',20)} Sair</button></div>`}
+function mais(){return `<div class="top"><div class="lg2">${logo()}</div></div><div class="sec"><span>💞 Juntos</span></div><div class="mg2">${MT('bookF','Nossa História','hist')}${MT('star','Datas especiais','dat')}${MT('book','Diário','diar')}${MT('mailF','Cartinhas','cart')}${MT('calF','Como foi meu dia?','dia')}${MT('bars','Contador','cont')}</div><div class="sec"><span>🗺️ Planos</span></div><div class="mg2">${MT('checkF','Lista de desejos','wish')}${MT('pinF','Lugares','lug')}${MT('diceF','Sorteador','sort')}</div><div class="sec"><span>🖼️ Memórias</span></div><div class="mg2">${MT('camF','Foto do dia','fdd')}${MT('star','Retrospectiva','retro')}</div><div class="sec"><span>🚀 Nosso futuro</span></div><div class="card"><a class="btn" href="https://rodrigomeckel.github.io/projeto3D/" target="_blank" rel="noopener" style="text-decoration:none;margin:0">Ir para o nosso futuro ${ic('chev',22)}</a></div><div class="sec"><span>${ic('gear',24)} Perfil e configurações</span></div><div class="card"><div style="display:flex;align-items:center;gap:14px">${av(me(),1)}<div style="flex:1"><label>Seu nome</label><input id="cn" value="${esc(me().name)}"></div></div><label>Início do relacionamento</label><input id="cs" type="date" value="${C.start_date||''}"><button class="btn s" onclick="cfg()">Salvar</button><button class="btn s" onclick="avatarUp()">Alterar minha foto de perfil</button><button class="btn s" onclick="avatarAdj()">Ajustar enquadramento da foto</button><button class="btn s" onclick="heroUp()">Alterar foto de capa do casal</button><p style="color:var(--mut);font-size:14px">Código de convite: <b style="color:var(--wine)">${C.invite_code}</b></p><button class="btn s" onclick="sb.auth.signOut()">${ic('out',20)} Sair</button></div>`}
 function render(){if(!C)return;document.body.classList.toggle('elab',tab=='ela');$('app').innerHTML=`<div class="pg ${tab=='nos'||tab=='mais'?'nw':''}">${{home,mem,nos,ag,mais,ela}[tab]()}</div>`;$('nav').style.display='flex';$('nav').innerHTML='<div class="nl">Entre Nós</div>'+[['home','home','Início'],['mem','img','Memórias'],['nos','heart','Nós'],['ag','cal','Agenda'],['ela','flower','Ela'],['mais','gear','Mais']].map(n=>`<button class="${tab==n[0]?'on':''}" onclick="go('${n[0]}')">${ic(n[1],28,tab==n[0]&&n[0]=='home')}${n[2]}</button>`).join('')}
 /* ---------- AÇÕES ---------- */
 function bell(){const n=news();sheet(`<h3>Notificações</h3>${n.length?n.slice(0,20).map(x=>`<div class="li"><span>${esc(x.t)}</span></div>`).join(''):'<div class="empty">Sem novidades.</div>'}`);seen=Date.now();localStorage.seen=seen;setTimeout(render,50)}
@@ -396,17 +490,71 @@ async function saveStart(){const r=await sb.from('couples').update({start_date:$
 async function cfg(){const a=await sb.from('profiles').update({name:$('cn').value.trim()||'Amor'}).eq('id',U.id),b=await sb.from('couples').update({start_date:$('cs').value||null}).eq('id',C.id);if(a.error||b.error)return T((a.error||b.error).message);T('Salvo ❤️');load()}
 const rs=(f,mx)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(Error('Imagem inválida')),'image/jpeg',.82)};i.onerror=()=>no(Error('Imagem inválida'));i.src=URL.createObjectURL(f)});
 function upl(cb){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{if(!i.files[0])return;try{await cb(i.files[0])}catch(e){T('Erro: '+(e.message||e))}};i.click()}
-const avatarUp=()=>upl(async f=>{const p=C.id+'/avatar-'+U.id+'.jpg',r=await sb.storage.from('media').upload(p,await rs(f,400),{contentType:'image/jpeg',upsert:true});if(r.error)throw r.error;await sb.from('profiles').update({avatar_path:p}).eq('id',U.id);delete url[p];await load()});
+function avCrop(file){return new Promise((ok,no)=>{
+const u=URL.createObjectURL(file),im=new Image();
+im.onerror=()=>{URL.revokeObjectURL(u);no(Error('Imagem inválida'))};
+im.onload=()=>{
+const w=im.naturalWidth,h=im.naturalHeight,el=document.createElement('div');
+el.className='crp';
+el.innerHTML='<div><h3>Ajustar foto de perfil</h3><p>Arraste para posicionar e use o zoom para enquadrar dentro do círculo.</p><div class="crp-v" id="crv"></div><div class="crp-z"><span aria-hidden="true">−</span><input type="range" id="crz" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><span aria-hidden="true">+</span></div><div class="crp-b"><button class="btn s" id="crx">Cancelar</button><button class="btn" id="crs">Salvar foto</button></div></div>';
+document.body.appendChild(el);
+const v=el.querySelector('#crv'),z=el.querySelector('#crz');
+im.draggable=false;v.appendChild(im);
+let V=v.clientWidth,zm=1,x=0,y=0;
+const base=()=>V/Math.min(w,h);
+const draw=()=>{const s=base()*zm,mx=Math.max(0,(w*s-V)/2),my=Math.max(0,(h*s-V)/2);x=Math.min(mx,Math.max(-mx,x));y=Math.min(my,Math.max(-my,y));im.style.width=w*s+'px';im.style.height=h*s+'px';im.style.transform='translate('+(V/2+x-w*s/2)+'px,'+(V/2+y-h*s/2)+'px)';z.value=zm};
+const setZoom=n=>{n=Math.min(4,Math.max(1,n));const r=n/zm;x*=r;y*=r;zm=n;draw()};
+const P=new Map();let d0=0,z0=1;
+const dist=()=>{const a=[...P.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])};
+v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size==2){d0=dist();z0=zm}};
+v.onpointermove=e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size==1){x+=e.clientX-o[0];y+=e.clientY-o[1];draw()}else if(P.size==2&&d0)setZoom(z0*dist()/d0)};
+const up=e=>{P.delete(e.pointerId);d0=0};v.onpointerup=up;v.onpointercancel=up;
+v.onwheel=e=>{e.preventDefault();setZoom(zm*(e.deltaY<0?1.08:1/1.08))};
+z.oninput=()=>setZoom(+z.value);
+const rz=()=>{const k=v.clientWidth/V;V=v.clientWidth;x*=k;y*=k;draw()};
+addEventListener('resize',rz);
+const end=f=>{removeEventListener('resize',rz);el.remove();URL.revokeObjectURL(u);f()};
+const cancel=()=>end(()=>ok(null));
+el.onclick=e=>{if(e.target===el)cancel()};
+el.querySelector('#crx').onclick=cancel;
+el.querySelector('#crs').onclick=()=>{const O=512,k=O/V,s=base()*zm,c=document.createElement('canvas');c.width=c.height=O;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,O,O);g.drawImage(im,(V/2+x-w*s/2)*k,(V/2+y-h*s/2)*k,w*s*k,h*s*k);c.toBlob(b=>end(()=>b?ok(b):no(Error('Falha ao gerar a imagem'))),'image/jpeg',.9)};
+draw()};
+im.src=u})}
+async function avSave(b){const p=C.id+'/avatar-'+U.id+'.jpg',r=await sb.storage.from('media').upload(p,b,{contentType:'image/jpeg',upsert:true});if(r.error)throw r.error;await sb.from('profiles').update({avatar_path:p}).eq('id',U.id);delete url[p];await load();T('Foto atualizada ❤️')}
+const avatarUp=()=>upl(async f=>{const b=await avCrop(f);if(b)await avSave(b)});
+async function avatarAdj(){try{const m=me(),u=m&&m.avatar_path&&url[m.avatar_path];if(!u){T('Escolha uma foto primeiro');return}const bl=await (await fetch(u)).blob(),b=await avCrop(bl);if(b)await avSave(b)}catch(e){T('Não consegui abrir a foto atual. Escolha a foto novamente.')}}
 const heroUp=()=>upl(async f=>{const p=C.id+'/hero.jpg',r=await sb.storage.from('media').upload(p,await rs(f,1280),{contentType:'image/jpeg',upsert:true});if(r.error)throw r.error;await sb.from('couples').update({hero_path:p}).eq('id',C.id);delete url[p];await load();T('Capa atualizada ❤️')});
 function share(pre){files=[];sheet(`<h3>Compartilhar um momento</h3><label class="drop"><input type="file" multiple accept="image/*,video/*" hidden onchange="addF(this)">${ic('cam',28)}Selecionar fotos ou vídeos</label><div id="pv" class="pvg"></div><textarea id="cap" rows="2" placeholder="Escreva uma legenda...">${esc(pre||'')}</textarea><div class="em">${['❤️','😍','🥰','😘','🌅','✨','🥂'].map(e=>`<button onclick="$('cap').value+='${e}'">${e}</button>`).join('')}</div><button class="btn" id="pb" onclick="pub()">Publicar</button>`)}
 function addF(i){files.push(...i.files);$('pv').innerHTML=files.map(f=>f.type.startsWith('video')?`<video src="${URL.createObjectURL(f)}" muted playsinline></video>`:`<img src="${URL.createObjectURL(f)}" alt="">`).join('')}
 async function pub(){if(!files.length)return T('Escolha uma foto ou vídeo');const b=$('pb'),cap=$('cap').value;b.disabled=true;b.textContent='Enviando...';try{for(const f of files){const v=f.type.startsWith('video');if(v&&f.size>50e6)throw Error('Vídeo acima de 50 MB');const ext=v?(f.name.split('.').pop()||'mp4').toLowerCase():'jpg',p=C.id+'/'+crypto.randomUUID()+'.'+ext;let r=await sb.storage.from('media').upload(p,v?f:await rs(f,1280),{contentType:v?f.type:'image/jpeg'});if(r.error)throw r.error;r=await sb.from('posts').insert({media_path:p,media_type:v?'video':'image',caption:cap});if(r.error)throw r.error}close_();heart();T('Momento publicado ❤️');await load()}catch(e){T('Erro: '+(e.message||e));b.disabled=false;b.textContent='Publicar'}}
-function view(id){const p=po.find(x=>x.id==id);if(!p)return;const l=liked(id);sheet(`<h3>Nossa memória</h3><div class="vw">${media(p,1)}</div><p>${esc(p.caption)}</p><small style="color:var(--mut)">por ${esc(nm(p.author_id))} • ${fdt(p.taken_at)}</small><div style="display:flex;gap:10px"><button class="btn s" onclick="like('${id}',1)">${ic('heart',20,l)} ${l?'Curtido':'Curtir'}</button>${p.author_id==U.id?`<button class="btn s" style="width:60px" onclick="del('${id}')">${ic('trash',20)}</button>`:''}</div>`)}
+let lbList=[],lbIdx=0,lbTx=0,lbTy=0;
+function lbMeta(p){const m=[typeof me==='function'?me():null,typeof other==='function'?other():null].find(x=>x&&x.id==p.author_id),n=nm(p.author_id)||'';return{n,a:m&&m.avatar_path&&url[m.avatar_path]?`<img src="${url[m.avatar_path]}" alt="">`:esc((n||'?')[0].toUpperCase())}}
+function lbActs(p){const l=liked(p.id);return `<button class="lbk ${l?'on':''}" onclick="lbLike()">${ic('heart',22,l)}${l?'Curtido':'Curtir'}</button>${p.author_id==U.id?`<button class="lbk ic" onclick="del('${p.id}')" aria-label="Excluir">${ic('trash',20)}</button>`:''}`}
+function view(id,dir){const p=po.find(x=>x.id==id);if(!p)return;let e=$('lb');
+ if(!e||!lbList.some(x=>x.id==id)){let a=typeof fl==='function'?fl():[];if(!a.some(x=>x.id==id))a=po;lbList=a}
+ lbIdx=lbList.findIndex(x=>x.id==id);
+ if(e&&e.dataset.id==id){const k=e.querySelector('.lbact');if(k)k.innerHTML=lbActs(p);return}
+ const fresh=!e;if(fresh){e=document.createElement('div');e.id='lb';document.body.appendChild(e);document.body.classList.add('lbo');lbBind(e)}
+ e.dataset.id=id;const u=url[p.media_path]||'',v=p.media_type=='video',m=lbMeta(p),cls=fresh?'':(dir>0?' l':dir<0?' r':''),n=lbList.length;
+ const mediaH=v?`<video class="lbm${cls}" src="${u}" controls playsinline autoplay></video>`:`<img class="lbm${cls}" src="${u}" alt="${esc(p.caption)}" draggable="false">`;
+ e.innerHTML=`<div class="lbbg" ${v?'':`style="background-image:url('${u}')"`}></div>
+<div class="lbtop"><button class="lbb" onclick="close_()" aria-label="Fechar">${ic('x',22)}</button><div class="ct">${n>1?(lbIdx+1)+' / '+n:'Nossa memória'}</div><a class="lbb" href="${u}" download target="_blank" rel="noopener" aria-label="Baixar">${ic('down',22)}</a></div>
+<div class="lbst">${n>1?`<button class="lbb lbn p" onclick="lbGo(-1)" aria-label="Anterior" ${lbIdx==0?'style="visibility:hidden"':''}>${ic('chev',24).replace('<svg','<svg style="transform:rotate(180deg)"')}</button><button class="lbb lbn n" onclick="lbGo(1)" aria-label="Próxima" ${lbIdx==n-1?'style="visibility:hidden"':''}>${ic('chev',24)}</button>`:''}${mediaH}</div>
+<div class="lbinfo">${p.caption?`<p class="lbcap">${esc(p.caption)}</p>`:''}<div class="lbrow"><div class="lbav">${m.a}</div><div class="lbwho"><b>${esc(m.n)}</b><small>${ic('cal',14)}${fdt(p.taken_at)}${v?' • vídeo':''}</small></div><div class="lbact">${lbActs(p)}</div></div></div>`;
+ const vd=e.querySelector('video');if(vd){const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{})}}
+function lbGo(d){const k=lbIdx+d;if(k<0||k>=lbList.length)return;view(lbList[k].id,d)}
+function lbLike(){const e=$('lb');if(e)like(e.dataset.id,1)}
+function lbBind(e){
+ e.addEventListener('touchstart',t=>{if(t.touches.length!=1)return;lbTx=t.touches[0].clientX;lbTy=t.touches[0].clientY},{passive:true});
+ e.addEventListener('touchend',t=>{const c=t.changedTouches[0],dx=c.clientX-lbTx,dy=c.clientY-lbTy;if(t.target.closest('.lbinfo,.lbtop,video'))return;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3)lbGo(dx<0?1:-1);else if(dy>110&&Math.abs(dy)>Math.abs(dx)*1.3)close_()},{passive:true});
+ e.addEventListener('dblclick',t=>{if(t.target.tagName!='IMG')return;const id=e.dataset.id;if(!liked(id))like(id,1);else heart()});
+ e.addEventListener('click',t=>{if(t.target.classList.contains('lbst'))close_()})}
+if(!window._lbk){window._lbk=1;document.addEventListener('keydown',t=>{if(!$('lb'))return;if(t.key=='Escape')close_();else if(t.key=='ArrowRight')lbGo(1);else if(t.key=='ArrowLeft')lbGo(-1)})}
 async function like(id,keep){const h=lk.find(l=>l.post_id==id&&l.user_id==U.id);try{if(h){lk=lk.filter(l=>l!==h);const r=await sb.from('post_likes').delete().match({post_id:id,user_id:U.id});if(r.error)throw r.error}else{lk.push({post_id:id,user_id:U.id});heart();const r=await sb.from('post_likes').insert({post_id:id});if(r.error)throw r.error}}catch(e){T('Erro: '+e.message);lk=(await sb.from('post_likes').select('*')).data||[]}render();if(keep)view(id)}
-async function del(id){if(!confirm('Excluir esta memória?'))return;const p=po.find(x=>x.id==id);await sb.storage.from('media').remove([p.media_path]);const r=await sb.from('posts').delete().eq('id',id);if(r.error)return T(r.error.message);close_();load()}
+async function del(id){if(!await askBox('Excluir esta memória?'))return;const p=po.find(x=>x.id==id);await sb.storage.from('media').remove([p.media_path]);const r=await sb.from('posts').delete().eq('id',id);if(r.error)return T(r.error.message);close_();load()}
 function evForm(id,d){const e=ev.find(x=>x.id==id)||{kind:'encontro',title:'',date:d||'',time:''};sheet(`<h3>${id?'Editar':'Novo'} evento</h3><select id="ek">${Object.keys(EN).map(k=>`<option value="${k}" ${k==e.kind?'selected':''}>${EK[k]} ${EN[k]}</option>`).join('')}</select><small style="color:var(--mut)">🎂 Aniversários se repetem todo ano.</small><input id="et" placeholder="Nome do compromisso" value="${esc(e.title)}"><input type="date" id="ed" value="${e.date}"><input type="time" id="eh" value="${(e.time||'').slice(0,5)}"><button class="btn" onclick="evSave('${id||''}')">Salvar</button>`)}
 async function evSave(id){const o={kind:$('ek').value,title:$('et').value.trim(),date:$('ed').value,time:$('eh').value||null};if(!o.title||!o.date)return T('Preencha nome e data');const r=id?await sb.from('events').update(o).eq('id',id):await sb.from('events').insert(o);if(r.error)return T(r.error.message);close_();agSel=o.date;calM=new Date(+o.date.slice(0,4),+o.date.slice(5,7)-1,1);heart();await load()}
-async function evDel(id){if(!confirm('Excluir evento?'))return;const r=await sb.from('events').delete().eq('id',id);if(r.error)return T(r.error.message);load()}
+async function evDel(id){if(!await askBox('Excluir evento?'))return;close_();const r=await sb.from('events').delete().eq('id',id);if(r.error)return T(r.error.message);load()}
 const K={hist:['Nossa História','Escreva um capítulo da nossa história...'],wish:['Lista de Desejos','Adicionar desejo...',1],cart:['Cartinhas','Escreva uma cartinha...'],dia:['Como foi meu dia?','Conte como foi seu dia...'],lug:['Lugares','Adicionar lugar...',1],dat:['Datas especiais','Descrição da data...'],diar:['Diário compartilhado','Escreva no diário...']};
 const jp=s=>{try{return JSON.parse(s)||{}}catch(e){return{}}};
 const reopen=k=>k=='cart'?cartList():k=='lug'?lugList():lst(k);
@@ -452,7 +600,7 @@ else row=x=>`<div class="li"><span>${esc(x.content)}<br><small>${by(x)} • ${dt
 sheet(`<h3>${t[0]}</h3>${top}${a.length?a.map(row).join(''):`<div class="empty big">${e[0]}<br>${e[1]}</div>`}<div class="cb">${k=='dia'?`<div class="em">${MO.map(m=>`<button class="${m==mood?'on':''}" onclick="mood='${m}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${m}</button>`).join('')}</div>`:''}${k=='dat'?'<input type="date" id="ex">':''}<div class="cr"><textarea id="lt" rows="2" placeholder="${t[1]}">${esc(window.pf||'')}</textarea><button class="send" onclick="iadd('${k}')">${ic('arr',24)}</button></div></div>`);window.pf=''}
 async function iadd(k){const v=$('lt').value.trim();if(!v)return T('Escreva algo');const r=await sb.from('items').insert({kind:k,content:v,extra:k=='dia'?mood:k=='dat'?($('ex').value||null):null});if(r.error)return T(r.error.message);await loadIt();reopen(k)}
 async function itog(id,k){const x=it.find(i=>i.id==id),r=await sb.from('items').update({done:!x.done}).eq('id',id);if(r.error)return T(r.error.message);if(!x.done)heart();await loadIt();reopen(k)}
-async function idel(id,k){const x=it.find(i=>i.id==id),m=x?jp(x.extra):{};if(m.p)await sb.storage.from('media').remove([m.p]);const r=await sb.from('items').delete().eq('id',id);if(r.error)return T(r.error.message);await loadIt();reopen(k)}
+async function idel(id,k){const MS={wish:'Excluir este desejo?',lug:'Excluir este lugar?',hist:'Excluir este capítulo da nossa história?',cart:'Excluir esta cartinha?',diar:'Excluir esta anotação do diário?',dia:'Excluir este registro?'};if(!await askBox(MS[k]||'Excluir este item?'))return;const x=it.find(i=>i.id==id),m=x?jp(x.extra):{};if(m.p)await sb.storage.from('media').remove([m.p]);const r=await sb.from('items').delete().eq('id',id);if(r.error)return T(r.error.message);await loadIt();reopen(k)}
 function retro(){const m=today().slice(0,7),ps=po.filter(p=>p.taken_at.slice(0,7)==m&&p.media_type=='image');sheet(`<h3>⭐ Nossa retrospectiva</h3><div class="stat"><div><b>${po.filter(p=>p.taken_at.slice(0,7)==m).length}</b>📷 Fotos e vídeos no mês</div><div><b>${it.filter(i=>['hist','dia','diar'].includes(i.kind)&&i.created_at.slice(0,7)==m).length}</b>💬 Momentos registrados</div><div><b>${it.filter(i=>i.kind=='lug'&&i.done).length}</b>📍 Lugares visitados</div><div><b>${it.filter(i=>i.kind=='wish'&&i.done).length}</b>✅ Atividades concluídas</div></div>${ps.length?`<h4 class="h4">Fotos do mês</h4><div class="pvg" style="grid-template-columns:1fr 1fr">${ps.slice(0,4).map(p=>`<img src="${url[p.media_path]||''}" alt="">`).join('')}</div>`:''}`)}
 /* ---------- INÍCIO ---------- */
 window.addEventListener('offline',()=>T('Você está offline'));
@@ -482,7 +630,7 @@ const ACT=['Nenhuma','Caminhada','Corrida','Musculação','Yoga/Pilates','Dança
 const ASYM={cramps:'Cólicas',bloating:'Inchaço',breast:'Sensibilidade nos seios',nausea:'Náuseas',headache:'Dor de cabeça',fatigue:'Cansaço',weight:'Mudança de peso',acne:'Acne',hair:'Queda de cabelo',hot:'Ondas de calor',sleep:'Alteração no sono',mood:'Mudanças de humor'};
 const KIND={consult:['Consulta','🩺'],exam:['Exame','🧪'],guidance:['Orientação recebida','📋']};
 const IVC={short:['Curto','#f0a35e'],typ:['Típico','#5fbf9a'],long:['Longo','#a65bd0'],vlong:['Muito longo','#7a3f9e']};
-const SECS=[['ov','🌸','Início','01','Visão geral'],['men','🩸','Ciclo','02','Saúde menstrual'],['dia','📝','Diário','03','Diário e bem-estar'],['lib','📚','Aprender','04','Conhecimento e autocuidado'],['cmp','💞','Compartilhar','05','Compartilhamento']];
+const SECS=[['ov','🌸','Início','01','Visão geral'],['fas','📅','Calendário','02','Calendário e fases'],['men','🩸','Ciclo','03','Saúde menstrual'],['dia','📝','Diário','04','Diário e bem-estar'],['lib','📚','Aprender','05','Conhecimento e autocuidado'],['cmp','💞','Compartilhar','06','Compartilhamento']];
 const DISCL='O Entre Nós é uma ferramenta de acompanhamento e não substitui a avaliação de um profissional de saúde. Não faz diagnósticos nem indica a causa de nenhuma alteração.';
 const NOPRED='Não é possível realizar uma previsão confiável com os dados atuais.';
 
@@ -558,8 +706,9 @@ async function loadEla(){try{
   else if(e2)throw e2.error;
   else{EL.v2=1;EL.abs={checks:ac.data,info:ai.data};EL.cons=cn.data}
   if(!EL.adDirty)EL.ad=null;
-  EL.share=sh.data.find(x=>x.owner==U.id)||null;EL.inc=sh.data.find(x=>x.partner==U.id)||null;EL.pv=null;
-  if(EL.inc&&EL.inc.status=='active'){const v=await sb.rpc('cycle_partner_view',{p_day:today()});if(!v.error)EL.pv=v.data}
+  EL.share=sh.data.find(x=>x.owner==U.id)||null;EL.inc=sh.data.find(x=>x.partner==U.id)||null;EL.pv=null;EL.pcal=null;
+  if(EL.inc&&EL.inc.status=='active'){const v=await sb.rpc('cycle_partner_view',{p_day:today()});if(!v.error)EL.pv=v.data;
+    if(EL.pv&&EL.pv.perms&&EL.pv.perms.calendar===true){const pc=await sb.rpc('cycle_partner_calendar');EL.pcal=(!pc.error&&pc.data&&pc.data.enabled)?pc.data:null}}
   if(EL.share&&!EL.pd)EL.pd={...EL.share.perms};
   EL.err='';if(!EL.modeSet){EL.mode=localStorage.elarole||((EL.inc&&!EL.per.length)?'ptn':'me');EL.modeSet=1}
   EL.loaded=1;eRemind()}catch(e){EL.err=isMissing(e)?'MIG':(e.message||String(e));EL.loaded=1}
@@ -568,18 +717,19 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&EL.dirty)e
 setInterval(()=>{if(tab=='ela'&&EL.mode=='ptn'&&!document.hidden)loadEla()},60000);
 
 /* ---------- tela principal ---------- */
-function setSec(s){if(EL.dirty)eSave();EL.sec=s;render();scrollTo(0,0)}
+function setSec(s){if(EL.dirty)eSave();EL.sec=s;render();scrollTo(0,0);eNavCenter()}
+function eNavCenter(){const b=document.querySelector('.ela .enav button.on');if(b&&b.parentNode){const n=b.parentNode;n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2}}
 function setSub(k,v){if(EL.dirty)eSave();EL[k]=v;render()}
 function setMode(m){EL.mode=m;localStorage.elarole=m;render()}
 const seg=(o,cur,k)=>`<div class="seg">${o.map(x=>`<button class="${cur==x[0]?'on':''}" onclick="setSub('${k}','${x[0]}')">${x[1]}</button>`).join('')}</div>`;
-const eHead=(i,sub)=>`<div class="eyb">${SECS[i][3]} · ${SECS[i][4].toUpperCase()}</div>${sub?`<p class="mu esub">${sub}</p>`:''}`;
+const eHead=(k,sub)=>{const t=SECS.find(x=>x[0]==k)||SECS[0];return `<div class="eyb">${t[3]} · ${t[4].toUpperCase()}</div>${sub?`<p class="mu esub">${sub}</p>`:''}`};
 function eNav(){const c=emen(),al=c.has&&(c.tier=='prolonged'||c.tier=='long');return `<div class="enav">${SECS.map(t=>`<button class="${EL.sec==t[0]?'on':''}" onclick="setSec('${t[0]}')"><span>${t[1]}${t[0]=='men'&&al?'<i class="dot"></i>':''}</span>${t[2]}</button>`).join('')}</div>`}
 function ela(){const hd=`<div class="top"><div class="lg2"><div class="lg"><h1 style="font-size:50px;top:0">Ela 🌸</h1></div></div></div>`;if(!EL.loaded)return `<div class="ela">${hd}<div class="empty big">🌸<br>Carregando...</div></div>`;
   if(EL.err=='MIG')return `<div class="ela">${hd}<div class="card eh"><h3>Falta um passo no Supabase</h3><p>Rode, nesta ordem, os arquivos <b>supabase/migrations/002_ela.sql</b> e <b>003_ela_v2.sql</b> no SQL Editor para ativar esta aba. Depois, volte e atualize.</p><button class="btn s" onclick="EL.loaded=0;loadEla();render()">Tentar de novo</button></div></div>`;
   if(EL.err)return `<div class="ela">${hd}<div class="card eh"><p>Não foi possível carregar: ${esc(EL.err)}</p><button class="btn s" onclick="EL.loaded=0;loadEla();render()">Tentar de novo</button></div></div>`;
   if(!EL.per.length&&!EL.inc&&!localStorage.elarole)return `<div class="ela">${hd}<div class="card eh" style="text-align:center"><div class="big">🌸</div><h3 style="justify-content:center">Como você quer usar esta área?</h3><button class="btn" onclick="setMode('me')">Quero acompanhar meu ciclo</button><button class="btn s" onclick="setMode('ptn')">❤️ Sou o companheiro (quero entender minha parceira)</button><p class="mu">Os dados do ciclo são privados. O companheiro só vê o que ela autorizar.</p></div></div>`;
   const sw=`<div class="tabs"><button class="${EL.mode=='me'?'on':''}" onclick="setMode('me')">🌸 Meu ciclo</button><button class="${EL.mode=='ptn'?'on':''}" onclick="setMode('ptn')">❤️ Entenda seu amor</button></div>`;
-  let body;if(EL.mode=='ptn')body=ePtn();else{const f={ov:eOv,men:eMen,dia:eDiaS,lib:eLibS,cmp:eCmp}[EL.sec]||eOv;body=eNav()+`<div class="esec">${f()}</div><p class="mu disc">${DISCL}</p>`}
+  let body;if(EL.mode=='ptn')body=ePtn();else{const f={ov:eOv,fas:eFas,men:eMen,dia:eDiaS,lib:eLibS,cmp:eCmp}[EL.sec]||eOv;body=eNav()+`<div class="esec">${f()}</div><p class="mu disc">${DISCL}</p>`}
   return `<div class="ela">${hd}${sw}${body}</div>`}
 const v2warn=()=>EL.v2?'':`<div class="alrt a-i"><b>Atualização pendente</b><p>Para usar o acompanhamento de ausência, consultas e observações, rode o arquivo <b>supabase/migrations/003_ela_v2.sql</b> no Supabase. O restante continua funcionando.</p></div>`;
 
@@ -597,7 +747,7 @@ function eRecentSym(){const r=EL.set.remind||{};if(!r.ov_sym)return `<p class="m
 async function eToggleOvSym(v){const rm={...(EL.set.remind||{}),ov_sym:!!v};const r=await sb.from('cycle_settings').upsert({owner:U.id,remind:rm,updated_at:new Date().toISOString()},{onConflict:'owner'});if(r.error)return eerr(r.error);EL.set.remind=rm;render()}
 const upcoming=()=>EL.cons.filter(x=>x.kind!='guidance'&&x.day>=today()).slice(0,3);
 function eOv(){const c=emen(),st=esit(c),nm=((me()||{}).name||'').split(' ')[0],hr=new Date().getHours(),gr=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite',l=EL.logs[today()];
-  let h=eHead(0)+`<div class="card hero3"><h2 class="gr">${gr}${nm?', '+esc(nm):''} 🌸</h2><p class="mu" style="margin:0">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p></div>`+v2warn();
+  let h=eHead('ov')+`<div class="card hero3"><h2 class="gr">${gr}${nm?', '+esc(nm):''} 🌸</h2><p class="mu" style="margin:0">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p></div>`+v2warn();
   h+=EL.rem.map(r=>`<div class="rm" onclick="${r[1]}">${r[0]}</div>`).join('');
   h+=`<div class="card sit s-${st.k}"><small class="mu">Situação do acompanhamento</small><h3 class="sit-t">${st.t}</h3><p class="mu" style="margin:0">${st.s}</p>${c.has?`<div class="kp3"><div><b>${fdt(c.ls)}</b>Última menstruação registrada</div><div><b>${c.inP?'Em andamento':pl(c.days,'dia','dias')}</b>${c.inP?'Registro atual':'desde o registro'+(c.days>=45?' · '+moText(c.days):'')}</div></div>`:''}</div>`;
   h+=eAlert(c,1);
@@ -611,8 +761,62 @@ function eOv(){const c=emen(),st=esit(c),nm=((me()||{}).name||'').split(' ')[0],
   return h}
 const eRelBar=c=>{const r=RELN[c.rel||'none'];return `<div class="rb"><i class="${r[1]>0?'on':''}"></i><i class="${r[1]>1?'on':''}"></i><i class="${r[1]>2?'on':''}"></i><b>${r[0]}</b></div>`};
 
-/* ---------- 02 · saúde menstrual ---------- */
-function eMen(){return eHead(1,'Registros reais, intervalos e acompanhamento da ausência menstrual.')+seg([['cyc','Ciclos'],['cal','Calendário'],['abs','Ausência']],EL.msub,'msub')+v2warn()+({cyc:eCyc,cal:eCal,abs:eAbs}[EL.msub]||eCyc)()}
+
+/* ---------- 02 · calendário e fases (dela e, se ela autorizar, do companheiro) ---------- */
+/* Estimativas só com registros reais e a mesma confiabilidade do resto do app (emen). Nada de ciclo padrão. */
+const PH={m:['Menstrual','🩸','Dias de menstruação.'],f:['Folicular','🌱','Entre o fim da menstruação e a ovulação (estimativa).'],o:['Ovulatória','🌼','Período estimado ao redor da ovulação.'],l:['Lútea','🌙','Depois da ovulação, até a próxima menstruação (estimativa).']};
+function withPer(per,fn){const sp=EL.per,sa=EL.abs;EL.per=per;EL.abs={checks:[],info:null};try{return fn()}finally{EL.per=sp;EL.abs=sa}}
+function fasModel(per,logs){return withPer(per,()=>{
+  const t=today(),c=emen(),m={t,c,plen:null,L:null,win:[],logs:logs||null};
+  const lens=per.filter(x=>x.end_date).map(x=>dd2(x.start_date,x.end_date)+1).filter(n=>n>=1&&n<=15);
+  if(lens.length>=2)m.plen=Math.round(median(lens));
+  if(c.fert)m.L=Math.round(median(c.iv.slice(-6).map(x=>x.l)));
+  if(c.can){for(let k=1;k<=2;k++){const a=dsAdd(c.ls,k*c.lo-2),b=dsAdd(c.ls,k*c.hi+2);if(dd2(a,b)>14)break;m.win.push([a,b])}}
+  m.type=ds=>{const r={};
+    per.forEach(x=>{const e=x.end_date||(dd2(x.start_date,t)<=9?t:x.start_date);if(ds>=x.start_date&&ds<=e)r.per=1});
+    const fl=m.logs&&m.logs[ds]&&m.logs[ds].flow;if(fl&&fl!='none')r.per=1;
+    if(ds>t&&m.win.some(w=>ds>=w[0]&&ds<=w[1]))r.pp=1;
+    if(m.L&&c.has&&ds>=c.ls){const d=dd2(c.ls,ds),k=Math.floor(d/m.L);
+      if(k<=2){const o=d-k*m.L,ovO=m.L-14;
+        let ph;if(r.per)ph='m';else if(k>=1&&m.plen!=null&&o<m.plen){ph='m';if(ds>t)r.pp=1}
+        else ph=o<ovO-1?'f':o<=ovO+1?'o':'l';
+        r.ph=ph;if(o==ovO&&ds>t)r.ov=1;else if(o==ovO&&ds<=t&&k==0)r.ov=1}}
+    return r};
+  return m})}
+function fasMonth(n){const b=EL.fm||(EL.fm=new Date()),t=new Date(b.getFullYear(),b.getMonth()+n,1),now=new Date();
+  if(EL.mode=='ptn'){const d=(t.getFullYear()-now.getFullYear())*12+t.getMonth()-now.getMonth();if(d<-2||d>3)return}
+  EL.fm=t;const y=scrollY;render();scrollTo(0,y)}
+function fasPick(ds){EL.fsel=ds;const y=scrollY;render();scrollTo(0,y)}
+function fasView(m,o){
+  o=o||{};const c=m.c,t=m.t,fm=EL.fm||(EL.fm=new Date()),y=fm.getFullYear(),mo=fm.getMonth(),f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();
+  const sel=EL.fsel||t,who=o.ptn?esc(o.name||'ela'):'você';let h='';
+  /* situação */
+  if(!c.has)h+=`<div class="card sit s-none"><small class="mu">Fase atual</small><h3 class="sit-t">Sem registros ainda</h3><p class="mu" style="margin:0">${o.ptn?'Ainda não há registros suficientes para mostrar fases ou previsões.':'Registre a data da última menstruação. As fases e previsões só aparecem com registros suficientes.'}</p>${o.ptn?'':'<button class="btn" style="margin-bottom:0" onclick="ePForm()">🩸 Registrar menstruação</button>'}</div>`;
+  else{const cur=m.type(t),ph=cur.ph||(c.inP?'m':null);
+    if(ph)h+=`<div class="card sit s-${ph=='m'?'period':'ok'}"><small class="mu">${o.ptn?'Fase estimada de '+who:'Em que fase você está'}</small><h3 class="sit-t">${PH[ph][1]} Fase ${PH[ph][0].toLowerCase()}</h3><p class="mu" style="margin:0">${PH[ph][2]}</p><div class="kp3"><div><b>${c.inP?'Dia '+c.pday:'Dia '+(c.days+1)}</b>${c.inP?'da menstruação':'desde o início da última menstruação'}</div>${m.L?`<div><b>≈ ${m.L} dias</b>duração típica do ciclo nos registros</div>`:''}</div></div>`;
+    else h+=`<div class="card sit s-${c.can?'ok':'none'}"><small class="mu">Fase atual</small><h3 class="sit-t">${c.can?'Fase ainda não estimada':'Sem previsão confiável'}</h3><p class="mu" style="margin:0">${c.can?'Ainda não há registros suficientes para estimar as fases. A previsão da próxima menstruação aparece abaixo e no calendário.':(o.ptn?'Com os registros atuais não é possível estimar fases nem datas.':NOPRED+' '+(c.tier=='ok'||c.inP?relText(c):'Com um período prolongado sem menstruar, o app não estima datas.'))}</p></div>`;
+    if(c.can&&!c.inP){const d0=dd2(t,c.nx0);h+=`<div class="card"><small class="mu">Próxima menstruação (estimativa)</small><div class="bg3">${fd2(c.nx0)} a ${fd2(c.nx1)}</div><p class="mu" style="margin:6px 0 0;font-size:14px">${d0>0?'Faltam cerca de '+pl(d0,'dia','dias')+' para o início da janela.':(o.ptn?'Ela':'Você')+' pode começar a qualquer momento nesta janela.'} Baseada nos últimos ${c.ni} intervalos registrados. Não é uma certeza e pode mudar.</p></div>`}}
+  /* calendário */
+  let g=['D','S','T','Q','Q','S','S'].map(x=>`<i>${x}</i>`).join('');for(let i=0;i<f;i++)g+='<span></span>';
+  for(let d=1;d<=n;d++){const ds=dsOf(y,mo,d),r=m.type(ds),cl=(r.per?' cp':r.pp?' cpp':r.ph&&r.ph!='m'?' p'+r.ph:'')+(r.ov&&!o.ptn&&!r.per?' co':'')+(ds==t?' td':'')+(ds==sel?' fs':'');
+    g+=`<button class="ed${cl}" onclick="fasPick('${ds}')" aria-label="${d}"><span>${d}</span>${m.logs&&m.logs[ds]?'<u></u>':''}</button>`}
+  h+=`<div class="agc" style="margin-top:12px"><div class="mh"><button onclick="fasMonth(-1)" aria-label="Mês anterior">‹</button><div>${fm.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</div><button onclick="fasMonth(1)" aria-label="Próximo mês">›</button></div><div class="cal2">${g}</div>
+    <div class="lgd"><span><i style="background:#e0568a"></i>Menstruação registrada</span>${m.win.length?'<span><i class="dsh"></i>Menstruação estimada</span>':''}${m.L?'<span><i style="background:#fbe3cf"></i>Folicular</span><span><i style="background:#e9d5f7"></i>Ovulatória</span><span><i style="background:#d6e6f6"></i>Lútea</span>'+(o.ptn?'':'<span><i class="ovd"></i>Ovulação (est.)</span>'):''}${m.logs?'<span><u></u>Diário</span>':''}</div></div>`;
+  /* dia selecionado */
+  const r=m.type(sel),lb=new Date(sel+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),ln=[];
+  if(r.per)ln.push('🩸 Menstruação registrada');else if(r.pp){const w=m.win.find(w=>sel>=w[0]&&sel<=w[1]);ln.push('🩸 Dentro da janela estimada da próxima menstruação'+(w?` (${fd2(w[0])} a ${fd2(w[1])})`:''))}
+  if(r.ph&&r.ph!='m'||(r.ph=='m'&&!r.per))ln.push(PH[r.ph][1]+' Fase '+PH[r.ph][0].toLowerCase()+(sel>t?' (estimativa)':''));
+  if(r.ov&&!o.ptn)ln.push('🌼 Ovulação estimada por volta deste dia');
+  h+=`<div class="card" style="margin-top:12px"><b style="text-transform:capitalize">${lb}${sel==t?' · hoje':''}</b>${ln.length?ln.map(x=>`<div class="li"><span>${x}</span></div>`).join(''):'<p class="mu" style="margin:6px 0 0">Sem informações para este dia.</p>'}${!o.ptn&&sel<=t?`<button class="btn s" style="margin-bottom:0" onclick="eOpenDia('${sel}')">📝 Abrir o registro deste dia</button>`:''}</div>`;
+  return h}
+function eFas(){const m=fasModel(EL.per,EL.logs),sh=EL.share,o=other(),on=esc(o?o.name:'ele'),act=sh&&sh.status=='active'&&sh.perms&&sh.perms.calendar===true;
+  return eHead('fas','Em que fase você está e o que esperar nos próximos dias.')+v2warn()+fasView(m,{})+`<div class="pr">${act?`👀 Este calendário está compartilhado com ${on}. Você pode desativar em Compartilhar a qualquer momento.`:`🔒 Só você vê este calendário. Para que ${on} também veja, ative “Calendário e fases” em Compartilhar.`}</div><button class="btn s" onclick="setSec('cmp')">💞 Ir para Compartilhar</button><p class="mu" style="font-size:12.5px;text-align:center;line-height:1.5">As fases e datas são estimativas baseadas nos seus registros e não servem para evitar nem planejar gravidez.</p>`}
+function ePtnCal(v){const P=v.perms||{};if(P.calendar!==true)return '';const d=EL.pcal;
+  if(!d)return `<div class="pc"><b>📅 Calendário dela</b><p>Não foi possível carregar o calendário agora. Atualize a tela em instantes.</p></div>`;
+  return `<h4 class="h4">📅 Calendário dela</h4>`+fasView(fasModel(d.periods||[],null),{ptn:1,name:d.owner_name||v.owner_name})+`<div class="pr">🔒 Ela escolheu compartilhar este calendário com você e pode desativar quando quiser. São estimativas baseadas nos registros dela, não um diagnóstico.</div>`}
+
+/* ---------- 03 · saúde menstrual ---------- */
+function eMen(){return eHead('men','Registros reais, intervalos e acompanhamento da ausência menstrual.')+seg([['cyc','Ciclos'],['cal','Calendário'],['abs','Ausência']],EL.msub,'msub')+v2warn()+({cyc:eCyc,cal:eCal,abs:eAbs}[EL.msub]||eCyc)()}
 function eIvChart(c){const iv=c.iv.slice(-8),cur=c.inP?0:c.days;if(!iv.length&&!cur)return '<p class="mu">Os intervalos aparecem aqui a partir da segunda menstruação registrada.</p>';
   const mx=Math.max(45,...iv.map(x=>x.l),cur)+5,H=v=>Math.max(6,v/mx*100);
   const bars=iv.map(x=>`<button style="height:${H(x.l)}%;background:${IVC[x.c][1]}" onclick="$('rtip').textContent='${fdt(x.s)} → ${fdt(x.e)}: ${x.l} dias (${IVC[x.c][0].toLowerCase()})'"><small>${x.l}</small></button>`).join('')+(cur?`<button class="cur" style="height:${H(cur)}%" onclick="$('rtip').textContent='Desde ${fdt(c.ls)}: ${cur} dias sem nova menstruação registrada'"><small>${cur}</small></button>`:'');
@@ -650,7 +854,7 @@ async function eEnd(ds){const p=EL.per.filter(x=>x.start_date<=ds).pop();if(!p)r
 function ePForm(id){const p=EL.per.find(x=>x.id==id)||{start_date:today(),end_date:'',notes:''};sheet(`<h3>🩸 ${id?'Editar':'Nova'} menstruação</h3><label>Primeiro dia</label><input type="date" id="ps" max="${today()}" value="${p.start_date}"><label>Último dia (opcional)</label><input type="date" id="pe" value="${p.end_date||''}"><label>Alterações percebidas (opcional, só você vê)</label><textarea id="pn" rows="3" maxlength="1000" placeholder="Ex.: fluxo diferente do habitual, dor, coágulos...">${EL.v2?esc(p.notes||''):''}</textarea>${EL.v2?'':'<p class="mu" style="font-size:13px">Observações exigem a migration 003.</p>'}<button class="btn" onclick="ePSave('${id||''}')">Salvar</button>`)}
 async function ePSave(id){const s=$('ps').value,e=$('pe').value||null,n=($('pn').value||'').trim()||null;if(!s)return T('Informe o primeiro dia');if(s>today())return T('O primeiro dia não pode ser no futuro');if(e&&(e<s||dd2(s,e)>20))return T('Confira a data final');
   const f={start_date:s,end_date:e};if(EL.v2)f.notes=n;const r=id?await sb.from('cycle_periods').update(f).eq('id',id):await sb.from('cycle_periods').upsert({owner:U.id,...f},{onConflict:'owner,start_date'});if(r.error)return eerr(r.error);close_();heart();await loadEla()}
-async function ePDel(id){if(!confirm('Excluir este registro de menstruação?'))return;const r=await sb.from('cycle_periods').delete().eq('id',id);if(r.error)return eerr(r.error);await loadEla()}
+async function ePDel(id){if(!await askBox('Excluir este registro de menstruação?'))return;const r=await sb.from('cycle_periods').delete().eq('id',id);if(r.error)return eerr(r.error);await loadEla()}
 
 /* ausência menstrual */
 const eAD=()=>EL.ad||(EL.ad=EL.abs.info?{onset_date:EL.abs.info.onset_date||'',symptoms:[...(EL.abs.info.symptoms||[])],concerned:!!EL.abs.info.concerned,notes:EL.abs.info.notes||''}:{onset_date:'',symptoms:[],concerned:false,notes:''});
@@ -674,7 +878,7 @@ async function eAbsUndo(){const r=await sb.from('cycle_absence_checks').delete()
 function eCForm(id,dflt){const x=EL.cons.find(k=>k.id==id)||{kind:'consult',day:dflt||today(),prof:'',title:'',notes:''};if(!EL.v2)return T('Rode a migration 003 no Supabase para usar esta função');
   sheet(`<h3>${id?'Editar':'Novo'} registro de saúde</h3><label>Tipo</label><select id="ck">${Object.keys(KIND).map(k=>`<option value="${k}" ${x.kind==k?'selected':''}>${KIND[k][1]} ${KIND[k][0]}</option>`).join('')}</select><label>Data</label><input type="date" id="cd" value="${x.day}"><label>Profissional ou local (opcional)</label><input id="cp" maxlength="80" value="${esc(x.prof||'')}" placeholder="Ex.: Dra. Maria, ginecologista"><label>Assunto (opcional)</label><input id="ct" maxlength="80" value="${esc(x.title||'')}" placeholder="Ex.: Retorno, ultrassom"><label>Anotações / orientações recebidas (opcional)</label><textarea id="cn" rows="4" maxlength="2000">${esc(x.notes||'')}</textarea><p class="mu" style="font-size:13px">🔒 Privado. Anote só o que o profissional orientou; o app não recomenda tratamentos.</p><button class="btn" onclick="eCSave('${id||''}')">Salvar</button>`)}
 async function eCSave(id){const k=$('ck').value,d=$('cd').value;if(!d)return T('Informe a data');if(k=='guidance'&&d>today())return T('Orientações recebidas devem ter data de hoje ou anterior');const f={kind:k,day:d,prof:$('cp').value.trim()||null,title:$('ct').value.trim()||null,notes:$('cn').value.trim()||null};const r=id?await sb.from('cycle_consults').update(f).eq('id',id):await sb.from('cycle_consults').insert({owner:U.id,...f});if(r.error)return eerr(r.error);close_();T('Salvo 🌸');await loadEla()}
-async function eCDel(id){if(!confirm('Excluir este registro?'))return;const r=await sb.from('cycle_consults').delete().eq('id',id);if(r.error)return eerr(r.error);await loadEla()}
+async function eCDel(id){if(!await askBox('Excluir este registro?'))return;const r=await sb.from('cycle_consults').delete().eq('id',id);if(r.error)return eerr(r.error);await loadEla()}
 function eSummary(){const c=emen();let t='Resumo do meu acompanhamento menstrual (gerado em '+fdt(today())+')\n';if(!c.has)return t+'Sem menstruações registradas.';
   t+=`Última menstruação registrada: ${fdt(c.ls)} (${c.days} dias atrás).\n`+(c.tier!='ok'&&!c.inP?(c.conf?`Confirmei em ${fdt(c.chk)} que ainda não menstruei.\n`:'Não confirmei no app se menstruei desde então.\n'):'');
   t+='Últimas menstruações (início): '+EL.per.slice(-8).map(p=>fdt(p.start_date)).join(', ')+'.\n';
@@ -685,7 +889,7 @@ function eCopySum(){const t=eSummary();if(navigator.clipboard&&navigator.clipboa
 
 /* ---------- 03 · diário e bem-estar ---------- */
 function eOpenDia(ds){EL.sec='dia';EL.dsub='reg';EL.day=ds;EL.dr=null;render();scrollTo(0,0)}
-function eDiaS(){return eHead(2,'Seu diário é privado: o companheiro nunca o vê.')+seg([['reg','Registrar'],['his','Histórico']],EL.dsub,'dsub')+(EL.dsub=='his'?eHist():eDia())}
+function eDiaS(){return eHead('dia','Seu diário é privado: o companheiro nunca o vê.')+seg([['reg','Registrar'],['his','Histórico']],EL.dsub,'dsub')+(EL.dsub=='his'?eHist():eDia())}
 const cclean=v=>v.trim().replace(/[<>'"`\\]/g,'').slice(0,30);
 const chp=(f,k,lb,on,multi)=>`<button class="chip ${on?'on':''}" style="height:42px;font-size:14px" onclick="eSet('${f}','${k}',${multi})">${lb}</button>`;
 const chs=(f,keys,o,multi)=>keys.map(k=>chp(f,k,Array.isArray(o[k])?o[k][1]+' '+o[k][0]:o[k],multi?EL.dr[f].includes(k):EL.dr[f]===k,multi?1:0)).join('');
@@ -707,7 +911,7 @@ function eHist(){const ls=Object.values(EL.logs).sort((a,b)=>a.day<b.day?1:-1);i
   let last='';const rows=ls.slice(0,EL.hn).map(l=>{const m=l.day.slice(0,7),hd=m!=last?(last=m,`<h4 class="h4">${new Date(l.day+'T00:00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</h4>`):'';
     return hd+`<button class="hrow" onclick="eOpenDia('${l.day}')"><b>${new Date(l.day+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'}).replace(/\./g,'')}</b><span>${esc(logLine(l))||'<small>Sem detalhes</small>'}</span><em>Editar</em></button>`}).join('');
   return `<p class="mu" style="font-size:14px">${pl(ls.length,'dia registrado','dias registrados')}. Toque em um dia para editar.</p>${rows}${ls.length>EL.hn?`<button class="btn s" onclick="EL.hn+=30;render()">Ver mais</button>`:''}`}
-async function eDelDay(ds){if(!confirm('Excluir o registro deste dia?'))return;const r=await sb.from('cycle_logs').delete().eq('owner',U.id).eq('day',ds);if(r.error)return eerr(r.error);delete EL.logs[ds];EL.dr=null;EL.dirty=0;EL.st='';T('Registro excluído');render()}
+async function eDelDay(ds){if(!await askBox('Excluir o registro deste dia?'))return;const r=await sb.from('cycle_logs').delete().eq('owner',U.id).eq('day',ds);if(r.error)return eerr(r.error);delete EL.logs[ds];EL.dr=null;EL.dirty=0;EL.st='';T('Registro excluído');render()}
 async function eGo(n){if(EL.dirty)await eSave();const nd=dsAdd(EL.day||today(),n);if(nd>today())return;EL.day=nd;EL.dr=null;EL.st='';render()}
 function eSet(f,v,multi){const d=EL.dr;if(multi){const i=d[f].indexOf(v);i<0?d[f].push(v):d[f].splice(i,1)}else d[f]=d[f]===v?null:v;eDirty();const y=scrollY;render();scrollTo(0,y)}
 function eIn(f,v){EL.dr[f]=v;eDirty()}
@@ -734,7 +938,7 @@ const ART=[
  ['Sintomas menstruais','🩹',['Cólicas vêm principalmente de contrações do útero. Calor local, repouso e exercícios leves costumam aliviar. Medicamentos devem ser usados conforme a bula e a orientação de um profissional de saúde.','A TPM reúne sintomas físicos e emocionais, como inchaço, sensibilidade nos seios, irritação e cansaço, que aparecem antes da menstruação e melhoram quando ela começa. Dor de cabeça, náuseas e cansaço também podem ocorrer e têm muitas causas.','O corrimento muda ao longo do ciclo. Mau cheiro forte, coceira, ardência, dor ou cor incomum merecem avaliação, pois podem indicar infecção.'],'Procure atendimento se a dor for forte ou atrapalhar a rotina, se o sangramento encharcar absorventes a cada hora por várias horas, se houver febre, dor nas relações ou sintomas que pioram.',['nhsPP','ml']],
  ['Quando procurar um ginecologista','🩺',['Vale marcar consulta se: a menstruação não vier por 3 meses ou mais (descartada gravidez); os ciclos mudarem muito; o sangramento for muito intenso ou durar mais de 7 dias; houver dor forte; sangramento entre menstruações ou após relações; corrimento com odor, coceira ou dor; ou se a primeira menstruação não tiver vindo aos 15 anos.','Consultas de rotina também são importantes, para prevenção e esclarecimento de dúvidas, com a frequência indicada pelo seu médico.','Para aproveitar a consulta: leve as datas das menstruações, sintomas, medicamentos em uso e suas dúvidas. Você pode copiar o resumo na aba Ciclo, em Ausência.'],'Sangramento muito intenso, dor súbita e forte, desmaio ou febre alta pedem atendimento imediato: procure um pronto atendimento ou ligue para o SAMU (192).',['nhsS','nhsPP','feb','ms']]];
 function eLibQ(v){v=v.toLowerCase();document.querySelectorAll('.art').forEach(e=>e.style.display=e.textContent.toLowerCase().includes(v)?'':'none')}
-function eLibS(){return eHead(3,'Informação confiável em linguagem simples, e cuidados gerais para o dia a dia.')+seg([['lib','Biblioteca'],['self','Autocuidado']],EL.lsub,'lsub')+(EL.lsub=='self'?eSelf():eLib())}
+function eLibS(){return eHead('lib','Informação confiável em linguagem simples, e cuidados gerais para o dia a dia.')+seg([['lib','Biblioteca'],['self','Autocuidado']],EL.lsub,'lsub')+(EL.lsub=='self'?eSelf():eLib())}
 function eLib(){return `<input placeholder="🔍 Buscar nos conteúdos" oninput="eLibQ(this.value)">${ART.map(a=>`<details class="art"><summary><span>${a[1]}</span><b>${a[0]}</b></summary><div class="fb">${a[2].map(p=>`<p>${p}</p>`).join('')}<div class="pr"><b>Quando procurar atendimento:</b> ${a[3]}</div><p class="mu" style="font-size:13px"><b>Fontes:</b> ${a[4].map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener noreferrer">${SRC[k][0]}</a>`).join(' · ')}</p></div></details>`).join('')}<p class="mu" style="font-size:12px">Conteúdo educativo, escrito em linguagem simples a partir das fontes citadas. Não substitui consulta com um profissional de saúde e não apresenta hipóteses como diagnóstico.</p>`}
 let brI=0;
 function eBreath(){const b=$('bc'),t=$('bt');if(brI){clearInterval(brI);brI=0;b.classList.remove('go');t.textContent='Toque para iniciar';return}b.classList.add('go');let f=1;t.textContent='Inspire...';brI=setInterval(()=>{f=!f;t.textContent=f?'Inspire...':'Expire...'},4000)}
@@ -752,6 +956,7 @@ const PERM=[['general','Informações gerais sobre o ciclo','Ele vê somente se 
  ['absence','Períodos prolongados sem menstruação','Só aparece se você confirmou que ainda não menstruou e já se passaram cerca de 3 meses ou mais. Ele vê o tempo aproximado, em meses, e se você marcou que está preocupada. Nunca vê datas, histórico, sintomas associados nem suas observações.'],
  ['mood','Estado emocional','O que você registrar no diário hoje.'],
  ['energy','Nível de energia','Sua energia de hoje, de 1 a 5. A qualidade do sono não é compartilhada.'],
+ ['calendar','Calendário e fases','Ele passa a ver um calendário com as datas de menstruação dos últimos meses, a fase estimada em que você está e a previsão da próxima menstruação. Nunca vê diário, sintomas, peso, libido, corrimento nem suas observações. Você pode desativar quando quiser.'],
  ['tips','Orientações de apoio para o companheiro','Ele recebe sugestões de como apoiar você, baseadas só no que você autorizou. Sem informações suficientes, a sugestão é conversar com você.']];
 function ePerm(k,v){EL.pd=EL.pd||{};EL.pd[k]=v;const y=scrollY;render();scrollTo(0,y)}
 function ePermS(k,v){EL.pd=EL.pd||{};const a=Array.isArray(EL.pd.symptoms)?EL.pd.symptoms:[];EL.pd.symptoms=v?[...new Set([...a,k])]:a.filter(x=>x!=k);const y=scrollY;render();scrollTo(0,y)}
@@ -763,20 +968,21 @@ function ePrev(){const p=ePerms(),c=emen(),l=EL.logs[today()],r=[];
   if(p.mood)r.push(['Estado emocional',l&&l.moods.length?l.moods.map(m=>(MOOD[m]||[m])[0]).join(', ')+'.':'Nada registrado hoje.']);
   if(p.energy)r.push(['Energia',l&&l.energy?l.energy+' de 5.':'Nada registrado hoje.']);
   if(p.symptoms.length){const s=l?l.symptoms.filter(k=>p.symptoms.includes(k)):[];r.push(['Sintomas',s.length?s.map(symL).join(', ')+'.':'Nenhum dos selecionados registrado hoje.'])}
+  if(p.calendar)r.push(['Calendário e fases','Ele veria as datas de menstruação dos últimos meses, a fase estimada e a previsão da próxima menstruação.']);
   if(p.tips)r.push(['Orientações de apoio','Sugestões baseadas apenas nos itens acima.']);
   return `<div class="card prev"><h3>👀 O que ele veria hoje</h3>${r.length?r.map(x=>`<div class="li"><span><b>${x[0]}</b><br>${esc(x[1])}</span></div>`).join(''):'<p class="mu" style="margin:0">Com as opções atuais, ele não vê nada.</p>'}<p class="mu" style="font-size:13px;margin:8px 0 0">Prévia das opções marcadas acima. Elas só valem depois de salvas.</p></div>`}
 function eCmp(){const sh=EL.share,o=other(),p=EL.pd||(EL.pd=sh?{...sh.perms}:{}),st=sh?sh.status:'none',on=esc(o?o.name:'seu companheiro');
   const stT={none:'Nenhum compartilhamento ativo.',pending:'Convite enviado. Aguardando ele aceitar.',accepted:'Ele aceitou. Falta a sua confirmação para começar a compartilhar.',active:'Compartilhamento ativo. Ele vê apenas o que está marcado abaixo.'}[st],step=({none:0,pending:1,accepted:2,active:3})[st];
-  let h=eHead(4,'Você decide o que compartilhar, com confirmação e a qualquer momento.')+`<div class="card eh"><h3>💞 Conectar ${on}</h3><p class="mu">Ele nunca vê o seu diário, peso, libido, corrimento, observações pessoais nem o seu histórico menstrual. Nada vem ligado por padrão, e você pode mudar ou encerrar quando quiser, com efeito imediato.</p><div class="stp">${['Convite','Aceite dele','Sua confirmação','Ativo'].map((t,i)=>`<span class="${i<=step?'on':''}"><i>${i+1}</i>${t}</span>`).join('')}</div><div class="pr" style="margin:10px 0 0">${stT}</div></div>`;
+  let h=eHead('cmp','Você decide o que compartilhar, com confirmação e a qualquer momento.')+`<div class="card eh"><h3>💞 Conectar ${on}</h3><p class="mu">Ele nunca vê o seu diário, peso, libido, corrimento, observações pessoais nem o seu histórico menstrual, a não ser que você ative o item “Calendário e fases” abaixo. Nada vem ligado por padrão, e você pode mudar ou encerrar quando quiser, com efeito imediato.</p><div class="stp">${['Convite','Aceite dele','Sua confirmação','Ativo'].map((t,i)=>`<span class="${i<=step?'on':''}"><i>${i+1}</i>${t}</span>`).join('')}</div><div class="pr" style="margin:10px 0 0">${stT}</div></div>`;
   if(!o)h+='<div class="pr">Seu companheiro ainda não entrou no espaço do casal. Peça para ele criar a conta e usar o código de convite (em Mais).</div>';
   h+=`<h4 class="h4">O que ele pode ver</h4><div class="card">${PERM.map(x=>`<label class="swt"><span><b>${x[1]}</b><small>${x[2]}</small></span><input type="checkbox" ${p[x[0]]===true?'checked':''} onchange="ePerm('${x[0]}',this.checked)"><i></i></label>`).join('')}<label class="swt" style="display:block"><span><b>Sintomas selecionados</b><small>Escolha quais sintomas ele pode ver, apenas quando você os registrar no dia. Sintomas personalizados nunca são compartilhados.</small></span></label><div class="em2" style="margin-top:6px">${Object.keys(SYM).map(k=>`<label class="tg" style="width:auto;padding:4px 6px"><input type="checkbox" ${(p.symptoms||[]).includes(k)?'checked':''} onchange="ePermS('${k}',this.checked)"><span>${SYM[k][1]} ${SYM[k][0]}</span></label>`).join('')}</div><p class="mu" style="font-size:13px">Nunca são compartilhados: diário, peso, libido, corrimento, observações pessoais, histórico menstrual e sintomas personalizados.</p></div>`+ePrev();
   h+=(st=='none'?`<button class="btn" ${o?'':'disabled'} onclick="eInvite()">Convidar ${on}</button>`:'')+(st=='accepted'?`<button class="btn" onclick="eConfirmShare()">Confirmar e começar a compartilhar</button>`:'')+(st!='none'?`<button class="btn s" onclick="ePSaveP()">Salvar permissões</button><button class="btn s" onclick="eRevoke()">Encerrar compartilhamento</button>`:'');
   return h+eAj()}
 async function eRpc(f,a,msg){const r=await sb.rpc(f,a);if(r.error)return eerr(r.error);if(msg)T(msg);heart();await loadEla()}
-function eInvite(){if(!confirm('Enviar o convite? Ele só passará a ver algo depois de aceitar e de você confirmar. Compartilhando: '+ePermList()+'.'))return;eRpc('cycle_invite',{p_perms:ePerms()},'Convite enviado 💌')}
-function eConfirmShare(){if(!confirm('Confirmar o compartilhamento? Ele passará a ver: '+ePermList()+'. Você pode alterar ou encerrar a qualquer momento.'))return;eRpc('cycle_confirm',{},'Compartilhamento confirmado ❤️')}
+async function eInvite(){if(!await askBox('Enviar o convite? Ele só passará a ver algo depois de aceitar e de você confirmar. Compartilhando: '+ePermList()+'.'))return;eRpc('cycle_invite',{p_perms:ePerms()},'Convite enviado 💌')}
+async function eConfirmShare(){if(!await askBox('Confirmar o compartilhamento? Ele passará a ver: '+ePermList()+'. Você pode alterar ou encerrar a qualquer momento.'))return;eRpc('cycle_confirm',{},'Compartilhamento confirmado ❤️')}
 async function ePSaveP(){const r=await sb.rpc('cycle_set_perms',{p_perms:ePerms()});if(r.error)return eerr(r.error);T('Permissões atualizadas');await loadEla()}
-async function eRevoke(){if(!confirm('Encerrar o compartilhamento? Ele perde o acesso imediatamente.'))return;EL.pd=null;await eRpc('cycle_revoke',{},'Compartilhamento encerrado')}
+async function eRevoke(){if(!await askBox('Encerrar o compartilhamento? Ele perde o acesso imediatamente.'))return;EL.pd=null;await eRpc('cycle_revoke',{},'Compartilhamento encerrado')}
 
 /* ---------- painel do companheiro: "Como posso cuidar dela?" ---------- */
 const sdh=()=>[...today()].reduce((a,c)=>a+c.charCodeAt(0),0),pk=(a,o=0)=>a[(sdh()+o)%a.length];
@@ -823,13 +1029,14 @@ function ePtn(){const i=EL.inc,o=other(),on=esc(o?o.name:'ela');
   if(i.status=='pending')return `<div class="card eh" style="text-align:center"><div class="big">💌</div><h3 style="justify-content:center">Convite de ${on}</h3><p class="mu">Ela quer compartilhar com você algumas informações para que você possa cuidar melhor dela. Você verá apenas o que ela autorizar e poderá sair quando quiser.</p><button class="btn" onclick="eRpc('cycle_accept',{},'Convite aceito ❤️')">Aceitar convite</button><button class="btn s" onclick="eRevoke()">Recusar</button></div>`;
   if(i.status=='accepted')return `<div class="card eh" style="text-align:center"><div class="big">⏳</div><h3 style="justify-content:center">Aguardando ${on}</h3><p class="mu">Você aceitou. Agora ela precisa confirmar o compartilhamento.</p><button class="btn s" onclick="eRevoke()">Cancelar</button></div>`;
   const v=EL.pv;if(!v||!v.active)return `<div class="empty big">💞<br>O compartilhamento foi encerrado.</div>`;
-  const s=pcare(v),P=v.perms||{},sh=[];if(P.general)sh.push('informações gerais do ciclo');if(P.absence)sh.push('períodos prolongados sem menstruação');if(P.mood)sh.push('estado emocional');if(P.energy)sh.push('nível de energia');if((P.symptoms||[]).length)sh.push('sintomas selecionados');if(P.tips)sh.push('orientações de apoio');
+  const s=pcare(v),P=v.perms||{},sh=[];if(P.general)sh.push('informações gerais do ciclo');if(P.absence)sh.push('períodos prolongados sem menstruação');if(P.mood)sh.push('estado emocional');if(P.energy)sh.push('nível de energia');if((P.symptoms||[]).length)sh.push('sintomas selecionados');if(P.calendar)sh.push('calendário com fases e previsões');if(P.tips)sh.push('orientações de apoio');
   const pc=(n,t,b,c)=>`<div class="pc ${c||''}"><b>${n} ${t}</b>${b}</div>`;
   let h=`<div class="card hero3"><small class="mu">Hoje com ${esc(v.owner_name||'ela')}</small><h2 class="gr">Como posso cuidar dela? ❤️</h2></div>`;
   h+=pc('1️⃣','Como ela informou que está se sentindo',`<p>${esc(s.feel)}</p>`)+pc('2️⃣','Quais situações ela compartilhou',s.shared.length?`<ul>${s.shared.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p>Nada compartilhado hoje.</p>');
   if(P.tips)h+=pc('3️⃣','O que pode ser útil compreender agora',`<ul>${s.know.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)+pc('4️⃣','Sugestões práticas para ajudá-la',`<ul>${s.help.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)+pc('5️⃣','Pequenas atitudes para o dia',`<ul>${s.small.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,'sp2')+`<p class="mu" style="font-size:13px;text-align:center">São sugestões gerais: cada pessoa é única. Na dúvida, pergunte e escute.</p>`;
   else h+=`<div class="pc"><b>Orientações de apoio</b><p>Ela não ativou as orientações de apoio. Você sempre pode perguntar como ela gostaria de ser apoiada.</p></div>`;
-  h+=`<button class="btn s" onclick="go('mais');tool('cart')">💌 Escrever uma cartinha para ela</button><div class="pr"><b>🔒 O que ela compartilhou com você:</b> ${sh.length?sh.join(', '):'nada além de você estar conectado'}.<br>Você não vê o diário, o histórico menstrual nem informações íntimas, e não pode editar nada. Ela pode mudar isso a qualquer momento.</div><button class="btn s" onclick="eRevoke()">Sair do compartilhamento</button><p class="mu disc">${DISCL}</p>`;return h}
+  h+=ePtnCal(v);
+  h+=`<button class="btn s" onclick="go('mais');tool('cart')">💌 Escrever uma cartinha para ela</button><div class="pr"><b>🔒 O que ela compartilhou com você:</b> ${sh.length?sh.join(', '):'nada além de você estar conectado'}.<br>Você não vê o diário nem informações íntimas${P.calendar?'':', nem o histórico menstrual'}, e não pode editar nada. Ela pode mudar isso a qualquer momento.</div><button class="btn s" onclick="eRevoke()">Sair do compartilhamento</button><p class="mu disc">${DISCL}</p>`;return h}
 
 /* ---------- ajustes, lembretes e privacidade (dentro da seção 05) ---------- */
 function eRemind(){const r=EL.set.remind||{},c=emen(),a=[],go1=(m)=>"EL.sec='men';EL.msub='"+m+"';render();scrollTo(0,0)";
@@ -848,7 +1055,7 @@ function eAj(){const r=EL.set.remind||{};return `<details class="card intim" sty
   <button class="btn" onclick="eSaveSet()">Salvar ajustes</button>
   <h3 style="margin:10px 0 6px">🔒 Privacidade (LGPD)</h3><p class="mu" style="font-size:14px">Seus registros ficam protegidos por regras de acesso no banco: só você os lê. O companheiro nunca acessa as tabelas, apenas um resumo do que você autorizar, só do dia de hoje. Seus dados não são usados para publicidade nem compartilhados sem a sua autorização. Notificações nunca mostram informações íntimas.</p><button class="btn s" onclick="eWipe()">${ic('trash',20)} Apagar todos os meus dados do ciclo</button></div></details>`}
 async function eSaveSet(){const rm={...(EL.set.remind||{}),log:$('rl').checked,period:$('rp').checked,cons:$('rc').checked,abs:$('ra').checked,notif:$('rn').checked,ov_sym:$('ro').checked};if(rm.notif&&'Notification' in window&&Notification.permission=='default')await Notification.requestPermission();const r=await sb.from('cycle_settings').upsert({owner:U.id,remind:rm,updated_at:new Date().toISOString()},{onConflict:'owner'});if(r.error)return eerr(r.error);T('Ajustes salvos 🌸');await loadEla()}
-async function eWipe(){if(!confirm('Apagar TODOS os seus registros do ciclo? Isso não pode ser desfeito.'))return;if(!confirm('Tem certeza? Histórico, diário, consultas, observações e permissões serão apagados.'))return;
+async function eWipe(){if(!await askBox('Apagar TODOS os seus registros do ciclo? Isso não pode ser desfeito.'))return;if(!await askBox('Tem certeza? Histórico, diário, consultas, observações e permissões serão apagados.'))return;
   for(const t of ['cycle_logs','cycle_periods','cycle_settings','cycle_absence_checks','cycle_absence_info','cycle_consults']){const r=await sb.from(t).delete().eq('owner',U.id);if(r.error&&!(isMissing(r.error)&&/absence|consults/.test(t)))return eerr(r.error)}
   await sb.rpc('cycle_revoke');EL.pd=null;EL.dr=null;EL.ad=null;EL.adDirty=0;T('Dados apagados');await loadEla()}
 

@@ -17,7 +17,7 @@
 - `supabase/config.toml` — deixa a função sem verificação de JWT (deploy via CLI)
 
 ## Aba "Ela 🌸" (saúde feminina) — v2
-1. Supabase > SQL Editor: rode, nesta ordem, `supabase/migrations/002_ela.sql` e depois `supabase/migrations/003_ela_v2.sql` (ambos podem ser rodados mais de uma vez; nada é apagado).
+1. Supabase > SQL Editor: rode, nesta ordem, `supabase/migrations/002_ela.sql` depois `supabase/migrations/003_ela_v2.sql` e por fim `supabase/migrations/004_ela_calendario.sql` (todos podem ser rodados mais de uma vez; nada é apagado).
 2. Troque `index.html` e `sw.js` na hospedagem.
 3. A aba tem 5 seções: 01 Visão geral · 02 Saúde menstrual (Ciclos, Calendário, Ausência) · 03 Diário e bem-estar · 04 Conhecimento e autocuidado · 05 Compartilhamento.
 4. Previsões só aparecem com histórico real suficiente e regular; nunca se usa ciclo padrão de 28 dias. Ausência prolongada (cerca de 3 meses ou mais) gera aviso informativo, sem diagnóstico.
