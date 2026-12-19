@@ -15,3 +15,11 @@
 - `supabase/schema.sql` — banco, RLS, storage, tempo real
 - `supabase/functions/signup/index.ts` — cadastro sem e-mail
 - `supabase/config.toml` — deixa a função sem verificação de JWT (deploy via CLI)
+
+## Aba "Ela 🌸" (saúde feminina)
+1. Supabase > SQL Editor > cole `supabase/migrations/002_ela.sql` > Run (depois do `schema.sql`; pode rodar mais de uma vez).
+2. Troque o `index.html` na hospedagem. A aba "Ela" aparece no menu.
+3. Ela escolhe "Quero acompanhar meu ciclo". Para conectar o companheiro: Ela > Compartilhar > marcar o que ele pode ver > Convidar.
+4. Ele abre Ela > "Sou o companheiro" > Entenda seu amor > Aceitar convite. Ela confirma. Só então ele vê o que foi autorizado.
+Privacidade: as tabelas `cycle_*` têm RLS (só a dona lê). O companheiro nunca acessa as tabelas: usa só a função `cycle_partner_view`.
+Lembretes: aparecem dentro do app. Notificação push com o app fechado exige um serviço de push externo (não incluído).
