@@ -16,10 +16,9 @@
 - `supabase/functions/signup/index.ts` — cadastro sem e-mail
 - `supabase/config.toml` — deixa a função sem verificação de JWT (deploy via CLI)
 
-## Aba "Ela 🌸" (saúde feminina)
-1. Supabase > SQL Editor > cole `supabase/migrations/002_ela.sql` > Run (depois do `schema.sql`; pode rodar mais de uma vez).
-2. Troque o `index.html` na hospedagem. A aba "Ela" aparece no menu.
-3. Ela escolhe "Quero acompanhar meu ciclo". Para conectar o companheiro: Ela > Compartilhar > marcar o que ele pode ver > Convidar.
-4. Ele abre Ela > "Sou o companheiro" > Entenda seu amor > Aceitar convite. Ela confirma. Só então ele vê o que foi autorizado.
-Privacidade: as tabelas `cycle_*` têm RLS (só a dona lê). O companheiro nunca acessa as tabelas: usa só a função `cycle_partner_view`.
-Lembretes: aparecem dentro do app. Notificação push com o app fechado exige um serviço de push externo (não incluído).
+## Aba "Ela 🌸" (saúde feminina) — v2
+1. Supabase > SQL Editor: rode, nesta ordem, `supabase/migrations/002_ela.sql` e depois `supabase/migrations/003_ela_v2.sql` (ambos podem ser rodados mais de uma vez; nada é apagado).
+2. Troque `index.html` e `sw.js` na hospedagem.
+3. A aba tem 5 seções: 01 Visão geral · 02 Saúde menstrual (Ciclos, Calendário, Ausência) · 03 Diário e bem-estar · 04 Conhecimento e autocuidado · 05 Compartilhamento.
+4. Previsões só aparecem com histórico real suficiente e regular; nunca se usa ciclo padrão de 28 dias. Ausência prolongada (cerca de 3 meses ou mais) gera aviso informativo, sem diagnóstico.
+5. Compartilhamento: ela escolhe cada permissão (todas desligadas por padrão), convida, ele aceita, ela confirma. Ele só recebe o que ela autorizou, só de hoje, pela função `cycle_partner_view`; não lê nenhuma tabela. Pode revogar a qualquer momento.
