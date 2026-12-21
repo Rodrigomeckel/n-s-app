@@ -384,6 +384,70 @@ body.lbo{overflow:hidden}
 #ask .ar button:focus{outline:0}#ask .ar button:focus-visible{box-shadow:0 0 0 3px rgba(176,74,98,.45)}#ask .ac{background:#f2cbd5;color:#7a1236}
 #ask .ao{background:#b04a62;color:#fff;box-shadow:0 8px 20px rgba(176,74,98,.35)}
 #ask .ao.dg{background:#7a1236;box-shadow:0 8px 20px rgba(122,18,54,.4)}
+/* ===== Ela 2.0: visual premium ===== */
+body.elab{background:linear-gradient(180deg,#fff1f6,#f7edfb 55%,#fff1f6)}
+.ela{--pri:#e8588c;--wine:#7a1f4d;--tile:#fbe3ee;--card:#fff;--mut:#9a6b86;--lil:#c9a2ec;--sh:0 8px 24px rgba(122,31,77,.10);--txt:#3a1630}
+.ela .agc,.ela .card{background:#fff;border-radius:26px;box-shadow:var(--sh)}
+.ela .btn{background:var(--pri);border-radius:26px}.ela .btn.s{background:#fde6ef;color:var(--wine)}
+.ela>*{animation:efu .5s both}.ela>*:nth-child(2){animation-delay:.05s}.ela>*:nth-child(3){animation-delay:.1s}.ela>*:nth-child(4){animation-delay:.15s}
+@keyframes efu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes epop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes epul{0%,100%{r:12}50%{r:14.5}}
+.eh0{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 10px}.eh0 small{color:var(--mut);font-weight:600;font-size:13px}.eh0 h1{margin:0;font-size:34px;color:var(--wine);line-height:1.1}
+.eh0 button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;box-shadow:var(--sh);font-size:21px}
+.ela .tabs{background:#fff;border-radius:22px;padding:4px;box-shadow:var(--sh)}.ela .tabs button{border-radius:18px;font-weight:700}.ela .tabs .on{background:#fde6ef;color:var(--wine)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin:4px 0 6px}
+.wd{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0;color:var(--txt)}.wd small{font-size:10.5px;font-weight:800;color:var(--mut)}.wd.tod small{color:var(--pri)}
+.wd span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;transition:transform .15s}.wd:active span{transform:scale(.9)}
+.wd.p span{background:var(--pri);color:#fff}.wd.pp span{border:2px dashed var(--pri);color:var(--pri)}.wd.fe span{background:#ecdcfa;color:#6b3fa0}
+.wd.tod span{box-shadow:0 0 0 4px #fff,0 6px 14px rgba(232,88,140,.35)}.wd.tod:not(.p):not(.pp):not(.fe) span{border:2px solid var(--pri)}
+.wd i{width:6px;height:6px;border-radius:50%;background:var(--lil)}.wd i.no{background:none}
+.rcard{text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0,#fff,#fff4f9 70%)!important}
+.rc{max-width:250px;margin:4px auto 0;animation:epop .7s cubic-bezier(.2,.8,.2,1) both}.rc svg{width:100%;height:auto;display:block}.rdot{animation:epul 2.2s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(232,88,140,.4))}
+.rl{font-size:19px;font-weight:700;color:var(--txt);margin-top:2px}.rbg{font-size:42px;font-weight:800;color:var(--pri);line-height:1.15}.rs{color:var(--mut);font-size:14px;margin-top:2px}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 8px}.qa button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--txt);line-height:1.2}
+.qa i{font-style:normal;width:62px;height:62px;border-radius:50%;background:#fff;box-shadow:var(--sh);display:grid;place-items:center;font-size:26px;transition:transform .15s}.qa button:active i{transform:scale(.9)}.qa .main{background:var(--pri)}
+.tiles{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}.tiles::-webkit-scrollbar{display:none}
+.tl{flex:none;width:158px;height:172px;border-radius:26px;padding:14px;border:2px solid;display:flex;flex-direction:column;justify-content:space-between;text-align:left;scroll-snap-align:start;transition:transform .15s}.tl:active{transform:scale(.96)}
+.tl b{font-size:44px;line-height:1}.tl span{font-weight:800;font-size:16px;line-height:1.2;color:var(--wine)}.tl small{display:block;font-weight:500;font-size:12.5px;color:var(--mut);margin-top:3px}
+.t1{background:linear-gradient(160deg,#ffe3ee,#ffc9dd);border-color:#f58fb4}.t2{background:linear-gradient(160deg,#f1e6fc,#dcc6f5);border-color:#b98ae0}.t3{background:linear-gradient(160deg,#fff4e6,#ffe1c4);border-color:#f2a96a}
+.ch{display:flex;justify-content:space-between;align-items:center}.lk{border:0;background:none;color:var(--mut);font-weight:700}.dots{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}.dots i{width:10px;height:10px;border-radius:50%;background:#f1e3f8}.dots i.p{background:var(--pri)}
+.ela .enav{display:flex;overflow-x:auto;gap:6px;padding:6px 4px;background:rgba(255,244,249,.92);scrollbar-width:none;border-radius:0 0 24px 24px}.ela .enav::-webkit-scrollbar{display:none}
+.ela .enav button{flex:none;min-width:76px;border-radius:20px;padding:8px 6px 6px}.ela .enav button span{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(122,31,77,.1);transition:all .25s}
+.ela .enav button.on{background:none;color:var(--wine)}.ela .enav button.on span{background:var(--pri);transform:scale(1.08);box-shadow:0 6px 14px rgba(232,88,140,.4)}
+.ela .seg{background:#fde6ef}.ela .sit-t{color:var(--wine)}.ela .hero3{background:linear-gradient(135deg,#ffe3ee,#eddcfa)}
+/* companheiro */
+.ph{position:relative;overflow:hidden;border-radius:30px;padding:22px 20px;background:linear-gradient(135deg,#ffd6e6,#e6d3fa);color:var(--wine);box-shadow:var(--sh);margin-bottom:12px}.ph small{font-weight:700;opacity:.8}.ph h2{margin:4px 0 6px;font-size:27px;line-height:1.2}.ph p{margin:0;font-size:14px;opacity:.85}.hs{position:absolute;right:6px;top:6px;width:120px;animation:epop 1s both}
+.pcd{background:#fff;border-radius:28px;padding:16px;margin:14px 0;box-shadow:var(--sh);animation:efu .5s both}.pcd h3{margin:0 0 12px;font-size:18px;color:var(--wine);display:flex;align-items:center;gap:10px}.pcd h3 i{font-style:normal;width:38px;height:38px;border-radius:50%;background:#fde6ef;display:grid;place-items:center;font-size:19px}
+.pcd.c2{background:linear-gradient(160deg,#fff,#f6ecfd)}.pcd.c4{background:linear-gradient(160deg,#fff,#fff0f5)}
+.pchip{display:inline-flex;gap:6px;align-items:center;padding:8px 13px;border-radius:99px;background:#fdeaf2;font-weight:700;font-size:14px;margin:0 6px 8px 0;color:var(--wine)}.pchip.sy{background:#f1e6fc}.pchip.rd{background:var(--pri);color:#fff}.pchip.lc{background:#e8dcf7}
+.en{margin-top:6px}.en b{font-size:14px;color:var(--wine)}.batt{display:flex;gap:5px;margin-top:6px}.batt i{flex:1;height:16px;border-radius:6px;background:#f3e6f8}.batt i.on{background:linear-gradient(90deg,#f6b24a,#f08a4b)}
+.dt{margin-top:8px;font-size:14px;color:var(--mut)}.dt summary{font-weight:700;cursor:pointer}.dt p{margin:6px 0 0}
+.kn{display:flex;gap:10px;padding:12px;border-radius:18px;background:#fff;margin:8px 0;font-size:15px;line-height:1.5;box-shadow:0 2px 8px rgba(122,31,77,.06)}.kn b{flex:none}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:13px;border-radius:18px;background:#fff6fa;margin:8px 0;font-size:15px;line-height:1.45;transition:all .2s}.ck::before{content:'';flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--pri);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.ck.done{opacity:.6}.ck.done::before{content:'✓';background:var(--pri)}.ck.done span{text-decoration:line-through}
+.gst{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.gst::-webkit-scrollbar{display:none}
+.gs{flex:none;width:170px;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.4;scroll-snap-align:start;color:var(--wine);font-weight:600}.gs b{font-size:34px}.g0{background:#ffe3ee}.g1{background:#eddcfa}.g2{background:#ffeedb}
+@media(prefers-reduced-motion:reduce){.ela *{animation:none!important;transition:none!important}}
+@media(min-width:900px){.ela{margin:0 auto}}
+@media(min-width:900px){
+.ela{max-width:1120px}
+.eh0{padding:10px 6px 14px}.eh0 h1{font-size:42px}
+.ela .tabs{max-width:460px;margin:0 auto 12px}
+.ela .enav{justify-content:center;gap:14px;border-radius:28px;margin:0 auto 18px;max-width:760px;box-shadow:var(--sh);top:10px}
+.ela .enav button{min-width:96px}
+.ela .esec{max-width:780px;margin:0 auto}
+.ov2{display:grid;grid-template-columns:minmax(340px,420px) 1fr;gap:26px;align-items:start}
+.ovl{position:sticky;top:96px}
+.ovr>.h4:first-child{margin-top:0}
+.ovr .tiles{flex-wrap:wrap;overflow:visible}.ovr .tl{width:calc(33.3% - 8px);min-width:150px;flex:1 1 150px}
+.rc{max-width:280px}.wd span{width:44px;height:44px}
+.pgrid{columns:2;column-gap:18px}.pgrid .pcd{break-inside:avoid;margin:0 0 18px}
+.ph{padding:30px 32px}.ph h2{font-size:34px}.hs{width:180px}
+.gs{width:190px}.ela .pr,.ela>.btn{max-width:100%}
+}
+@media(min-width:1300px){.ela{max-width:1240px}.ov2{grid-template-columns:440px 1fr}}
+
 </style></head><body>
 <div id="app"></div><div id="sh"></div><nav class="nav" id="nav"></nav>
 <script>
@@ -740,7 +804,7 @@ function eRoleReset(){EL.pick=1;render();scrollTo(0,0)}
 const seg=(o,cur,k)=>`<div class="seg">${o.map(x=>`<button class="${cur==x[0]?'on':''}" onclick="setSub('${k}','${x[0]}')">${x[1]}</button>`).join('')}</div>`;
 const eHead=(k,sub)=>{const t=SECS.find(x=>x[0]==k)||SECS[0];return `<div class="eyb">${t[3]} · ${t[4].toUpperCase()}</div>${sub?`<p class="mu esub">${sub}</p>`:''}`};
 function eNav(){const c=emen(),al=c.has&&(c.tier=='prolonged'||c.tier=='long');return `<div class="enav">${SECS.map(t=>`<button class="${EL.sec==t[0]?'on':''}" onclick="setSec('${t[0]}')"><span>${t[1]}${t[0]=='men'&&al?'<i class="dot"></i>':''}</span>${t[2]}</button>`).join('')}</div>`}
-function ela(){const hd=`<div class="top"><div class="lg2"><div class="lg"><h1 style="font-size:50px;top:0">Ela 🌸</h1></div></div></div>`;if(!EL.loaded)return `<div class="ela">${hd}<div class="empty big">🌸<br>Carregando...</div></div>`;
+function ela(){const hd=eHd();if(!EL.loaded)return `<div class="ela">${hd}<div class="empty big">🌸<br>Carregando...</div></div>`;
   if(EL.err=='MIG')return `<div class="ela">${hd}<div class="card eh"><h3>Falta um passo no Supabase</h3><p>Rode, nesta ordem, os arquivos <b>supabase/migrations/002_ela.sql</b> e <b>003_ela_v2.sql</b> no SQL Editor para ativar esta aba. Depois, volte e atualize.</p><button class="btn s" onclick="EL.loaded=0;loadEla();render()">Tentar de novo</button></div></div>`;
   if(EL.err)return `<div class="ela">${hd}<div class="card eh"><p>Não foi possível carregar: ${esc(EL.err)}</p><button class="btn s" onclick="EL.loaded=0;loadEla();render()">Tentar de novo</button></div></div>`;
   if(EL.pick||(!EL.per.length&&!EL.inc&&!eRole()))return `<div class="ela">${hd}<div class="card eh" style="text-align:center"><div class="big">🌸</div><h3 style="justify-content:center">Como você quer usar esta área?</h3><button class="btn" onclick="setMode('me')">Quero acompanhar meu ciclo</button><button class="btn s" onclick="setMode('ptn')">❤️ Sou o companheiro (quero entender minha parceira)</button><p class="mu">Os dados do ciclo são privados. O companheiro só vê o que ela autorizar.</p></div></div>`;
@@ -762,19 +826,37 @@ function eRecentSym(){const r=EL.set.remind||{};if(!r.ov_sym)return `<p class="m
   return `${ls.length?ls.map(l=>`<div class="li"><span><b>${l.day==today()?'Hoje':fd2(l.day)}</b><br>${esc(l.symptoms.map(symL).join(', '))}</span></div>`).join(''):'<p class="mu" style="margin:0">Nenhum sintoma registrado nos últimos 7 dias.</p>'}<button class="btn s" onclick="eToggleOvSym(0)">Ocultar nesta tela</button>`}
 async function eToggleOvSym(v){const rm={...(EL.set.remind||{}),ov_sym:!!v};const r=await sb.from('cycle_settings').upsert({owner:U.id,remind:rm,updated_at:new Date().toISOString()},{onConflict:'owner'});if(r.error)return eerr(r.error);EL.set.remind=rm;render()}
 const upcoming=()=>EL.cons.filter(x=>x.kind!='guidance'&&x.day>=today()).slice(0,3);
-function eOv(){const c=emen(),st=esit(c),nm=((me()||{}).name||'').split(' ')[0],hr=new Date().getHours(),gr=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite',l=EL.logs[today()];
-  let h=eHead('ov')+`<div class="card hero3"><h2 class="gr">${gr}${nm?', '+esc(nm):''} 🌸</h2><p class="mu" style="margin:0">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p></div>`+v2warn();
+const PHN={menstrual:['Menstruação','🩸'],follicular:['Fase folicular','🌱'],ovulatory:['Período fértil','🌼'],luteal:['Fase lútea','🌙']};
+function eGoS(s,k,v){if(EL.dirty)eSave();EL.sec=s;if(k)EL[k]=v;render();scrollTo(0,0);eNavCenter()}
+function eHd(){const nm=((me()||{}).name||'').split(' ')[0],hr=new Date().getHours(),gr=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';return `<div class="eh0"><div><small>${gr}${nm?', '+esc(nm):''} · ${new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</small><h1>Ela 🌸</h1></div><button onclick="eGoS('fas')" aria-label="Abrir calendário">📅</button></div>`}
+function eWeek(){const t=today(),s=dsAdd(t,-new Date(t+'T00:00:00').getDay());return `<div class="wk">${[0,1,2,3,4,5,6].map(i=>{const ds=dsAdd(s,i),ty=etype(ds);return `<button class="wd${ds==t?' tod':''}${ty.per?' p':''}${!ty.per&&ty.pp?' pp':''}${!ty.per&&!ty.pp&&ty.fe?' fe':''}" onclick="eDay('${ds}')" aria-label="${fdt(ds)}"><small>${ds==t?'HOJE':'DSTQQSS'[i]}</small><span>${+ds.slice(8)}</span>${EL.logs[ds]?'<i></i>':'<i class="no"></i>'}</button>`}).join('')}</div>`}
+function eRing(c){const R=78,C=2*Math.PI*R,tr=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="#f8e6ef" stroke-width="18"/>`;let sg='',dot='',em='🌸',lab='',big='',sub='';
+  const arc=(a,b,col)=>`<circle class="sg" cx="100" cy="100" r="${R}" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${Math.max(0.001,b-a)*C} ${C}" stroke-dashoffset="${-a*C}" transform="rotate(-90 100 100)"/>`,pt=p=>`<circle class="rdot" cx="${(100+R*Math.sin(p*2*Math.PI)).toFixed(1)}" cy="${(100-R*Math.cos(p*2*Math.PI)).toFixed(1)}" r="12" fill="#fff" stroke="#e8588c" stroke-width="5"/>`;
+  const ph=ePhase(c),lp=EL.per.filter(p=>p.start_date<=today()).slice(-1)[0];
+  if(c.has&&c.can){const L=Math.max(21,Math.round(c.med)),M=lp&&lp.end_date?dd2(lp.start_date,lp.end_date)+1:5;sg=arc(0,Math.min(M/L,1),'#e8588c');if(c.fert)sg+=arc(dd2(c.ls,c.fw0)/L,Math.min(1,(dd2(c.ls,c.fw1)+1)/L),'#c9a2ec');dot=pt(Math.min(1,c.days/L))}
+  else if(c.has){const p=Math.min(1,c.days/45);sg=arc(0,Math.max(p,0.02),'#ecd9f7');dot=pt(p)}
+  if(!c.has){lab='Vamos começar';big='Olá! 🌸';sub='Registre sua última menstruação para ver seu ciclo aqui.'}
+  else if(c.inP){em='🩸';lab='Menstruação:';big=c.pday+'º dia'}
+  else{em=ph?PHN[ph][1]:'🌸';lab=ph?PHN[ph][0]:'Último registro';big=ph?'Dia '+(c.days+1):pl(c.days,'dia','dias');sub=ph?'do seu ciclo (estimativa)':'desde o início da última menstruação'}
+  return `<div class="card rcard"><div class="rc"><svg viewBox="0 0 200 200" role="img" aria-label="${lab} ${big}">${tr}${sg}${dot}<text x="100" y="118" text-anchor="middle" font-size="56">${em}</text></svg></div><div class="rl">${lab}</div><div class="rbg">${big}</div><div class="rs">${sub}</div></div>`}
+function eQ(w){eOpenDia(today());setTimeout(()=>{const h=[...document.querySelectorAll('.esec .card h3')].find(x=>x.textContent.includes(w));if(h)h.scrollIntoView({behavior:'smooth',block:'center'})},80)}
+function eQuick(c,l,lp){return `<div class="qa"><button onclick="ePForm(${c.inP&&lp?`'${lp.id}'`:''})"><i class="main">🩸</i>${c.inP?'Editar menstruação':'Menstruação'}</button><button onclick="eQ('Sintomas')"><i>➕</i>Sintomas</button><button onclick="eQ('Estado emocional')"><i>😊</i>Humor</button><button onclick="eOpenDia('${today()}')"><i>📝</i>${l?'Meu dia':'Registro'}</button></div>`}
+const eT=(cl,em,t,s,go)=>`<button class="tl ${cl}" onclick="${go}"><b>${em}</b><span>${t}<small>${s}</small></span></button>`;
+function eOv(){const c=emen(),st=esit(c),l=EL.logs[today()],lp=EL.per.filter(p=>p.start_date<=today()).slice(-1)[0];
+  let h='<div class="ov2"><div class="ovl">'+eWeek()+v2warn();
   h+=EL.rem.map(r=>`<div class="rm" onclick="${r[1]}">${r[0]}</div>`).join('');
-  h+=`<div class="card sit s-${st.k}"><small class="mu">Situação do acompanhamento</small><h3 class="sit-t">${st.t}</h3><p class="mu" style="margin:0">${st.s}</p>${c.has?`<div class="kp3"><div><b>${fdt(c.ls)}</b>Última menstruação registrada</div><div><b>${c.inP?'Em andamento':pl(c.days,'dia','dias')}</b>${c.inP?'Registro atual':'desde o registro'+(c.days>=45?' · '+moText(c.days):'')}</div></div>`:''}</div>`;
-  h+=eAlert(c,1);
-  h+=`<div class="row"><button class="btn" onclick="eOpenDia('${today()}')">📝 ${l?'Editar meu dia':'Registrar o dia'}</button><button class="btn" onclick="ePForm()">🩸 Registrar menstruação</button></div>`;
+  h+=eRing(c)+eAlert(c,1)+eQuick(c,l,lp);
   if(c.has&&c.tier!='ok'&&!c.inP&&EL.v2&&!c.conf)h+=`<button class="btn s" onclick="eAbsConfirm()">Confirmo: ainda não menstruei</button>`;
+  h+='</div><div class="ovr">';
   if(!c.has)h+=`<div class="card"><h3>Vamos começar?</h3><p class="mu" style="margin:0">Registre a data da última menstruação de que você se lembra (uma data aproximada já ajuda; você pode editar depois). Se ainda não sabe, comece pelo diário. As estimativas só aparecem quando houver registros suficientes.</p></div>`;
-  else{h+=`<h4 class="h4">Próxima menstruação</h4><div class="card">${c.can?`<div class="bg3">${fd2(c.nx0)} a ${fd2(c.nx1)}</div><p class="mu" style="margin:6px 0 0">Estimativa baseada nos seus últimos ${c.ni} intervalos. Não é uma certeza.</p>`:`<p style="margin:0"><b>${NOPRED}</b></p><p class="mu" style="margin:6px 0 0;font-size:14px">${c.tier=='ok'||c.inP?relText(c):'A previsão fica indisponível durante um período prolongado sem menstruar.'}</p>`}<div class="relm"><span>Confiabilidade dos dados</span>${eRelBar(c)}</div></div>`}
+  else{h+=`<div class="card sit s-${st.k}"><small class="mu">Situação do acompanhamento</small><h3 class="sit-t">${st.t}</h3><p class="mu" style="margin:0">${st.s}</p><div class="kp3"><div><b>${fdt(c.ls)}</b>Última menstruação registrada</div><div><b>${c.inP?'Em andamento':pl(c.days,'dia','dias')}</b>${c.inP?'Registro atual':'desde o registro'+(c.days>=45?' · '+moText(c.days):'')}</div></div></div>`;
+    h+=`<h4 class="h4">Próxima menstruação</h4><div class="card">${c.can?`<div class="bg3">${fd2(c.nx0)} a ${fd2(c.nx1)}</div><p class="mu" style="margin:6px 0 0">Estimativa baseada nos seus últimos ${c.ni} intervalos. Não é uma certeza.</p>`:`<p style="margin:0"><b>${NOPRED}</b></p><p class="mu" style="margin:6px 0 0;font-size:14px">${c.tier=='ok'||c.inP?relText(c):'A previsão fica indisponível durante um período prolongado sem menstruar.'}</p>`}<div class="relm"><span>Confiabilidade dos dados</span>${eRelBar(c)}</div></div>`}
+  h+=`<h4 class="h4">Meu conteúdo de hoje</h4><div class="tiles">${[l&&l.symptoms.includes('cramps')?eT('t1','🔥','Como aliviar as cólicas','Autocuidado de hoje',"eGoS('lib','lsub','self')"):eT('t1','🌿','Autocuidado de hoje','Sugestões gerais',"eGoS('lib','lsub','self')"),eT('t2','🧘‍♀️','Respiração guiada','Um minuto para você',"eGoS('lib','lsub','self')"),eT('t3','📚','Biblioteca','Entenda seu ciclo',"eGoS('lib','lsub','lib')"),eT('t2','💞','Compartilhar','Com quem cuida de você',"eGoS('cmp')"),eT('t1','📝','Seu diário','Privado: só você vê',`eOpenDia('${today()}')`)].join('')}</div>`;
+  if(c.has){const M=lp&&lp.end_date?dd2(lp.start_date,lp.end_date)+1:Math.min(5,c.days+1);h+=`<h4 class="h4">Meus ciclos</h4><div class="card"><div class="ch"><b>Ciclo atual: ${pl(c.days+1,'dia','dias')}</b><button class="lk" onclick="eGoS('men','msub','cyc')">Ver tudo ›</button></div><small class="mu">Começou em ${fd2(c.ls)}</small><div class="dots">${Array.from({length:Math.min(c.days+1,45)},(_,i)=>`<i class="${i<M?'p':''}"></i>`).join('')}</div><button class="btn s" onclick="ePForm()">+ Registrar ciclo anterior</button></div>`}
   h+=`<h4 class="h4">Sintomas recentes</h4><div class="card">${eRecentSym()}</div>`;
   h+=`<h4 class="h4">Bem-estar da semana</h4><div class="card">${eWb()}</div>`;
   h+=`<h4 class="h4">Próximas consultas e exames</h4><div class="card">${upcoming().length?upcoming().map(x=>`<div class="li"><span>${KIND[x.kind][1]} <b>${fdt(x.day)}</b> · ${esc(x.title||KIND[x.kind][0])}${x.prof?'<br><small>'+esc(x.prof)+'</small>':''}</span></div>`).join(''):'<p class="mu" style="margin:0">Nenhuma consulta ou exame cadastrado.</p>'}<button class="btn s" onclick="eCForm()">+ Registrar consulta, exame ou orientação</button></div>`;
-  return h}
+  return h+'</div></div>'}
 const eRelBar=c=>{const r=RELN[c.rel||'none'];return `<div class="rb"><i class="${r[1]>0?'on':''}"></i><i class="${r[1]>1?'on':''}"></i><i class="${r[1]>2?'on':''}"></i><b>${r[0]}</b></div>`};
 
 
@@ -1045,13 +1127,21 @@ function ePtn(){const i=EL.inc,o=other(),on=esc(o?o.name:'ela');
   if(i.status=='pending')return `<div class="card eh" style="text-align:center"><div class="big">💌</div><h3 style="justify-content:center">Convite de ${on}</h3><p class="mu">Ela quer compartilhar com você algumas informações para que você possa cuidar melhor dela. Você verá apenas o que ela autorizar e poderá sair quando quiser.</p><button class="btn" onclick="eRpc('cycle_accept',{},'Convite aceito ❤️')">Aceitar convite</button><button class="btn s" onclick="eRevoke()">Recusar</button></div>`;
   if(i.status=='accepted')return `<div class="card eh" style="text-align:center"><div class="big">⏳</div><h3 style="justify-content:center">Aguardando ${on}</h3><p class="mu">Você aceitou. Agora ela precisa confirmar o compartilhamento.</p><button class="btn s" onclick="eRevoke()">Cancelar</button></div>`;
   const v=EL.pv;if(!v||!v.active)return `<div class="empty big">💞<br>O compartilhamento foi encerrado.</div>`;
-  const s=pcare(v),P=v.perms||{},sh=[];if(P.general)sh.push('informações gerais do ciclo');if(P.absence)sh.push('períodos prolongados sem menstruação');if(P.mood)sh.push('estado emocional');if(P.energy)sh.push('nível de energia');if((P.symptoms||[]).length)sh.push('sintomas selecionados');if(P.calendar)sh.push('calendário com fases e previsões');if(P.tips)sh.push('orientações de apoio');
-  const pc=(n,t,b,c)=>`<div class="pc ${c||''}"><b>${n} ${t}</b>${b}</div>`;
-  let h=`<div class="card hero3"><small class="mu">Hoje com ${esc(v.owner_name||'ela')}</small><h2 class="gr">Como posso cuidar dela? ❤️</h2></div>`;
-  h+=pc('1️⃣','Como ela informou que está se sentindo',`<p>${esc(s.feel)}</p>`)+pc('2️⃣','Quais situações ela compartilhou',s.shared.length?`<ul>${s.shared.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p>Nada compartilhado hoje.</p>');
-  if(P.tips)h+=pc('3️⃣','O que pode ser útil compreender agora',`<ul>${s.know.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)+pc('4️⃣','Sugestões práticas para ajudá-la',`<ul>${s.help.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)+pc('5️⃣','Pequenas atitudes para o dia',`<ul>${s.small.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,'sp2')+`<p class="mu" style="font-size:13px;text-align:center">São sugestões gerais: cada pessoa é única. Na dúvida, pergunte e escute.</p>`;
-  else h+=`<div class="pc"><b>Orientações de apoio</b><p>Ela não ativou as orientações de apoio. Você sempre pode perguntar como ela gostaria de ser apoiada.</p></div>`;
-  h+=ePtnCal(v);
+  const P=v.perms||{},sh=[],mo=P.mood?(v.moods||[]):[],en=P.energy?v.energy:null,sy=(P.symptoms||[]).length?(v.symptoms||[]):[],ab=P.absence?v.absence:null,s=pcare({...v,moods:mo,energy:en,symptoms:sy,absence:ab,menstruating:P.general?v.menstruating:false});if(P.general)sh.push('informações gerais do ciclo');if(P.absence)sh.push('períodos prolongados sem menstruação');if(P.mood)sh.push('estado emocional');if(P.energy)sh.push('nível de energia');if((P.symptoms||[]).length)sh.push('sintomas selecionados');if(P.calendar)sh.push('calendário com fases e previsões');if(P.tips)sh.push('orientações de apoio');
+    const nm=esc(v.owner_name||'ela'),mens=P.general&&v.menstruating===true;
+  const cd=(e,t,b,c)=>`<section class="pcd ${c||''}"><h3><i>${e}</i>${t}</h3>${b}</section>`,sl=k=>SYM[k]||['',String(k).replace(/^c:/,'')];
+  let h=`<div class="ph"><svg class="hs" viewBox="0 0 120 50" aria-hidden="true"><g fill="#fff" opacity=".55"><path transform="translate(8 14) scale(1.4)" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/><path transform="translate(60 2) scale(1)" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/><path transform="translate(90 22) scale(.8)" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></g></svg><small>Hoje com ${nm}</small><h2>Como posso cuidar dela hoje? ❤️</h2><p>Aqui está só o que ela escolheu compartilhar com você.</p></div>`;
+  h+='<div class="pgrid">';
+  let st='';if(mens)st+='<span class="pchip rd">🩸 Menstruada hoje</span>';if(ab)st+=`<span class="pchip lc">🌙 ${pl(ab.months,'mês','meses')} sem menstruar</span>`;
+  st+=mo.map(m=>`<span class="pchip">${(MOOD[m]||['','💭'])[1]} ${esc((MOOD[m]||[m])[0])}</span>`).join('')+sy.map(k=>`<span class="pchip sy">${sl(k)[0]?sl(k)[1]:'🩹'} ${esc(sl(k)[0]||sl(k)[1])}</span>`).join('');
+  h+=cd('💗','Como ela está hoje?',(st?`<div class="chs2">${st}</div>`:'')+(en?`<div class="en"><b>⚡ Energia: ${enL(en)}</b><div class="batt">${[1,2,3,4,5].map(i=>`<i class="${i<=en?'on':''}"></i>`).join('')}</div></div>`:'')+(!st&&!en?`<p class="mu" style="margin:0">${esc(s.feel)}</p>`:'')+(s.shared.length?`<details class="dt"><summary>Ver em texto</summary>${s.shared.map(x=>`<p>${esc(x)}</p>`).join('')}</details>`:''));
+  if(P.tips){const gi=['💐','☕','💌','🎶','🍫','🤗','🌙'];
+    h+=cd('🔎','Entenda o momento dela',s.know.map(x=>`<div class="kn"><b>💡</b><span>${esc(x)}</span></div>`).join(''),'c2');
+    h+=cd('🤝','Como posso ajudá-la?',`<p class="mu" style="margin:0 0 4px;font-size:13px">Toque para marcar o que você já fez.</p>`+s.help.map(x=>`<div class="ck" onclick="this.classList.toggle('done')"><span>${esc(x)}</span></div>`).join(''));
+    h+=cd('💞','Pequenos gestos de carinho',`<div class="gst">${s.small.map((x,i)=>`<div class="gs g${i%3}"><b>${gi[i%gi.length]}</b><span>${esc(x)}</span></div>`).join('')}</div>`,'c4')}
+  else h+=cd('🤍','Orientações de apoio','<p class="mu" style="margin:0">Ela não ativou as orientações de apoio. Você sempre pode perguntar como ela gostaria de ser apoiada.</p>');
+  h+='</div>';
+  h+=P.calendar===true?ePtnCal(v):cd('📅','Calendário dela','<p class="mu" style="margin:0">🔒 Ela não compartilhou o calendário. Se quiser, ela pode ativar a qualquer momento.</p>');
   h+=`<button class="btn s" onclick="go('mais');tool('cart')">💌 Escrever uma cartinha para ela</button><div class="pr"><b>🔒 O que ela compartilhou com você:</b> ${sh.length?sh.join(', '):'nada além de você estar conectado'}.<br>Você não vê o diário nem informações íntimas${P.calendar?'':', nem o histórico menstrual'}, e não pode editar nada. Ela pode mudar isso a qualquer momento.</div><button class="btn s" onclick="eRevoke()">Sair do compartilhamento</button><p class="mu disc">${DISCL}</p>`;return h}
 
 /* ---------- ajustes, lembretes e privacidade (dentro da seção 05) ---------- */
