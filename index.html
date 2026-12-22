@@ -448,8 +448,15 @@ body.elab{background:linear-gradient(180deg,#fff1f6,#f7edfb 55%,#fff1f6)}
 }
 @media(min-width:1300px){.ela{max-width:1240px}.ov2{grid-template-columns:440px 1fr}}
 
+/* ===== botão voltar ao topo ===== */
+#top{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:var(--pri);color:#fff;box-shadow:0 8px 22px rgba(122,18,54,.28);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(12px) scale(.9);transition:opacity .25s,transform .25s,visibility .25s}
+#top.show{opacity:1;visibility:visible;transform:none}#top:active{transform:scale(.92)}#top svg{width:22px;height:22px}
+body.elab #top{background:#e8588c}
+@media(min-width:900px){#top{right:28px;bottom:28px;width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){#top{transition:none}}
 </style></head><body>
 <div id="app"></div><div id="sh"></div><nav class="nav" id="nav"></nav>
+<button id="top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
 <script>
 const SB_URL='https://puypbbcmtwmrvwepfind.supabase.co',SB_KEY='sb_publishable_hJxSPvRWNc9Ru66McejhuA_ZkUEXiGs';
 const sb=supabase.createClient(SB_URL,SB_KEY);
@@ -1348,4 +1355,13 @@ async function eWipe(){if(!await askBox('Apagar TODOS os seus registros do ciclo
   await sb.rpc('cycle_revoke');EL.pd=null;EL.dr=null;EL.ad=null;EL.adDirty=0;T('Dados apagados');await loadEla()}
 
 
-</script></body></html>
+</script><script>
+(function(){const b=document.getElementById('top');if(!b)return;let t=0;
+const upd=()=>{t=0;const on=(window.scrollY||document.documentElement.scrollTop)>360;b.classList.toggle('show',on);b.tabIndex=on?0:-1};
+addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);
+let raf=0;const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0;document.documentElement.style.scrollBehavior=''}};
+['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,stop,{passive:true}));
+b.addEventListener('click',()=>{stop();const y0=window.scrollY||document.documentElement.scrollTop;if(y0<=0)return;const dur=Math.min(900,Math.max(400,y0*0.35)),t0=performance.now(),ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;document.documentElement.style.scrollBehavior='auto';
+const step=n=>{const k=Math.min(1,(n-t0)/dur);window.scrollTo(0,Math.round(y0*(1-ease(k))));if(k<1)raf=requestAnimationFrame(step);else{raf=0;document.documentElement.style.scrollBehavior=''}};raf=requestAnimationFrame(step)});upd()})();
+</script>
+</body></html>
