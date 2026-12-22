@@ -27,3 +27,6 @@
 - Rode `supabase/migrations/004_ela_v3.sql` no Supabase (depois da 002 e da 003). Sem ela, o app continua funcionando e mostra um aviso nos recursos que dependem dela.
 - Novos recursos (todos privados, nunca compartilhados com o companheiro): intensidade de cólicas e estresse no diário, **Padrões** ("Conheça melhor seu corpo"), **Corpo** (mapa corporal), **Meu momento**, **Minha consulta** (dúvidas, histórico e resumo em PDF), lembretes personalizados, biblioteca por categorias com recomendações e **Minha jornada**.
 - `cycle_partner_view`, convites, permissões e revogação não foram alterados.
+
+## Tema claro / escuro
+Botão redondo (lua/sol) no canto inferior direito, acima da barra de navegação. A escolha fica salva no aparelho (`localStorage.entheme`); o padrão é o tema claro. O tema escuro usa tons de ameixa e rosa suave, e as cores vêm de variáveis CSS e de regras `html[data-theme=dark]` ao fim do CSS.
