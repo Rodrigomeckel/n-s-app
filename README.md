@@ -22,3 +22,8 @@
 3. A aba tem 5 seções: 01 Visão geral · 02 Saúde menstrual (Ciclos, Calendário, Ausência) · 03 Diário e bem-estar · 04 Conhecimento e autocuidado · 05 Compartilhamento.
 4. Previsões só aparecem com histórico real suficiente e regular; nunca se usa ciclo padrão de 28 dias. Ausência prolongada (cerca de 3 meses ou mais) gera aviso informativo, sem diagnóstico.
 5. Compartilhamento: ela escolhe cada permissão (todas desligadas por padrão), convida, ele aceita, ela confirma. Ele só recebe o que ela autorizou, só de hoje, pela função `cycle_partner_view`; não lê nenhuma tabela. Pode revogar a qualquer momento.
+
+## Aba Ela · evolução 3.0
+- Rode `supabase/migrations/004_ela_v3.sql` no Supabase (depois da 002 e da 003). Sem ela, o app continua funcionando e mostra um aviso nos recursos que dependem dela.
+- Novos recursos (todos privados, nunca compartilhados com o companheiro): intensidade de cólicas e estresse no diário, **Padrões** ("Conheça melhor seu corpo"), **Corpo** (mapa corporal), **Meu momento**, **Minha consulta** (dúvidas, histórico e resumo em PDF), lembretes personalizados, biblioteca por categorias com recomendações e **Minha jornada**.
+- `cycle_partner_view`, convites, permissões e revogação não foram alterados.
