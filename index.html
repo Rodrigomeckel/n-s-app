@@ -842,6 +842,20 @@ div.ph{aspect-ratio:auto}
 @media (max-width:359px){.phd{gap:6px}.phd h2{font-size:17.5px}.pha{gap:2px}.pha .btn{width:36px;height:36px}.hm .hero .btn{transform:scale(.85);transform-origin:top right;top:8px;right:8px}.hm .hero{padding-top:52px}.mtb .btn,.mtb button{font-size:12px;padding-left:10px;padding-right:8px;gap:5px}}
 @media (max-width:359px){.pg .mtb button{font-size:11.5px!important;padding-left:8px!important;padding-right:6px!important;gap:4px!important}.pg .mtb button svg{width:15px;height:15px;flex:none}}
 @media (max-width:359px){.pg .mtb .sel{font-size:11.5px;gap:4px;padding-left:8px;padding-right:6px}.pg .mtb .sel svg{width:15px;height:15px;flex:none}}
+
+.atr{display:flex;flex-direction:column;gap:14px;margin:14px 0}.atr .card{margin:0}
+.atc{border-radius:28px;padding:22px;color:#fff;background:linear-gradient(150deg,#8a3c6c,#4d2c5e)}.atc.hi{background:linear-gradient(150deg,#a92f55,#55234f)}
+.atc small{display:block;font-weight:700;opacity:.85}.atd{display:block;font-size:22px;margin:2px 0}.atc>span{font-size:13px;opacity:.85}
+.atn{display:flex;align-items:center;gap:12px;margin:12px 0}.atn strong{font-size:68px;line-height:1;letter-spacing:-2px}.atn em{font-style:normal;font-size:14px;font-weight:700;line-height:1.3}
+.atl{position:relative;height:10px;border-radius:9px;background:rgba(255,255,255,.22)}.atl i{display:block;height:100%;border-radius:9px;background:#ffd1e0}.atl u{position:absolute;top:-3px;width:3px;height:16px;margin-left:-1px;background:#fff;border-radius:3px}
+.atls{position:relative;height:20px;font-size:11px;margin-top:5px}.atls span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.atc h4{margin:12px 0 4px;font-size:17px;line-height:1.3}.atc p{margin:0;font-size:14px;line-height:1.5}
+.ats{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--tile);padding:12px 0;margin:0;color:var(--txt);font:inherit;font-size:13.5px;line-height:1.45;height:auto;cursor:pointer}
+.ats i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--pri);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800}.ats.done i{background:var(--pri);color:#fff}.ats.done i::before{content:'✓'}
+.ats b{display:block;font-size:14.5px;color:var(--wine)}.ats.done span{opacity:.6}
+.atw{display:flex;flex-wrap:wrap;gap:8px}.atw span{background:var(--tile);border-radius:99px;padding:8px 12px;font-size:13px;font-weight:600}
+.atx{border-left:6px solid #e0476a}.atx p{line-height:1.5}
+.atq{background:var(--tile);border-radius:18px 18px 18px 4px;padding:14px 16px;line-height:1.5}
 </style></head><body>
 <div id="app"></div><div id="sh"></div><nav class="nav" id="nav"></nav>
 <button id="tg" type="button" aria-label="Mudar para o modo escuro" title="Modo escuro" aria-pressed="false"></button>
@@ -1438,14 +1452,43 @@ async function eFinSave(id){const p=EL.per.find(x=>x.id==id),e=$('fe').value,b=$
 function eFas(){const m=fasModel(EL.per,EL.logs),sh=EL.share,o=other(),on=esc(o?o.name:'ele'),act=sh&&sh.status=='active'&&sh.perms&&sh.perms.calendar===true;
   return eHead('fas','Em que fase você está e o que esperar nos próximos dias.')+v2warn()+fasView(m,{})+`<div class="pr">${act?`👀 Este calendário está compartilhado com ${on}. Você pode desativar em Compartilhar a qualquer momento.`:`🔒 Só você vê este calendário. Para que ${on} também veja, ative “Calendário e fases” em Compartilhar.`}</div><button class="btn s" onclick="setSec('cmp')">💞 Ir para Compartilhar</button><p class="mu" style="font-size:12.5px;text-align:center;line-height:1.5">As fases e datas são estimativas baseadas nos seus registros e não servem para evitar nem planejar gravidez.</p>`}
 /* ---- companheiro: fase de hoje em destaque, com as cores (só se ela compartilhou o calendário) ---- */
+/* ---- companheiro: acompanhamento quando a menstruação está atrasada ---- */
+const atKey=ls=>'en-atraso-'+ls;
+function atGet(ls){try{return JSON.parse(localStorage.getItem(atKey(ls)))||[]}catch(e){return[]}}
+function atTick(el,ls,i){const on=el.classList.toggle('done'),a=atGet(ls).filter(x=>x!==i);if(on)a.push(i);el.setAttribute('aria-pressed',on);try{localStorage.setItem(atKey(ls),JSON.stringify(a))}catch(e){}}
+function ptnLast(){const a=((EL.pcal&&EL.pcal.periods)||[]).slice().sort((x,y)=>x.start_date<y.start_date?-1:1),p=a[a.length-1];if(!p)return null;
+  return{p,a,days:dd2(p.start_date,today()),txt:fdt(p.start_date)+(p.end_date?' a '+fdt(p.end_date):''),dur:p.end_date?dd2(p.start_date,p.end_date)+1:0}}
+async function atCopy(t){try{await navigator.clipboard.writeText(t);T('Copiado ❤️')}catch(e){prompt('Copie o texto:',t)}}
+function atMsg(){atCopy('Amor, vi no app que já faz um tempo desde a sua última menstruação anotada. Você menstruou depois disso? Como você está se sentindo? Quero te ajudar no que precisar, e posso ir com você ao médico, se quiser. ❤️')}
+function atResumo(){const l=ptnLast();if(!l)return;atCopy('Resumo para a consulta\nÚltima menstruação registrada: '+l.txt+(l.dur?' ('+pl(l.dur,'dia','dias')+')':'')+'\nDias desde o início dela: '+l.days+'\nRegistros no app:\n'+l.a.slice(-6).map(x=>'- '+fdt(x.start_date)+(x.end_date?' a '+fdt(x.end_date):'')).join('\n'))}
+function ePtnLate(l,nm){
+  const d=l.days,high=d>=90,mid=d>=45,ls=l.p.start_date,done=atGet(ls),pos=Math.min(100,d/120*100);
+  const head=high?['🩺','Já passou de 3 meses: hora de marcar ginecologista','Ficar 90 dias ou mais sem menstruar precisa ser avaliado, mesmo que o ciclo dela costume variar.']:mid?['⏳','Atraso importante','Vale fazer um teste de gravidez, se houver chance, e já pensar em uma consulta.']:['👀','Ciclo um pouco atrasado','Pode acontecer. Conversem e acompanhem os próximos dias.'];
+  const steps=[['Confirmar os registros',`Pergunte se ${nm} menstruou depois de ${fd2(ls)} e não anotou. Se sim, ela registra no app dela.`],
+    ['Teste de gravidez','Se existir qualquer chance, mesmo usando proteção. É o primeiro passo antes de pensar em outras causas.'],
+    [high?'Marcar o ginecologista':'Planejar uma consulta','No SUS, comecem pela UBS. O médico pode pedir exames de sangue e ultrassom.'],
+    ['Anotar o que mudou','Sono, estresse, peso, alimentação, exercícios, remédios ou anticoncepcional.'],
+    ['Cuidar sem pressionar','Ofereça companhia e escuta. Evite cobrar ou tirar conclusões.']];
+  const why=[['🤰','Gravidez'],['😮‍💨','Estresse e pouco sono'],['⚖️','Mudança de peso ou de alimentação'],['🏃‍♀️','Exercício intenso'],['💊','Anticoncepcional ou remédios'],['🧬','Ovários policísticos (SOP)'],['🦋','Tireoide ou prolactina']];
+  return `<section class="atr">
+  <div class="atc ${high?'hi':''}"><small>Última menstruação registrada</small><b class="atd">${l.txt}</b>${l.dur?`<span>durou ${pl(l.dur,'dia','dias')}</span>`:''}
+    <div class="atn"><strong>${d}</strong><em>dias desde<br>o início dela</em></div>
+    <div class="atl"><i style="width:${pos}%"></i><u style="left:${35/1.2}%"></u><u style="left:75%"></u></div><div class="atls"><span style="left:${35/1.2}%">35 dias</span><span style="left:75%">3 meses</span></div>
+    <h4>${head[0]} ${head[1]}</h4><p>${head[2]}</p></div>
+  <div class="card"><h3>🧭 Plano de vocês dois</h3><p class="mu">Toque para marcar o que já fizeram.</p>${steps.map((x,i)=>`<button class="ats${done.includes(i)?' done':''}" aria-pressed="${done.includes(i)}" onclick="atTick(this,'${ls}',${i})"><i></i><span><b>${x[0]}</b>${x[1]}</span></button>`).join('')}</div>
+  <div class="card"><h3>🔬 O que pode estar acontecendo</h3><p class="mu">Os hormônios dela podem estar irregulares, mas o app não tem como saber o motivo. Estas são causas comuns de atraso:</p><div class="atw">${why.map(x=>`<span>${x[0]} ${x[1]}</span>`).join('')}</div></div>
+  <div class="card atx"><h3>🚨 Não esperem a consulta se houver</h3><p>Dor forte na barriga ou na pelve, sangramento muito intenso, desmaio, ou teste positivo com dor ou sangramento: procurem um pronto-socorro.</p><p class="mu">Contem ao médico também se notarem leite saindo do seio, dor de cabeça frequente, visão alterada, queda de cabelo, muita acne ou pelos novos.</p></div>
+  <div class="card"><h3>💬 Como puxar o assunto</h3><p class="atq">“Amor, vi que faz um tempo desde a sua última menstruação anotada. Como você está? Quero te ajudar, e posso ir com você ao médico.”</p><button class="btn" onclick="atMsg()">Copiar mensagem</button><button class="btn s" onclick="atResumo()">📋 Copiar resumo para a consulta</button></div></section>`}
 function ePtnPhase(v){
   if(!v.perms||v.perms.calendar!==true||!EL.pcal)return '';
   const m=fasModel(EL.pcal.periods||[],null),t=m.t,r=m.type(t),mens=r.per,k=mens?'m':r.ph||'n',nm=esc(EL.pcal.owner_name||v.owner_name||'ela');
-  const title=mens?'Menstruação':r.late?'Fim do ciclo':r.ph=='o'?'Ovulação estimada':r.ph?'Fase '+PH[r.ph][0].toLowerCase():'Sem estimativa no momento';
-  const em=mens?'🩸':r.ph?PH[r.ph][1]:'🗓️',open=`EL.fv={m:fasModel(EL.pcal.periods||[],null),o:{ptn:1}};dpOpen('${t}',EL.fv.m,EL.fv.o)`;
+  const l=ptnLast(),atr=!!l&&!mens&&l.days>35&&(!r.ph||r.late);
+  const title=atr?'Menstruação atrasada':mens?'Menstruação':r.late?'Fim do ciclo':r.ph=='o'?'Ovulação estimada':r.ph?'Fase '+PH[r.ph][0].toLowerCase():'Sem estimativa no momento';
+  const em=atr?'⏰':mens?'🩸':r.ph?PH[r.ph][1]:'🗓️',open=`EL.fv={m:fasModel(EL.pcal.periods||[],null),o:{ptn:1}};dpOpen('${t}',EL.fv.m,EL.fv.o)`;
   let bar='';if(r.ph&&r.cs&&r.L&&!r.late)for(let i=0;i<r.L;i++){const d=dsAdd(r.cs,i),q=m.type(d);bar+=`<i class="k${q.per||q.pp?'m':q.ph||'n'}${d==t?' on':''}"></i>`}
-  const sub=r.ph?(mens?'Hoje ela está menstruada'+(r.ph=='m'?' (também é fase folicular)':''):PH[r.ph][2]):'Ainda não há registros suficientes, ou o ciclo saiu do padrão esperado.'+(m.c.ls?' Último início registrado por ela: '+fdt(m.c.ls)+'.':' Ela ainda não registrou nenhuma menstruação.');
-  return `<section class="ptph"><div class="dph2 h${k}"><div class="dpem">${em}</div><small>Fase de ${nm} hoje</small><h3>${em} ${title}</h3><p>${sub}</p><div class="dpch">${r.d?`<span>Dia ${r.d} do ciclo</span>`:''}${r.ph?`<span>${mens?'Registrado':'Estimativa'}</span>`:''}</div></div><div class="ptb">${bar?`<div class="dpbar">${bar}</div>`:''}${bar?'<div class="ptlg"><span><i class="km"></i>Menstruação</span><span><i class="kf"></i>Folicular</span><span><i class="ko"></i>Ovulação</span><span><i class="kl"></i>Lútea</span></div>':''}${m.c.can&&!m.c.inP?`<p class="mu">Próxima menstruação entre <b>${fd2(m.c.nx0)}</b> e <b>${fd2(m.c.nx1)}</b> (estimativa).</p>`:''}<button class="btn s" onclick="${open}">Ver detalhes de hoje</button></div></section>`}
+  const sub=atr?'Por causa do atraso, o app não estima a fase nem a próxima data. Veja abaixo o que vocês podem fazer.':r.ph?(mens?'Hoje ela está menstruada'+(r.ph=='m'?' (também é fase folicular)':''):PH[r.ph][2]):'Ainda não há registros suficientes, ou o ciclo saiu do padrão esperado.'+(m.c.ls?' Último início registrado por ela: '+fdt(m.c.ls)+'.':' Ela ainda não registrou nenhuma menstruação.');
+  if(atr)return ePtnLate(l,nm);
+  return `<section class="ptph"><div class="dph2 h${k}">${atr?'':`<div class="dpem">${em}</div>`}<small>Fase de ${nm} hoje</small><h3>${em} ${title}</h3><p>${sub}</p><div class="dpch">${r.d&&!atr?`<span>Dia ${r.d} do ciclo</span>`:''}${r.ph&&!atr?`<span>${mens?'Registrado':'Estimativa'}</span>`:''}</div></div><div class="ptb">${l&&!atr?`<p class="mu">Última menstruação registrada: <b>${l.txt}</b></p>`:''}${bar?`<div class="dpbar">${bar}</div>`:''}${bar?'<div class="ptlg"><span><i class="km"></i>Menstruação</span><span><i class="kf"></i>Folicular</span><span><i class="ko"></i>Ovulação</span><span><i class="kl"></i>Lútea</span></div>':''}${m.c.can&&!m.c.inP?`<p class="mu">Próxima menstruação entre <b>${fd2(m.c.nx0)}</b> e <b>${fd2(m.c.nx1)}</b> (estimativa).</p>`:''}<button class="btn s" onclick="${open}">Ver detalhes de hoje</button></div></section>`}
 function ePtnCal(v){const P=v.perms||{};if(P.calendar!==true)return '';const d=EL.pcal;
   if(!d)return `<div class="pc"><b>📅 Calendário dela</b><p>Não foi possível carregar o calendário agora. Atualize a tela em instantes.</p></div>`;
   return `<h4 class="h4">📅 Calendário dela</h4>`+fasView(fasModel(d.periods||[],null),{ptn:1,name:d.owner_name||v.owner_name})+`<div class="pr">🔒 Ela escolheu compartilhar este calendário com você e pode desativar quando quiser. São estimativas baseadas nos registros dela, não um diagnóstico.</div>`}
