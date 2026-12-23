@@ -418,7 +418,7 @@ body.elab{background:linear-gradient(180deg,#fff1f6,#f7edfb 55%,#fff1f6)}
 .ela .enav button.on{background:none;color:var(--wine)}.ela .enav button.on span{background:var(--pri);transform:scale(1.08);box-shadow:0 6px 14px rgba(232,88,140,.4)}
 .ela .seg{background:#fde6ef}.ela .sit-t{color:var(--wine)}.ela .hero3{background:linear-gradient(135deg,#ffe3ee,#eddcfa)}
 /* companheiro */
-.ph{position:relative;overflow:hidden;border-radius:30px;padding:22px 20px;background:linear-gradient(135deg,#ffd6e6,#e6d3fa);color:var(--wine);box-shadow:var(--sh);margin-bottom:12px}.ph small{font-weight:700;opacity:.8}.ph h2{margin:4px 0 6px;font-size:27px;line-height:1.2}.ph p{margin:0;font-size:14px;opacity:.85}.hs{position:absolute;right:6px;top:6px;width:120px;animation:epop 1s both}
+div.ph{position:relative;overflow:hidden;border-radius:30px;padding:22px 20px;background:linear-gradient(135deg,#ffd6e6,#e6d3fa);color:var(--wine);box-shadow:var(--sh);margin-bottom:12px}div.ph small{font-weight:700;opacity:.8}div.ph h2{margin:4px 0 6px;font-size:27px;line-height:1.2}div.ph p{margin:0;font-size:14px;opacity:.85}.hs{position:absolute;right:6px;top:6px;width:120px;animation:epop 1s both}
 .pcd{background:#fff;border-radius:28px;padding:16px;margin:14px 0;box-shadow:var(--sh);animation:efu .5s both}.pcd h3{margin:0 0 12px;font-size:18px;color:var(--wine);display:flex;align-items:center;gap:10px}.pcd h3 i{font-style:normal;width:38px;height:38px;border-radius:50%;background:#fde6ef;display:grid;place-items:center;font-size:19px}
 .pcd.c2{background:linear-gradient(160deg,#fff,#f6ecfd)}.pcd.c4{background:linear-gradient(160deg,#fff,#fff0f5)}
 .pchip{display:inline-flex;gap:6px;align-items:center;padding:8px 13px;border-radius:99px;background:#fdeaf2;font-weight:700;font-size:14px;margin:0 6px 8px 0;color:var(--wine)}.pchip.sy{background:#f1e6fc}.pchip.rd{background:var(--pri);color:#fff}.pchip.lc{background:#e8dcf7}
@@ -444,7 +444,7 @@ body.elab{background:linear-gradient(180deg,#fff1f6,#f7edfb 55%,#fff1f6)}
 .ovr .tiles{flex-wrap:wrap;overflow:visible}.ovr .tl{width:calc(33.3% - 8px);min-width:150px;flex:1 1 150px}
 .rc{max-width:280px}.wd span{width:44px;height:44px}
 .pgrid{columns:2;column-gap:18px}.pgrid .pcd{break-inside:avoid;margin:0 0 18px}
-.ph{padding:30px 32px}.ph h2{font-size:34px}.hs{width:180px}
+div.ph{padding:30px 32px}div.ph h2{font-size:34px}.hs{width:180px}
 .gs{width:190px}.ela .pr,.ela>.btn{max-width:100%}
 }
 @media(min-width:1300px){.ela{max-width:1240px}.ov2{grid-template-columns:440px 1fr}}
@@ -546,7 +546,7 @@ html[data-theme=dark] .dots i{background:#422f49}
 html[data-theme=dark] .ela .enav button span{background:#493d4d}
 html[data-theme=dark] .ela .seg{background:#4c304b}
 html[data-theme=dark] .ela .hero3{background:linear-gradient(135deg,#4d2e4c,#412b4a)}
-html[data-theme=dark] .ph{background:linear-gradient(135deg,#4b2a49,#3e2948)}
+html[data-theme=dark] div.ph{background:linear-gradient(135deg,#4b2a49,#3e2948)}
 html[data-theme=dark] .pcd{background:#493d4d}
 html[data-theme=dark] .pcd h3 i{background:#4c304b}
 html[data-theme=dark] .pcd.c2{background:linear-gradient(160deg,#493d4d,#45334c)}
@@ -595,6 +595,80 @@ html[data-theme=dark] #tg{box-shadow:0 8px 22px rgba(0,0,0,.4)}
 html[data-theme=dark] .rg{stroke:rgba(255,220,235,.32)}html[data-theme=dark] .rg.sel{stroke:#f4c2d6}
 html[data-theme=dark] .bs{fill:#44374f;stroke:rgba(255,220,235,.22)}html[data-theme=dark] .bt{fill:#392e44;stroke:rgba(255,220,235,.26)}
 html[data-theme=dark] .rtrk{stroke:#4a3c55}html[data-theme=dark] .rdot{fill:#2e2438}
+/* ===== Fases no calendário + registro de menstruação ===== */
+.ed.pf{background:#e7d9fb}.ed.po{background:#f8dc8a;color:#5c4300}.ed.pl{background:#cfe3f7}
+.ed.pk{border:1.5px dashed rgba(122,31,77,.3)}.ed.pk.pf{background:#f3ecfc;border-color:#c3a6ee}.ed.pk.po{background:#fcefc4;border-color:#e0b93d}.ed.pk.pl{background:#e6f0fa;border-color:#9bbfe8}
+.ed.cpp{background:#fde7ef;border:2px dashed #e0568a;box-shadow:none}
+.ed.co{background:#f2c94c;color:#4a3500;font-weight:800;box-shadow:inset 0 0 0 2px #c79a00}.ed.pk.co{background:#f8dc8a}
+.ed.fw::after{content:'';position:absolute;left:24%;right:24%;bottom:3px;height:3px;border-radius:3px;background:#e9b829}
+.lgd .lgm{background:#e0568a}.lgd .lgf{background:#e7d9fb;box-shadow:inset 0 0 0 1px #c3a6ee}.lgd .lgo{background:#f8dc8a;box-shadow:inset 0 0 0 1px #e0b93d}.lgd .lgl{background:#cfe3f7;box-shadow:inset 0 0 0 1px #9bbfe8}.lgn{font-size:12px;margin:8px 0 0;line-height:1.45}
+.wd.phf span{background:#e7d9fb;color:#5b2a86}.wd.pho span{background:#f8dc8a;color:#5c4300}.wd.phl span{background:#cfe3f7;color:#1f4a78}
+.pfh{display:flex;gap:12px;align-items:center;margin:2px 0 14px}.pfh h3{margin:0}.pfh p{margin:3px 0 0;font-size:13px;color:var(--mut);line-height:1.4}
+.pfi{flex:none;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#fbd0e0,#f2b8d2);box-shadow:var(--sh);animation:pfp .6s both}
+.pfc{background:#fff;border-radius:20px;padding:14px;margin:10px 0;box-shadow:0 2px 10px rgba(122,18,54,.06)}.pfc input[type=date]{margin:0}
+.pfl{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.pfl b{color:var(--wine)}.pfl em{font-style:normal;font-size:12px;color:var(--mut);background:var(--tile);border-radius:99px;padding:2px 10px}.pfl em.req{background:#fde0ea;color:#a3254f}
+.pq{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pq button{border:0;background:var(--tile);color:var(--wine);border-radius:99px;padding:8px 13px;font-size:13.5px;font-weight:600;transition:transform .15s,background .2s}.pq button:active{transform:scale(.94)}.pq button.on{background:var(--pri);color:#fff}
+.pfsum{background:linear-gradient(135deg,#fff0f5,#f3e8fb);border-radius:20px;padding:14px;margin:10px 0;animation:pfp .35s both}.pfsum:empty{display:none}
+.pfsr{display:flex;align-items:center;gap:8px}.pfp{flex:none;text-align:center;font-weight:800;color:#fff;background:#e0568a;border-radius:14px;padding:8px 12px;display:grid;line-height:1.15}.pfp small{font-size:10.5px;font-weight:600;opacity:.9}.pfp.op{background:transparent;color:var(--mut);border:2px dashed #e0a4bc}
+.pfl2{flex:1;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,#e0568a 0 6px,transparent 6px 10px)}
+.pfst{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--wine)}.pfd{display:inline-flex;gap:3px;align-items:center}.pfd i{width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#e0568a;animation:pfp .4s both}.pfd em{font-style:normal;font-size:12px}
+.pferr{display:none;background:#fde8e8;color:#9b1c1c;border-radius:14px;padding:10px 12px;font-size:13.5px;margin:8px 0}.pferr.on{display:block;animation:pfp .25s both}.pferr .lk{color:#9b1c1c;text-decoration:underline;font-weight:700;padding:0;background:none;border:0}
+.pfb{transition:background .3s,transform .15s}.pfb.ld{opacity:.7}.pfb.ok{background:#3aa876}
+.ong{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-left:6px solid #e0568a}.ong>div{flex:1;min-width:180px}.ong b{display:block;color:var(--wine)}.ong small{color:var(--mut)}.ongi{font-size:28px}.ong .btn{height:46px;margin:0;font-size:15px;width:auto;padding:0 18px}
+@keyframes pfp{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pfi,.pfsum,.pferr,.pfd i{animation:none}}
+html[data-theme=dark] .ed.pf{background:#54417a}html[data-theme=dark] .ed.po{background:#8a6f26;color:#fff3c9}html[data-theme=dark] .ed.pl{background:#35557a}
+html[data-theme=dark] .ed.pk.pf{background:#3f3558;border-color:#8a6cc0}html[data-theme=dark] .ed.pk.po{background:#4d4228;border-color:#b08e2e}html[data-theme=dark] .ed.pk.pl{background:#34445c;border-color:#5f86b6}
+html[data-theme=dark] .ed.cpp{background:#4a2a3c;border-color:#d9698c}html[data-theme=dark] .ed.co,html[data-theme=dark] .ed.pk.co{background:#b8912a;color:#fff8e0;box-shadow:inset 0 0 0 2px #e6bf55}
+html[data-theme=dark] .lgd .lgf{background:#54417a;box-shadow:none}html[data-theme=dark] .lgd .lgo{background:#8a6f26;box-shadow:none}html[data-theme=dark] .lgd .lgl{background:#35557a;box-shadow:none}
+html[data-theme=dark] .wd.phf span{background:#54417a;color:#e9ddfb}html[data-theme=dark] .wd.pho span{background:#8a6f26;color:#fff3c9}html[data-theme=dark] .wd.phl span{background:#35557a;color:#d6e6f6}
+html[data-theme=dark] .pfc{background:#3a2f45}html[data-theme=dark] .pfsum{background:linear-gradient(135deg,#43304d,#35304c)}html[data-theme=dark] .pfi{background:linear-gradient(135deg,#6a3350,#553462)}
+html[data-theme=dark] .pferr{background:#4a2530;color:#f4b6c2}html[data-theme=dark] .pferr .lk{color:#f4b6c2}html[data-theme=dark] .pfl em.req{background:#58283e;color:#f4b6c2}html[data-theme=dark] .pfp.op{border-color:#7a4a63}
+
+/* ---- janela flutuante do dia ---- */
+body.dplock{overflow:hidden}
+.dpo{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(35,12,28,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:dpf .18s ease}
+.dpc{width:100%;max-width:400px;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:28px;background:var(--card);color:var(--txt);box-shadow:0 24px 60px rgba(0,0,0,.35);animation:dpu .26s cubic-bezier(.2,.9,.3,1.2)}
+.dpo.swap,.dpo.swap .dpc{animation:none}
+.dph2{position:relative;overflow:hidden;text-align:center;padding:12px 16px 18px;color:#fff}
+.dph2.hm{background:linear-gradient(150deg,#ee6d9d,#a8325c)}.dph2.hf{background:linear-gradient(150deg,#a284d6,#5f4398)}.dph2.ho{background:linear-gradient(150deg,#ffe08a,#e6a92c);color:#4a3500}.dph2.hl{background:linear-gradient(150deg,#6f9fd0,#38618c)}.dph2.hn{background:linear-gradient(150deg,#a58a99,#6c5564)}
+.dptop{display:flex;align-items:center;gap:6px}.dptop span{font-size:13px;font-weight:700;min-width:96px;opacity:.95}
+.dptop button{width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.24);color:inherit;font-size:20px;line-height:1;cursor:pointer}.dptop .dpx{margin-left:auto;font-size:15px}
+.dpem{position:absolute;right:-6px;bottom:-14px;font-size:92px;opacity:.22;pointer-events:none}
+.dpday{font-size:64px;font-weight:800;line-height:1;margin-top:4px}.dpdt{font-size:14px;opacity:.92}.dpdt::first-letter{text-transform:uppercase}
+.dph2 h3{margin:10px 0 8px;font-size:21px;color:inherit}
+.dpch{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.dpch span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.24)}
+.dpb{padding:14px 16px 16px}
+.dpsec{margin-bottom:12px}.dpsec>b,.dplb b{font-size:14px;color:var(--wine)}.dpsec p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--mut)}
+.dplb{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--mut)}.dpsm{font-size:11.5px}
+.dpbar{display:flex;gap:1.5px;align-items:center;height:22px;margin:4px 0}.dpbar i{flex:1;height:10px;border-radius:3px}.dpbar i.on{height:22px;box-shadow:0 0 0 2px var(--wine);position:relative}
+.dpbar .km{background:#e0568a}.dpbar .kf{background:#a284d6}.dpbar .ko{background:#f2c94c}.dpbar .kl{background:#6f9fd0}.dpbar .kn{background:var(--tile)}
+.dpkp{display:flex;gap:8px;margin-bottom:12px}.dpkp div{flex:1;text-align:center;font-size:11.5px;color:var(--mut);background:var(--bg);border-radius:16px;padding:9px 6px}.dpkp b{display:block;font-size:17px;color:var(--txt)}
+.dpnote{background:var(--bg);border-radius:16px;padding:10px 12px;margin-bottom:12px;font-size:13.5px;line-height:1.45}.dpnote b{display:block;color:var(--wine)}.dpnote.gold{box-shadow:inset 4px 0 0 #e9b829}
+.dpact .btn{width:100%;margin:8px 0 0}.dp2{display:flex;gap:8px}.dp2 .btn{flex:1;font-size:13.5px;padding-left:6px;padding-right:6px}
+@keyframes dpf{from{opacity:0}}@keyframes dpu{from{opacity:0;transform:translateY(24px) scale(.94)}}
+@media (prefers-reduced-motion:reduce){.dpo,.dpc{animation:none}}
+
+/* atualização em segundo plano: sem piscar */
+#app.still :is(.pg,.mg>div,.dts u,.ev,.hero2,.ring,.rm,.fb,.vb button,.hb2 u,.pc,.ela>*,.ela .esec,.rc,.hs,.pcd){animation:none!important}
+
+/* janela do dia no computador: larga, em duas colunas */
+@media (min-width:900px){
+ .dpo{padding:32px}
+ .dpc{position:relative;display:grid;grid-template-columns:290px minmax(0,1fr);max-width:920px;max-height:92vh;overflow:hidden}
+ .dph2{position:static;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 22px 28px}
+ .dptop{position:absolute;left:16px;top:16px;width:258px;justify-content:center}
+ .dptop .dpx{position:absolute;right:16px;top:16px;left:auto;margin:0;background:var(--bg);color:var(--txt)}
+ .dptop{position:static;width:auto;margin:-40px 0 18px}
+ .dpem{position:static;opacity:1;font-size:54px;line-height:1.2}
+ .dpday{font-size:88px}.dph2 h3{font-size:25px}
+ .dpb{overflow-y:auto;min-height:0;max-height:92vh;padding:60px 24px 22px;columns:2;column-gap:18px}
+ .dpb>*{break-inside:avoid}
+ .dpb>.dpsec:first-child,.dpb>.dpkp,.dpb>.dpact{column-span:all}
+ .dpact{display:flex;gap:10px;margin-top:4px}
+ .dpact .btn{margin:0;flex:1;width:auto;font-size:14px;min-height:48px;height:auto}
+ .dpact .dp2{flex:2;gap:10px}
+}
 </style></head><body>
 <div id="app"></div><div id="sh"></div><nav class="nav" id="nav"></nav>
 <button id="tg" type="button" aria-label="Mudar para o modo escuro" title="Modo escuro" aria-pressed="false"></button>
@@ -653,8 +727,8 @@ async function rpc(f,a){if(!$('on').value.trim())return T('Digite seu nome');con
 const mk=()=>rpc('create_couple',{p_name:$('on').value,p_start:$('os').value||null}),jn=()=>rpc('join_couple',{p_code:$('oc').value,p_name:$('on').value});
 /* ---------- DADOS ---------- */
 async function sign(){const ps=[...new Set([...po.map(p=>p.media_path),...M.map(m=>m.avatar_path),...it.filter(i=>i.kind=='lug').map(i=>jp(i.extra).p),C.hero_path].filter(p=>p&&!url[p]))];if(!ps.length)return;const{data}=await sb.storage.from('media').createSignedUrls(ps,86400);(data||[]).forEach(d=>{if(d.signedUrl)url[d.path]=d.signedUrl})}
-async function load(){try{const p=await sb.from('profiles').select('*').eq('id',U.id).maybeSingle();if(!p.data||!p.data.couple_id)return onboard();const[c,m,a,e,i,l]=await Promise.all([sb.from('couples').select('*').single(),sb.from('profiles').select('*'),sb.from('posts').select('*').order('taken_at',{ascending:false}).order('created_at',{ascending:false}),sb.from('events').select('*').order('date'),sb.from('items').select('*').order('created_at',{ascending:false}),sb.from('post_likes').select('*')]);const er=[c,m,a,e,i,l].find(x=>x.error);if(er)throw er.error;C=c.data;M=m.data;po=a.data;ev=e.data;it=i.data;lk=l.data;if(!pick&&po.length)pick=po[Math.floor(Math.random()*po.length)].id;await sign();if(!rt){rt=1;live()}render()}catch(x){T('Erro ao carregar: '+(x.message||'verifique a conexão'));if(!C)$('app').innerHTML='<div class="pg empty">Não foi possível carregar.<br><button class="btn s" onclick="load()">Tentar de novo</button></div>'}}
-function live(){let t;sb.channel('db').on('postgres_changes',{event:'*',schema:'public'},()=>{clearTimeout(t);t=setTimeout(()=>{if(!$('sh').className)load()},500)}).subscribe();const ch=sb.channel('pres:'+C.id,{config:{presence:{key:U.id}}});ch.on('presence',{event:'sync'},()=>{on=Object.keys(ch.presenceState());if(!$('sh').className)render()}).subscribe(s=>{if(s=='SUBSCRIBED')ch.track({at:Date.now()})})}
+async function load(){try{const p=await sb.from('profiles').select('*').eq('id',U.id).maybeSingle();if(!p.data||!p.data.couple_id)return onboard();const[c,m,a,e,i,l]=await Promise.all([sb.from('couples').select('*').single(),sb.from('profiles').select('*'),sb.from('posts').select('*').order('taken_at',{ascending:false}).order('created_at',{ascending:false}),sb.from('events').select('*').order('date'),sb.from('items').select('*').order('created_at',{ascending:false}),sb.from('post_likes').select('*')]);const er=[c,m,a,e,i,l].find(x=>x.error);if(er)throw er.error;C=c.data;M=m.data;po=a.data;ev=e.data;it=i.data;lk=l.data;if(!pick&&po.length)pick=po[Math.floor(Math.random()*po.length)].id;await sign();if(!rt){rt=1;live()}render(true)}catch(x){T('Erro ao carregar: '+(x.message||'verifique a conexão'));if(!C)$('app').innerHTML='<div class="pg empty">Não foi possível carregar.<br><button class="btn s" onclick="load()">Tentar de novo</button></div>'}}
+function live(){let t;sb.channel('db').on('postgres_changes',{event:'*',schema:'public'},()=>{clearTimeout(t);t=setTimeout(()=>{if(!$('sh').className)load()},500)}).subscribe();const ch=sb.channel('pres:'+C.id,{config:{presence:{key:U.id}}});ch.on('presence',{event:'sync'},()=>{on=Object.keys(ch.presenceState());if(!$('sh').className)render(true)}).subscribe(s=>{if(s=='SUBSCRIBED')ch.track({at:Date.now()})})}
 async function loadIt(){it=(await sb.from('items').select('*').order('created_at',{ascending:false})).data||[]}
 /* ---------- PÁGINAS ---------- */
 const SC=[['bookF','Nossa<br>História','hist'],['checkF','Lista de<br>Desejos','wish'],['mailF','Cartinhas','cart'],['bars','Nosso<br>Contador','cont'],['calF','Como foi<br>meu dia?','dia'],['camF','Foto do Dia','fdd'],['diceF','Sorteador','sort'],['pinF','Lugares','lug']];
@@ -698,7 +772,11 @@ document.addEventListener('touchstart',e=>{tx=e.target.closest&&e.target.closest
 document.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>60)agMonth(d<0?1:-1)});
 const MT=(i,l,k)=>`<button class="mt" onclick="tool('${k}')">${ic(i,30)}<span>${l}</span></button>`;
 function mais(){return `<div class="top"><div class="lg2">${logo()}</div></div><div class="sec"><span>💞 Juntos</span></div><div class="mg2">${MT('bookF','Nossa História','hist')}${MT('star','Datas especiais','dat')}${MT('book','Diário','diar')}${MT('mailF','Cartinhas','cart')}${MT('calF','Como foi meu dia?','dia')}${MT('bars','Contador','cont')}</div><div class="sec"><span>🗺️ Planos</span></div><div class="mg2">${MT('checkF','Lista de desejos','wish')}${MT('pinF','Lugares','lug')}${MT('diceF','Sorteador','sort')}</div><div class="sec"><span>🖼️ Memórias</span></div><div class="mg2">${MT('camF','Foto do dia','fdd')}${MT('star','Retrospectiva','retro')}</div><div class="sec"><span>🚀 Nosso futuro</span></div><div class="card"><a class="btn" href="https://rodrigomeckel.github.io/projeto3D/" target="_blank" rel="noopener" style="text-decoration:none;margin:0">Ir para o nosso futuro ${ic('chev',22)}</a></div><div class="sec"><span>${ic('gear',24)} Perfil e configurações</span></div><div class="card"><div style="display:flex;align-items:center;gap:14px">${av(me(),1)}<div style="flex:1"><label>Seu nome</label><input id="cn" value="${esc(me().name)}"></div></div><label>Início do relacionamento</label><input id="cs" type="date" value="${C.start_date||''}"><button class="btn s" onclick="cfg()">Salvar</button><button class="btn s" onclick="avatarUp()">Alterar minha foto de perfil</button><button class="btn s" onclick="avatarAdj()">Ajustar enquadramento da foto</button><button class="btn s" onclick="heroUp()">Alterar foto de capa do casal</button><p style="color:var(--mut);font-size:14px">Código de convite: <b style="color:var(--wine)">${C.invite_code}</b></p><button class="btn s" onclick="sb.auth.signOut()">${ic('out',20)} Sair</button></div>`}
-function render(){if(!C)return;document.body.classList.toggle('elab',tab=='ela');$('app').innerHTML=`<div class="pg ${tab=='nos'||tab=='mais'?'nw':''}">${{home,mem,nos,ag,mais,ela}[tab]()}</div>`;$('nav').style.display='flex';$('nav').innerHTML='<div class="nl">Entre Nós</div>'+[['home','home','Início'],['mem','img','Memórias'],['nos','heart','Nós'],['ag','cal','Agenda'],['ela','flower','Ela'],['mais','gear','Mais']].map(n=>`<button class="${tab==n[0]?'on':''}" onclick="go('${n[0]}')">${ic(n[1],28,tab==n[0]&&n[0]=='home')}${n[2]}</button>`).join('')}
+/* soft = atualização em segundo plano (tempo real, presença, recarga): só mexe na tela se algo mudou, e sem repetir as animações de entrada */
+let RD={};
+function render(soft){if(!C)return;soft=soft===true;document.body.classList.toggle('elab',tab=='ela');const app=$('app'),html=`<div class="pg ${tab=='nos'||tab=='mais'?'nw':''}">${{home,mem,nos,ag,mais,ela}[tab]()}</div>`,same=soft&&RD.tab===tab&&RD.node&&app.firstChild===RD.node;
+if(!same||RD.html!==html){app.classList.toggle('still',!!same);app.innerHTML=html;RD={html,tab,node:app.firstChild};if(same&&tab=='ela')eNavCenter()}
+const nav='<div class="nl">Entre Nós</div>'+[['home','home','Início'],['mem','img','Memórias'],['nos','heart','Nós'],['ag','cal','Agenda'],['ela','flower','Ela'],['mais','gear','Mais']].map(n=>`<button class="${tab==n[0]?'on':''}" onclick="go('${n[0]}')">${ic(n[1],28,tab==n[0]&&n[0]=='home')}${n[2]}</button>`).join('');$('nav').style.display='flex';if(!soft||RD.nav!==nav||!$('nav').firstChild){$('nav').innerHTML=nav}RD.nav=nav}
 /* ---------- AÇÕES ---------- */
 function bell(){const n=news();sheet(`<h3>Notificações</h3>${n.length?n.slice(0,20).map(x=>`<div class="li"><span>${esc(x.t)}</span></div>`).join(''):'<div class="empty">Sem novidades.</div>'}`);seen=Date.now();localStorage.seen=seen;setTimeout(render,50)}
 const menu=()=>sheet(`<h3>Opções</h3><button class="ml" onclick="close_();share()">${ic('cam',26)}Compartilhar um momento</button><button class="ml" onclick="close_();go('mais')">${ic('gear',26)}Configurações</button>`);
@@ -879,6 +957,18 @@ const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.le
 const ivClass=l=>l<21?'short':l<=35?'typ':l<=45?'long':'vlong';
 /* intervalos reais entre inícios consecutivos (inclui os muito longos) */
 function eIv(upTo){const p=EL.per.filter(x=>!upTo||x.start_date<=upTo),o=[];for(let i=1;i<p.length;i++){const l=dd2(p[i-1].start_date,p[i].start_date);o.push({id:p[i-1].id,s:p[i-1].start_date,e:p[i].start_date,l,c:ivClass(l),pl:p[i-1].end_date?dd2(p[i-1].start_date,p[i-1].end_date)+1:null})}return o}
+/* ---- REGRAS DE DATAS: único lugar do app onde ovulação, janela fértil e próxima menstruação são definidas ----
+   len = duração do ciclo em dias (real nos ciclos encerrados; média no ciclo atual e nos previstos).
+   Índices contados a partir de 0 no 1º dia da menstruação.
+     próxima menstruação = início + len
+     ovulação            = próxima menstruação − 14
+     janela fértil       = ovulação − 5 até o dia da ovulação
+     folicular           = início até a véspera da ovulação (inclui os dias de menstruação)
+     lútea               = dia seguinte à ovulação até a véspera da próxima menstruação */
+const LUTEAL=14,FERT=5;
+const cycleDays=len=>{const ov=len-LUTEAL;return{ov,fw0:Math.max(0,ov-FERT),fw1:ov,next:len}};
+const cycleLen=iv=>Math.round(avg(iv.slice(-6)));
+const fertOk=(rel,len)=>rel!='none'&&rel!='low'&&len>=21&&len<=40;
 /* Resumo do acompanhamento em um dia.
    tier: ok (<45 dias) · longer (45–89) · prolonged (≥90, ~3 meses) · long (≥180, ~6 meses)
    rel : none (<3 intervalos) · low (≥3, mas irregulares) · mid (≥3 regulares) · high (≥6 regulares)
@@ -895,18 +985,18 @@ function emen(day){
   r.med=median(ls);r.lo=rc.length?Math.min(...rc):null;r.hi=rc.length?Math.max(...rc):null;
   r.irr=rc.length>=2&&(rc.some(l=>l<21||l>35)||r.hi-r.lo>9);
   const regular=rc.length>=3&&rc.every(l=>l>=21&&l<=45)&&(r.hi-r.lo)<=9;
-  r.rel=r.ni<3?'none':!regular?'low':r.ni>=6?'high':'mid';
+  r.rel=r.ni<2?'none':(!regular||r.ni<3)?'low':r.ni>=6?'high':'mid';
   r.tier=r.days>=180?'long':r.days>=90?'prolonged':r.days>=45?'longer':'ok';
   const chk=(EL.abs.checks||[]).filter(c=>c.day>=r.ls&&c.day<=day).map(c=>c.day).sort().pop();
   r.chk=chk||null;r.conf=!!chk&&dd2(chk,day)<=45;
-  r.can=(r.rel=='mid'||r.rel=='high')&&r.tier=='ok'&&r.days<=r.hi;
-  if(r.can){r.nx0=dsAdd(r.ls,r.lo-2);r.nx1=dsAdd(r.ls,r.hi+2)}
-  r.fert=r.can&&r.rel=='high'&&median(rc)>=24&&median(rc)<=35;
-  if(r.fert){const o=Math.round(median(rc))-14;r.ov=dsAdd(r.ls,o);r.fw0=dsAdd(r.ls,o-5);r.fw1=dsAdd(r.ls,o+1)}
+  r.can=r.rel!='none'&&r.tier=='ok'&&r.days<=r.hi&&r.lo>=15&&r.hi<=60&&(r.hi-r.lo)<=21;
+  if(r.can){r.L=cycleLen(ls);r.next=dsAdd(r.ls,r.L);r.nx0=dsAdd(r.ls,r.lo-2);r.nx1=dsAdd(r.ls,r.hi+2)}
+  r.fert=r.can&&fertOk(r.rel,r.L);
+  if(r.fert){const q=cycleDays(r.L);r.ov=dsAdd(r.ls,q.ov);r.fw0=dsAdd(r.ls,q.fw0);r.fw1=dsAdd(r.ls,q.fw1)}
   return r}
 const RELN={none:['Insuficiente',0],low:['Baixa',1],mid:['Moderada',2],high:['Alta',3]};
-function relText(c){return c.rel=='none'?`Com ${pl(c.ni,'intervalo registrado','intervalos registrados')}, ainda não há dados suficientes. São necessários pelo menos 3 intervalos (4 menstruações) com padrão regular para qualquer estimativa.`
-  :c.rel=='low'?`Há ${c.ni} intervalos, mas eles variam muito ou saem da faixa de 21 a 45 dias. Por isso o app não estima a próxima menstruação.`
+function relText(c){return c.rel=='none'?`Com ${pl(c.ni,'intervalo registrado','intervalos registrados')}, ainda não há dados suficientes. São necessárias pelo menos 3 menstruações registradas (2 intervalos) para estimar as fases e a próxima menstruação.`
+  :c.rel=='low'?`Há ${pl(c.ni,'intervalo','intervalos')} e eles são poucos ou variam bastante. O app faz a estimativa, mas com confiança baixa e uma janela de datas mais ampla.`
   :c.rel=='mid'?`Seus últimos intervalos foram parecidos entre si. A estimativa é aproximada e pode mudar.`
   :`Seis ou mais intervalos recentes com padrão parecido. Ainda assim, são estimativas, não certezas.`}
 /* situação atual (texto curto + tom) */
@@ -917,7 +1007,6 @@ function esit(c){
   if(c.tier=='prolonged')return{k:'prolonged',t:'Ausência menstrual prolongada',s:c.conf?'Você confirmou que ainda não menstruou.':'Sem registro de menstruação — confirme se ainda não menstruou.'};
   if(c.tier=='longer')return{k:'longer',t:'Ciclo mais longo que 45 dias',s:'Variações acontecem. Continue acompanhando.'};
   return{k:'ok',t:c.rel=='none'?'Acompanhamento em andamento':'Dentro do intervalo dos seus registros',s:c.rel=='none'?'Poucos dados registrados até agora.':'Sem sinais de ausência prolongada nos registros.'}}
-function ePhase(c){if(!c.has||!c.can||c.rel!='high')return null;if(c.inP)return'menstrual';const ov=dd2(c.ls,c.ov)+1;return c.days+1<ov-1?'follicular':c.days+1<=ov+1?'ovulatory':'luteal'}
 /*CALC-END*/
 
 /* ---------- dados ---------- */
@@ -941,7 +1030,7 @@ async function loadEla(){try{
   if(EL.share&&!EL.pd)EL.pd={...EL.share.perms};
   EL.err='';if(!EL.modeSet){EL.mode=eRole()||((EL.inc&&!EL.per.length)?'ptn':'me');EL.modeSet=1}
   EL.loaded=1;eRemind()}catch(e){EL.err=isMissing(e)?'MIG':(e.message||String(e));EL.loaded=1}
-  if(tab=='ela'&&!EL.dirty&&!EL.adDirty&&!document.activeElement.matches('input,textarea,select'))render()}
+  if(tab=='ela'&&!EL.dirty&&!EL.adDirty&&!document.activeElement.matches('input,textarea,select'))render(true)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&EL.dirty)eSave();if(!document.hidden&&tab=='ela'&&EL.loaded)loadEla()});
 setInterval(()=>{if(tab=='ela'&&EL.mode=='ptn'&&!document.hidden)loadEla()},60000);
 
@@ -977,26 +1066,26 @@ function eRecentSym(){const r=EL.set.remind||{};if(!r.ov_sym)return `<p class="m
   return `${ls.length?ls.map(l=>`<div class="li"><span><b>${l.day==today()?'Hoje':fd2(l.day)}</b><br>${esc(l.symptoms.map(symL).join(', '))}</span></div>`).join(''):'<p class="mu" style="margin:0">Nenhum sintoma registrado nos últimos 7 dias.</p>'}<button class="btn s" onclick="eToggleOvSym(0)">Ocultar nesta tela</button>`}
 async function eToggleOvSym(v){const rm={...(EL.set.remind||{}),ov_sym:!!v};const r=await sb.from('cycle_settings').upsert({owner:U.id,remind:rm,updated_at:new Date().toISOString()},{onConflict:'owner'});if(r.error)return eerr(r.error);EL.set.remind=rm;render()}
 const upcoming=()=>EL.cons.filter(x=>x.kind!='guidance'&&x.day>=today()).slice(0,3);
-const PHN={menstrual:['Menstruação','🩸'],follicular:['Fase folicular','🌱'],ovulatory:['Período fértil','🌼'],luteal:['Fase lútea','🌙']};
+const PHN={menstrual:['Menstruação','🩸'],follicular:['Fase folicular','🌱'],ovulatory:['Ovulação estimada','🌼'],luteal:['Fase lútea','🌙']};
 function eGoS(s,k,v){if(EL.dirty)eSave();EL.sec=s;if(k)EL[k]=v;render();scrollTo(0,0);eNavCenter()}
 function eHd(){const nm=((me()||{}).name||'').split(' ')[0],hr=new Date().getHours(),gr=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';return `<div class="eh0"><div><small>${gr}${nm?', '+esc(nm):''} · ${new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</small><h1>Ela 🌸</h1></div><button onclick="eGoS('fas')" aria-label="Abrir calendário">📅</button></div>`}
-function eWeek(){const t=today(),s=dsAdd(t,-new Date(t+'T00:00:00').getDay());return `<div class="wk">${[0,1,2,3,4,5,6].map(i=>{const ds=dsAdd(s,i),ty=etype(ds);return `<button class="wd${ds==t?' tod':''}${ty.per?' p':''}${!ty.per&&ty.pp?' pp':''}${!ty.per&&!ty.pp&&ty.fe?' fe':''}" onclick="eDay('${ds}')" aria-label="${fdt(ds)}"><small>${ds==t?'HOJE':'DSTQQSS'[i]}</small><span>${+ds.slice(8)}</span>${EL.logs[ds]?'<i></i>':'<i class="no"></i>'}</button>`}).join('')}</div>`}
+function eWeek(){const wm=fasModel(EL.per,EL.logs),t=today(),s=dsAdd(t,-new Date(t+'T00:00:00').getDay());return `<div class="wk">${[0,1,2,3,4,5,6].map(i=>{const ds=dsAdd(s,i),ty=wm.type(ds);return `<button class="wd${ds==t?' tod':''}${ty.per?' p':''}${!ty.per&&ty.pp?' pp':''}${!ty.per&&!ty.pp&&ty.ph&&ty.ph!='m'?' ph'+ty.ph:''}" onclick="eDay('${ds}')" aria-label="${fdt(ds)}"><small>${ds==t?'HOJE':'DSTQQSS'[i]}</small><span>${+ds.slice(8)}</span>${EL.logs[ds]?'<i></i>':'<i class="no"></i>'}</button>`}).join('')}</div>`}
 function eRing(c){const R=78,C=2*Math.PI*R,tr=`<circle cx="100" cy="100" r="${R}" fill="none" class="rtrk" stroke="#f8e6ef" stroke-width="18"/>`;let sg='',dot='',em='🌸',lab='',big='',sub='';
   const arc=(a,b,col)=>`<circle class="sg" cx="100" cy="100" r="${R}" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${Math.max(0.001,b-a)*C} ${C}" stroke-dashoffset="${-a*C}" transform="rotate(-90 100 100)"/>`,pt=p=>`<circle class="rdot" cx="${(100+R*Math.sin(p*2*Math.PI)).toFixed(1)}" cy="${(100-R*Math.cos(p*2*Math.PI)).toFixed(1)}" r="12" fill="#fff" stroke="#e8588c" stroke-width="5"/>`;
   const ph=ePhase(c),lp=EL.per.filter(p=>p.start_date<=today()).slice(-1)[0];
-  if(c.has&&c.can){const L=Math.max(21,Math.round(c.med)),M=lp&&lp.end_date?dd2(lp.start_date,lp.end_date)+1:5;sg=arc(0,Math.min(M/L,1),'#e8588c');if(c.fert)sg+=arc(dd2(c.ls,c.fw0)/L,Math.min(1,(dd2(c.ls,c.fw1)+1)/L),'#c9a2ec');dot=pt(Math.min(1,c.days/L))}
+  if(c.has&&c.can){const L=c.L,M=Math.min(L-8,lp&&lp.end_date?dd2(lp.start_date,lp.end_date)+1:ePhModel(EL.per,c,today(),EL.logs).M),O=Math.max(M,cycleDays(L).ov);sg=arc(0,M/L,'#e8588c')+arc(M/L,O/L,'#cdb4f0')+arc(O/L,(O+1)/L,'#f2c94c')+arc((O+1)/L,1,'#9ec5ee');dot=pt(Math.min(1,c.days/L))}
   else if(c.has){const p=Math.min(1,c.days/45);sg=arc(0,Math.max(p,0.02),'#ecd9f7');dot=pt(p)}
   if(!c.has){lab='Vamos começar';big='Olá! 🌸';sub='Registre sua última menstruação para ver seu ciclo aqui.'}
   else if(c.inP){em='🩸';lab='Menstruação:';big=c.pday+'º dia'}
   else{em=ph?PHN[ph][1]:'🌸';lab=ph?PHN[ph][0]:'Último registro';big=ph?'Dia '+(c.days+1):pl(c.days,'dia','dias');sub=ph?'do seu ciclo (estimativa)':'desde o início da última menstruação'}
   return `<div class="card rcard"><div class="rc"><svg viewBox="0 0 200 200" role="img" aria-label="${lab} ${big}">${tr}${sg}${dot}<text x="100" y="118" text-anchor="middle" font-size="56">${em}</text></svg></div><div class="rl">${lab}</div><div class="rbg">${big}</div><div class="rs">${sub}</div></div>`}
 function eQ(w){eOpenDia(today());setTimeout(()=>{const h=[...document.querySelectorAll('.esec .card h3')].find(x=>x.textContent.includes(w));if(h)h.scrollIntoView({behavior:'smooth',block:'center'})},80)}
-function eQuick(c,l,lp){return `<div class="qa"><button onclick="ePForm(${c.inP&&lp?`'${lp.id}'`:''})"><i class="main">🩸</i>${c.inP?'Editar menstruação':'Menstruação'}</button><button onclick="eQ('Sintomas')"><i>➕</i>Sintomas</button><button onclick="eQ('Estado emocional')"><i>😊</i>Humor</button><button onclick="eOpenDia('${today()}')"><i>📝</i>${l?'Meu dia':'Registro'}</button></div>`}
+function eQuick(c,l,lp){return `<div class="qa"><button onclick="${eOpenP()?'eFin()':`ePForm(${c.inP&&lp?`'${lp.id}'`:''})`}"><i class="main">${eOpenP()?'✅':'🩸'}</i>${eOpenP()?'Finalizar':c.inP?'Editar menstruação':'Menstruação'}</button><button onclick="eQ('Sintomas')"><i>➕</i>Sintomas</button><button onclick="eQ('Estado emocional')"><i>😊</i>Humor</button><button onclick="eOpenDia('${today()}')"><i>📝</i>${l?'Meu dia':'Registro'}</button></div>`}
 const eT=(cl,em,t,s,go)=>`<button class="tl ${cl}" onclick="${go}"><b>${em}</b><span>${t}<small>${s}</small></span></button>`;
 function eOv(){const c=emen(),st=esit(c),l=EL.logs[today()],lp=EL.per.filter(p=>p.start_date<=today()).slice(-1)[0];
   let h='<div class="ov2"><div class="ovl">'+eWeek()+v2warn();
   h+=EL.rem.map(r=>`<div class="rm" onclick="${r[1]}">${r[0]}</div>`).join('');
-  h+=eRing(c)+eAlert(c,1)+eQuick(c,l,lp);
+  h+=eRing(c)+eAlert(c,1)+eOngoing()+eQuick(c,l,lp);
   if(c.has&&c.tier!='ok'&&!c.inP&&EL.v2&&!c.conf)h+=`<button class="btn s" onclick="eAbsConfirm()">Confirmo: ainda não menstruei</button>`;
   h+='</div><div class="ovr">';
   if(!c.has)h+=`<div class="card"><h3>Vamos começar?</h3><p class="mu" style="margin:0">Registre a data da última menstruação de que você se lembra (uma data aproximada já ajuda; você pode editar depois). Se ainda não sabe, comece pelo diário. As estimativas só aparecem quando houver registros suficientes.</p></div>`;
@@ -1015,51 +1104,138 @@ const eRelBar=c=>{const r=RELN[c.rel||'none'];return `<div class="rb"><i class="
 
 /* ---------- 02 · calendário e fases (dela e, se ela autorizar, do companheiro) ---------- */
 /* Estimativas só com registros reais e a mesma confiabilidade do resto do app (emen). Nada de ciclo padrão. */
-const PH={m:['Menstrual','🩸','Dias de menstruação.'],f:['Folicular','🌱','Entre o fim da menstruação e a ovulação (estimativa).'],o:['Ovulatória','🌼','Período estimado ao redor da ovulação.'],l:['Lútea','🌙','Depois da ovulação, até a próxima menstruação (estimativa).']};
+const PH={m:['Menstrual','🩸','Dias de menstruação.'],f:['Folicular','🌱','Do 1º dia da menstruação até a véspera da ovulação (estimativa).'],o:['Ovulatória','🌼','Dia estimado da ovulação.'],l:['Lútea','🌙','Depois da ovulação, até a próxima menstruação (estimativa).']};
 function withPer(per,fn){const sp=EL.per,sa=EL.abs;EL.per=per;EL.abs={checks:[],info:null};try{return fn()}finally{EL.per=sp;EL.abs=sa}}
+/* ---- Fases do ciclo: modelo baseado no histórico real ---- */
+const PHD={m:'A menstruação é a eliminação do revestimento do útero. Cólicas, cansaço e oscilações de humor são comuns, e a intensidade muda de pessoa para pessoa. Esses dias também fazem parte da fase folicular.',f:'Depois da menstruação, o corpo se prepara para ovular e o estrogênio tende a subir. Muitas pessoas sentem mais energia e disposição nesta fase, mas isso varia.',o:'Dia estimado da ovulação, quando um óvulo pode ser liberado. Algumas pessoas notam muco mais claro, leve desconforto de um lado da barriga ou mais libido. O dia exato pode variar.',l:'Depois da ovulação, a progesterona sobe até o fim do ciclo. Inchaço, sensibilidade nos seios, mudanças no sono e irritação podem aparecer; nem todas sentem.'};
+function ePhModel(per,c,t,logs){
+  const lens=per.filter(x=>x.end_date).map(x=>dd2(x.start_date,x.end_date)+1).filter(n=>n>=1&&n<=15),M=lens.length?Math.round(median(lens)):5,n=per.length,S=per.map(x=>x.start_date),last=per[n-1],est=c.can&&c.L?{L:c.L,conf:c.rel}:null;
+  const pm=(d,Lc,Mc)=>{const q=cycleDays(Lc);return{...q,ph:d<Mc?'m':d<q.ov?'f':d==q.ov?'o':'l'}};
+  const at=ds=>{const r={};
+    per.forEach(x=>{const e=x.end_date||(dd2(x.start_date,t)<=9?t:x.start_date);if(ds>=x.start_date&&ds<=e)r.per=1});
+    const fl=logs&&logs[ds]&&logs[ds].flow;if(fl&&fl!='none')r.per=1;
+    let i=-1;for(let k=0;k<n;k++)if(S[k]<=ds)i=k;if(i<0)return r;
+    const d=dd2(S[i],ds),future=ds>t;let Lc,Mc,dd,cs=S[i],cur=i==n-1;
+    if(!cur){Lc=dd2(S[i],S[i+1]);if(Lc<15||Lc>60)return r;Mc=per[i].end_date?dd2(S[i],per[i].end_date)+1:Math.min(M,Lc-10);dd=d}
+    else{if(!est)return r;const L=est.L;
+      if(d<L){Lc=L;Mc=last.end_date?dd2(S[i],last.end_date)+1:(c.inP?Math.max(M,c.pday):M);dd=d}
+      else if(!future){if(d>c.hi+7)return r;r.ph='l';r.kind='calc';r.late=1;r.d=d+1;r.cs=cs;r.conf=est.conf;return r}
+      else if(c.days>=L){if(ds<=dsAdd(S[i],c.hi+2)){r.ph='l';r.kind='pred';r.late=1;r.d=d+1;r.cs=cs;r.conf=est.conf}return r}
+      else{const k=Math.floor(d/L);if(k>3)return r;Lc=L;Mc=M;dd=d-k*L;cs=dsAdd(S[i],k*L)}}
+    const q=pm(dd,Lc,Mc);r.ph=q.ph;r.d=dd+1;r.cs=cs;r.L=Lc;r.conf=cur?est.conf:null;r.kind=r.per?'reg':future?'pred':'calc';
+    if(q.ph=='m'&&!r.per&&future)r.pp=1;
+    if(dd==q.ov)r.ov=1;
+    if(fertOk(c.rel,Lc)&&dd>=q.fw0&&dd<=q.fw1)r.fw=1;
+    return r};
+  return{at,M,est,hasLens:lens.length>0}}
+function ePhase(c){if(!c.has||!c.can)return null;const x=ePhModel(EL.per,c,today(),EL.logs).at(today());return x.ph?{m:'menstrual',f:'follicular',o:'ovulatory',l:'luteal'}[x.ph]:null}
 function fasModel(per,logs){return withPer(per,()=>{
   const t=today(),c=emen(),m={t,c,plen:null,L:null,win:[],logs:logs||null};
   const lens=per.filter(x=>x.end_date).map(x=>dd2(x.start_date,x.end_date)+1).filter(n=>n>=1&&n<=15);
-  if(lens.length>=2)m.plen=Math.round(median(lens));
-  if(c.fert)m.L=Math.round(median(c.iv.slice(-6).map(x=>x.l)));
-  if(c.can){for(let k=1;k<=2;k++){const a=dsAdd(c.ls,k*c.lo-2),b=dsAdd(c.ls,k*c.hi+2);if(dd2(a,b)>14)break;m.win.push([a,b])}}
-  m.type=ds=>{const r={};
-    per.forEach(x=>{const e=x.end_date||(dd2(x.start_date,t)<=9?t:x.start_date);if(ds>=x.start_date&&ds<=e)r.per=1});
-    const fl=m.logs&&m.logs[ds]&&m.logs[ds].flow;if(fl&&fl!='none')r.per=1;
-    if(ds>t&&m.win.some(w=>ds>=w[0]&&ds<=w[1]))r.pp=1;
-    if(m.L&&c.has&&ds>=c.ls){const d=dd2(c.ls,ds),k=Math.floor(d/m.L);
-      if(k<=2){const o=d-k*m.L,ovO=m.L-14;
-        let ph;if(r.per)ph='m';else if(k>=1&&m.plen!=null&&o<m.plen){ph='m';if(ds>t)r.pp=1}
-        else ph=o<ovO-1?'f':o<=ovO+1?'o':'l';
-        r.ph=ph;if(o==ovO&&ds>t)r.ov=1;else if(o==ovO&&ds<=t&&k==0)r.ov=1}}
-    return r};
+  if(lens.length>=1)m.plen=Math.round(median(lens));
+  if(c.can){m.L=c.L;for(let k=1;k<=2;k++){const a=dsAdd(c.ls,k*c.lo-2),b=dsAdd(c.ls,k*c.hi+2);if(dd2(a,b)>21)break;m.win.push([a,b])}}
+  const pm=ePhModel(per,c,t,logs);m.M=pm.M;m.est=pm.est;
+  /* a margem (m.win) só pinta o calendário quando o ciclo atual já passou da média; antes disso vale a data estimada */
+  m.type=ds=>{const r=pm.at(ds);if(ds>t&&r.late&&m.win.some(w=>ds>=w[0]&&ds<=w[1]))r.pp=1;return r};
   return m})}
+const fasCls=(r,ds,t,o,sel)=>(r.per?' cp':r.pp?' cpp':r.ph&&r.ph!='m'?' p'+r.ph:'')+(r.kind=='pred'&&!r.per?' pk':'')+(r.fw&&!o.ptn?' fw':'')+(r.ov&&!o.ptn?' co':'')+(ds==t?' td':'')+(ds==sel?' fs':'');
+function fasLeg(m,o){const ph=m.est||m.c.n>=2;return `<div class="lgd"><span><i class="lgm"></i>${ph?'Menstruação (fase folicular)':'Menstruação registrada'}</span>${m.win.length||m.est?'<span><i class="dsh"></i>Menstruação prevista</span>':''}${ph?'<span><i class="lgf"></i>Fase folicular</span><span><i class="lgo"></i>Ovulação</span><span><i class="lgl"></i>Fase lútea</span>':''}${m.logs?'<span><u></u>Diário</span>':''}</div>${ph?'<p class="mu lgn">Cores cheias: registrado. Cores suaves ou com contorno tracejado: calculado a partir dos seus ciclos ou previsto.'+(o.ptn?'':' A faixa dourada embaixo marca a janela fértil estimada.')+(m.c.can&&m.c.rel=='low'?' <b>Previsões com baixa confiança:</b> há poucos registros ou os ciclos variam bastante.':'')+'</p>':''}`}
+
 function fasMonth(n){const b=EL.fm||(EL.fm=new Date()),t=new Date(b.getFullYear(),b.getMonth()+n,1),now=new Date();
   if(EL.mode=='ptn'){const d=(t.getFullYear()-now.getFullYear())*12+t.getMonth()-now.getMonth();if(d<-2||d>3)return}
   EL.fm=t;const y=scrollY;render();scrollTo(0,y)}
-function fasPick(ds){EL.fsel=ds;const y=scrollY;render();scrollTo(0,y)}
+/* ---- janela flutuante do dia ---- */
+const DP={m:null,o:{},ds:null,el:null,from:null};
+const DPT={m:'Bolsa de água morna, descanso e movimento leve costumam ajudar.',f:'Se houver disposição, é um bom momento para se movimentar e começar algo de que gosta.',o:'Muco mais claro e elástico pode aparecer. Cada corpo tem seus sinais.',l:'Sono regular e água podem ajudar. Vá no seu ritmo.'};
+function dpOpen(ds,m,o){
+  if(m){DP.m=m;DP.o=o||{}}DP.ds=ds;
+  if(!DP.el){DP.from=document.activeElement;const e=document.createElement('div');e.className='dpo';e.onclick=v=>{if(v.target===e)dpClose()};
+    let x0=null,y0=0;e.addEventListener('touchstart',v=>{v.stopPropagation();x0=v.touches[0].clientX;y0=v.touches[0].clientY},{passive:true});
+    e.addEventListener('touchend',v=>{v.stopPropagation();if(x0==null)return;const dx=v.changedTouches[0].clientX-x0,dy=v.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)dpOpen(dsAdd(DP.ds,dx<0?1:-1))});
+    document.body.appendChild(e);document.body.classList.add('dplock');document.addEventListener('keydown',dpKey);DP.el=e}
+  else DP.el.classList.add('swap');
+  DP.el.innerHTML=dpHtml(DP.ds);DP.el.querySelector('.dpx').focus({preventScroll:true})}
+function dpClose(){if(!DP.el)return;DP.el.remove();DP.el=null;document.body.classList.remove('dplock');document.removeEventListener('keydown',dpKey);if(DP.from&&DP.from.isConnected)DP.from.focus({preventScroll:true})}
+function dpKey(e){if($('ask'))return;if(e.key=='Escape')dpClose();else if(e.key=='ArrowRight')dpOpen(dsAdd(DP.ds,1));else if(e.key=='ArrowLeft')dpOpen(dsAdd(DP.ds,-1))}
+function dpHtml(ds){
+  const m=DP.m,o=DP.o,me_=!o.ptn,t=m.t,r=m.type(ds),dt=new Date(ds+'T00:00:00'),mens=r.per||r.pp,k=mens?'m':r.ph||'n';
+  const title=r.per?'Menstruação':r.pp?'Menstruação prevista':r.late?'Fim do ciclo':r.ph=='o'?'Ovulação estimada':r.ph?'Fase '+PH[r.ph][0].toLowerCase():'Sem informações';
+  const em=mens?'🩸':r.ph?PH[r.ph][1]:'🗓️',kind=r.per?'Registrado':r.kind=='pred'||r.pp?'Previsão':r.kind=='calc'?'Calculado':'';
+  const rel=ds==t?'Hoje':ds==dsAdd(t,1)?'Amanhã':ds==dsAdd(t,-1)?'Ontem':dd2(t,ds)>0?'Daqui a '+dd2(t,ds)+' dias':'Há '+dd2(ds,t)+' dias';
+  const chips=[kind,r.d?'Dia '+r.d+' do ciclo':'',r.conf&&RELN[r.conf]&&!r.per?'Confiança '+RELN[r.conf][0].toLowerCase():''].filter(Boolean);
+  let body='';
+  if(r.ph&&r.cs&&r.L&&!r.late){let bar='';for(let i=0;i<r.L;i++){const d=dsAdd(r.cs,i),q=m.type(d);bar+=`<i class="k${q.per||q.pp?'m':q.ph||'n'}${d==ds?' on':''}"></i>`}
+    const nx=dsAdd(r.cs,r.L),left=dd2(ds,nx);
+    body+=`<div class="dpsec"><div class="dplb"><b>Onde você está no ciclo</b><span>${r.L} dias</span></div><div class="dpbar">${bar}</div><div class="dplb dpsm"><span>${fd2(r.cs)}</span><span>${fd2(dsAdd(nx,-1))}</span></div></div>`.replace('Onde você está no ciclo',me_?'Posição no ciclo':'Ciclo dela');
+    body+=`<div class="dpkp"><div><b>${fd2(nx)}</b>próximo ciclo${nx>t?' (estimado)':''}</div><div><b>${pl(left,'dia','dias')}</b>deste dia até lá</div></div>`}
+  if(me_&&r.fw)body+=`<div class="dpnote gold"><b>✦ Janela fértil estimada</b><span>Há chance de engravidar. Esta estimativa não serve como método contraceptivo.</span></div>`;
+  const w=ds>t&&m.win.find(w=>ds>=w[0]&&ds<=w[1]);
+  if(w&&!r.per)body+=`<div class="dpnote"><b>🗓️ Margem de variação</b><span>A próxima menstruação pode começar entre ${fd2(w[0])} e ${fd2(w[1])}.</span></div>`;
+  if(r.ph)body+=`<div class="dpsec"><b>O que costuma acontecer</b><p>${PHD[r.ph]}</p></div>${me_?`<div class="dpnote"><b>💗 Um carinho para o dia</b><span>${DPT[r.ph]}</span></div>`:''}`;
+  else body+=`<div class="dpsec"><p>${r.per?'Menstruação registrada neste dia.':'Ainda não há dados suficientes para estimar a fase deste dia.'}</p></div>`;
+  let act='';
+  if(me_){const l=EL.logs[ds],cs=EL.cons.filter(x=>x.day==ds);
+    if(cs.length)body+=`<div class="dpsec"><b>Consultas</b>${cs.map(x=>`<div class="li"><span>${KIND[x.kind][1]} <b>${esc(x.title||KIND[x.kind][0])}</b>${x.prof?'<br><small>'+esc(x.prof)+'</small>':''}</span></div>`).join('')}</div>`;
+    if(l)body+=`<div class="dpsec"><b>Seu diário</b>${logSum(l)}</div>`;
+    act=`<div class="dpact">${ds<=t?`<button class="btn" onclick="dpClose();eOpenDia('${ds}')">📝 ${l?'Editar diário':'Registrar este dia'}</button><div class="dp2"><button class="btn s" onclick="dpClose();eStart('${ds}')">🩸 Começou aqui</button><button class="btn s" onclick="dpClose();eEnd('${ds}')">✅ Terminou aqui</button></div>`:''}<button class="btn s" onclick="dpClose();eCForm(null,'${ds}')">🩺 Registrar consulta</button></div>`}
+  return `<div class="dpc" role="dialog" aria-modal="true" aria-label="${fdt(ds)}"><div class="dph2 h${k}"><div class="dptop"><button onclick="dpOpen('${dsAdd(ds,-1)}')" aria-label="Dia anterior">‹</button><span>${rel}</span><button onclick="dpOpen('${dsAdd(ds,1)}')" aria-label="Próximo dia">›</button><button class="dpx" onclick="dpClose()" aria-label="Fechar">✕</button></div><div class="dpem">${em}</div><div class="dpday">${dt.getDate()}</div><div class="dpdt">${dt.toLocaleDateString('pt-BR',{weekday:'long'})} · ${dt.toLocaleDateString('pt-BR',{month:'long'})}</div><h3>${title}</h3><div class="dpch">${chips.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="dpb">${body}${act}</div></div>`}
+
+function fasPick(ds){EL.fsel=ds;document.querySelectorAll('.ed.fs').forEach(b=>b.classList.remove('fs'));const b=document.activeElement&&document.activeElement.closest('.ed');if(b)b.classList.add('fs');dpOpen(ds,EL.fv.m,EL.fv.o)}
 function fasView(m,o){
-  o=o||{};const c=m.c,t=m.t,fm=EL.fm||(EL.fm=new Date()),y=fm.getFullYear(),mo=fm.getMonth(),f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();
-  const sel=EL.fsel||t,who=o.ptn?esc(o.name||'ela'):'você';let h='';
-  /* situação */
-  if(!c.has)h+=`<div class="card sit s-none"><small class="mu">Fase atual</small><h3 class="sit-t">Sem registros ainda</h3><p class="mu" style="margin:0">${o.ptn?'Ainda não há registros suficientes para mostrar fases ou previsões.':'Registre a data da última menstruação. As fases e previsões só aparecem com registros suficientes.'}</p>${o.ptn?'':'<button class="btn" style="margin-bottom:0" onclick="ePForm()">🩸 Registrar menstruação</button>'}</div>`;
+  o=o||{};EL.fv={m,o};const c=m.c,t=m.t,fm=EL.fm||(EL.fm=new Date()),y=fm.getFullYear(),mo=fm.getMonth(),f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();
+  const sel=EL.fsel||t,who=o.ptn?esc(o.name||'ela'):'você',cf=RELN[c.rel||'none'][0];let h='';
+  if(!o.ptn)h+=eOngoing();
+  if(!c.has)h+=`<div class="card sit s-none"><small class="mu">Fase atual</small><h3 class="sit-t">Sem registros ainda</h3><p class="mu" style="margin:0">${o.ptn?'Ainda não há registros suficientes para mostrar fases ou previsões.':'Registre a data da última menstruação. As fases aparecem a partir de 3 menstruações registradas.'}</p>${o.ptn?'':'<button class="btn" style="margin-bottom:0" onclick="ePForm()">🩸 Registrar menstruação</button>'}</div>`;
   else{const cur=m.type(t),ph=cur.ph||(c.inP?'m':null);
-    if(ph)h+=`<div class="card sit s-${ph=='m'?'period':'ok'}"><small class="mu">${o.ptn?'Fase estimada de '+who:'Em que fase você está'}</small><h3 class="sit-t">${PH[ph][1]} Fase ${PH[ph][0].toLowerCase()}</h3><p class="mu" style="margin:0">${PH[ph][2]}</p><div class="kp3"><div><b>${c.inP?'Dia '+c.pday:'Dia '+(c.days+1)}</b>${c.inP?'da menstruação':'desde o início da última menstruação'}</div>${m.L?`<div><b>≈ ${m.L} dias</b>duração típica do ciclo nos registros</div>`:''}</div></div>`;
-    else h+=`<div class="card sit s-${c.can?'ok':'none'}"><small class="mu">Fase atual</small><h3 class="sit-t">${c.can?'Fase ainda não estimada':'Sem previsão confiável'}</h3><p class="mu" style="margin:0">${c.can?'Ainda não há registros suficientes para estimar as fases. A previsão da próxima menstruação aparece abaixo e no calendário.':(o.ptn?'Com os registros atuais não é possível estimar fases nem datas.':NOPRED+' '+(c.tier=='ok'||c.inP?relText(c):'Com um período prolongado sem menstruar, o app não estima datas.'))}</p></div>`;
-    if(c.can&&!c.inP){const d0=dd2(t,c.nx0);h+=`<div class="card"><small class="mu">Próxima menstruação (estimativa)</small><div class="bg3">${fd2(c.nx0)} a ${fd2(c.nx1)}</div><p class="mu" style="margin:6px 0 0;font-size:14px">${d0>0?'Faltam cerca de '+pl(d0,'dia','dias')+' para o início da janela.':(o.ptn?'Ela':'Você')+' pode começar a qualquer momento nesta janela.'} Baseada nos últimos ${c.ni} intervalos registrados. Não é uma certeza e pode mudar.</p></div>`}}
-  /* calendário */
+    if(ph&&!cur.late)h+=`<div class="card sit s-${ph=='m'?'period':'ok'}"><small class="mu">${o.ptn?'Fase estimada de '+who:'Em que fase você está'}</small><h3 class="sit-t">${PH[ph][1]} Fase ${PH[ph][0].toLowerCase()}</h3><p class="mu" style="margin:0">${PHD[ph]}</p><div class="kp3"><div><b>Dia ${cur.d||c.pday}</b>do ciclo</div>${m.L?`<div><b>≈ ${m.L} dias</b>duração típica do ciclo</div>`:''}<div><b>${cf}</b>confiança da estimativa</div></div><p class="mu" style="margin:8px 0 0;font-size:12.5px">${cur.kind=='reg'?'Menstruação registrada. ':''}As fases são calculadas a partir do histórico real de ciclos${o.ptn?' dela':''} (${pl(c.ni,'intervalo','intervalos')}) e podem variar de um ciclo para outro.</p></div>`;
+    else if(cur.late)h+=`<div class="card sit s-ok"><small class="mu">${o.ptn?'Fase estimada de '+who:'Em que fase você está'}</small><h3 class="sit-t">🌙 Fim do ciclo</h3><p class="mu" style="margin:0">${o.ptn?'O ciclo atual passou da duração típica, mas ainda está dentro da variação dos registros dela (de '+c.lo+' a '+c.hi+' dias).':'Seu ciclo passou da duração típica, mas ainda está dentro da variação dos seus registros (de '+c.lo+' a '+c.hi+' dias). A menstruação pode chegar a qualquer momento.'}</p><div class="kp3"><div><b>Dia ${cur.d}</b>do ciclo</div><div><b>${cf}</b>confiança da estimativa</div></div></div>`;
+    else{const why=c.ni<2?`Para estimar as fases são necessárias pelo menos 3 menstruações registradas (${o.ptn?'ela tem':'você tem'} ${c.n}). Continue registrando: a estimativa aparece automaticamente.`:c.tier!='ok'?'Com um período prolongado sem menstruar, o app não estima fases nem datas.':(c.hi-c.lo)>21?`Os ciclos registrados variaram demais (de ${c.lo} a ${c.hi} dias) para uma estimativa segura.`:c.days>c.hi?`O ciclo atual está mais longo do que os anteriores (dia ${c.days+1}; os registros vão de ${c.lo} a ${c.hi} dias).`:NOPRED+' '+relText(c);
+      h+=`<div class="card sit s-none"><small class="mu">Fase atual</small><h3 class="sit-t">Sem estimativa no momento</h3><p class="mu" style="margin:0">${why}</p></div>`}
+    if(c.can&&!c.inP){const d0=dd2(t,c.nx0);h+=`<div class="card"><small class="mu">Próxima menstruação (estimativa)</small><div class="bg3">${fd2(c.nx0)} a ${fd2(c.nx1)}</div><p class="mu" style="margin:6px 0 0;font-size:14px">${d0>0?'Faltam cerca de '+pl(d0,'dia','dias')+' para o início da janela.':(o.ptn?'Ela':'Você')+' pode começar a qualquer momento nesta janela.'} Baseada nos últimos ${c.ni} intervalos registrados. Confiança: <b>${cf}</b>.${c.rel=='low'?' Há poucos registros ou os ciclos variaram bastante, por isso a janela é ampla.':''} Não é uma certeza e pode mudar.</p></div>`}}
   let g=['D','S','T','Q','Q','S','S'].map(x=>`<i>${x}</i>`).join('');for(let i=0;i<f;i++)g+='<span></span>';
-  for(let d=1;d<=n;d++){const ds=dsOf(y,mo,d),r=m.type(ds),cl=(r.per?' cp':r.pp?' cpp':r.ph&&r.ph!='m'?' p'+r.ph:'')+(r.ov&&!o.ptn&&!r.per?' co':'')+(ds==t?' td':'')+(ds==sel?' fs':'');
-    g+=`<button class="ed${cl}" onclick="fasPick('${ds}')" aria-label="${d}"><span>${d}</span>${m.logs&&m.logs[ds]?'<u></u>':''}</button>`}
-  h+=`<div class="agc" style="margin-top:12px"><div class="mh"><button onclick="fasMonth(-1)" aria-label="Mês anterior">‹</button><div>${fm.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</div><button onclick="fasMonth(1)" aria-label="Próximo mês">›</button></div><div class="cal2">${g}</div>
-    <div class="lgd"><span><i style="background:#e0568a"></i>Menstruação registrada</span>${m.win.length?'<span><i class="dsh"></i>Menstruação estimada</span>':''}${m.L?'<span><i style="background:#fbe3cf"></i>Folicular</span><span><i style="background:#e9d5f7"></i>Ovulatória</span><span><i style="background:#d6e6f6"></i>Lútea</span>'+(o.ptn?'':'<span><i class="ovd"></i>Ovulação (est.)</span>'):''}${m.logs?'<span><u></u>Diário</span>':''}</div></div>`;
-  /* dia selecionado */
-  const r=m.type(sel),lb=new Date(sel+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),ln=[];
-  if(r.per)ln.push('🩸 Menstruação registrada');else if(r.pp){const w=m.win.find(w=>sel>=w[0]&&sel<=w[1]);ln.push('🩸 Dentro da janela estimada da próxima menstruação'+(w?` (${fd2(w[0])} a ${fd2(w[1])})`:''))}
-  if(r.ph&&r.ph!='m'||(r.ph=='m'&&!r.per))ln.push(PH[r.ph][1]+' Fase '+PH[r.ph][0].toLowerCase()+(sel>t?' (estimativa)':''));
-  if(r.ov&&!o.ptn)ln.push('🌼 Ovulação estimada por volta deste dia');
-  h+=`<div class="card" style="margin-top:12px"><b style="text-transform:capitalize">${lb}${sel==t?' · hoje':''}</b>${ln.length?ln.map(x=>`<div class="li"><span>${x}</span></div>`).join(''):'<p class="mu" style="margin:6px 0 0">Sem informações para este dia.</p>'}${!o.ptn&&sel<=t?`<button class="btn s" style="margin-bottom:0" onclick="eOpenDia('${sel}')">📝 Abrir o registro deste dia</button>`:''}</div>`;
+  for(let d=1;d<=n;d++){const ds=dsOf(y,mo,d),r=m.type(ds);
+    g+=`<button class="ed${fasCls(r,ds,t,o,sel)}" onclick="fasPick('${ds}')" aria-label="${d}"><span>${d}</span>${m.logs&&m.logs[ds]?'<u></u>':''}</button>`}
+  h+=`<div class="agc" style="margin-top:12px"><div class="mh"><button onclick="fasMonth(-1)" aria-label="Mês anterior">‹</button><div>${fm.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</div><button onclick="fasMonth(1)" aria-label="Próximo mês">›</button></div><div class="cal2">${g}</div>${fasLeg(m,o)}</div>`;
   return h}
+function eCal(){const m=fasModel(EL.per,EL.logs),y=EL.cm.getFullYear(),mo=EL.cm.getMonth(),f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),c=m.c,t=today();let g=['D','S','T','Q','Q','S','S'].map(x=>`<i>${x}</i>`).join('');for(let i=0;i<f;i++)g+='<span></span>';
+  for(let d=1;d<=n;d++){const ds=dsOf(y,mo,d),r=m.type(ds);g+=`<button class="ed${fasCls(r,ds,t,{},'')}" onclick="eDay('${ds}')"><span>${d}</span>${EL.logs[ds]?'<u></u>':''}${EL.cons.some(x=>x.day==ds)?'<b class="cd"></b>':''}</button>`}
+  return eOngoing()+`<div class="agc"><div class="mh"><button onclick="eMonth(-1)" aria-label="Mês anterior">‹</button><div>${EL.cm.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</div><button onclick="eMonth(1)" aria-label="Próximo mês">›</button></div><div class="cal2">${g}</div>${fasLeg({...m,logs:EL.logs},{})}<div class="lgd" style="margin-top:6px"><span><b class="cd" style="position:static"></b>Consulta</span></div></div>${c.has&&!c.can?`<p class="mu" style="text-align:center;font-size:14px">${NOPRED} ${c.ni<2?'Com 3 menstruações registradas o app já estima as fases.':''} O calendário mostra o que você registrou.</p>`:''}<button class="btn" onclick="ePForm()">${ic('plus',22)}<span class="sp">Registrar menstruação</span></button>`}
+function eDay(ds){dpOpen(ds,fasModel(EL.per,EL.logs),{})}
+/* ---- registro, edição e término da menstruação ---- */
+const eOpenP=()=>{const t=today();return EL.per.filter(x=>!x.end_date&&dd2(x.start_date,t)<=20).slice(-1)[0]};
+function eOngoing(){const p=eOpenP();if(!p)return '';const d=dd2(p.start_date,today())+1;return `<div class="card ong"><span class="ongi">🩸</span><div><b>Menstruação em andamento · dia ${d}</b><small>Começou em ${fdt(p.start_date)}. Quando terminar, é só finalizar: sem procurar no histórico.</small></div><button class="btn s" onclick="eFin()">Finalizar menstruação</button></div>`}
+const pfDots=n=>`<span class="pfd">${Array.from({length:Math.min(n,14)},()=>'<i></i>').join('')}${n>14?'<em>+'+(n-14)+'</em>':''}</span>`;
+const PNOTES=['Fluxo intenso','Fluxo leve','Cólicas','Coágulos','Manchas antes','Dor lombar'];
+function pfOver(id,s,e){const t=today(),end=x=>x.end_date||(dd2(x.start_date,t)<=9?t:x.start_date),e2=e||s;return EL.per.find(x=>x.id!=id&&s<=end(x)&&e2>=x.start_date)}
+function pfCheck(id,s,e){const t=today();if(!s)return 'Informe o primeiro dia.';if(s>t)return 'O primeiro dia não pode ser no futuro.';if(e&&e<s)return 'O último dia não pode ser antes do primeiro.';if(e&&e>t)return 'O último dia não pode ser no futuro. Se ainda está menstruada, deixe em branco.';if(e&&dd2(s,e)>19)return 'Isso daria mais de 20 dias de menstruação. Confira as datas.';
+  const x=pfOver(id,s,e);if(x){const xe=x.end_date||(dd2(x.start_date,t)<=9?t:x.start_date);return `Já existe uma menstruação registrada de ${fdt(x.start_date)}${xe!=x.start_date?' a '+fdt(xe):''}. Para evitar duplicidade, <button type="button" class="lk" onclick="ePForm('${x.id}')">edite esse registro</button>.`}return ''}
+function pfErr(h){const e=$('perr');if(e){e.innerHTML=h||'';e.className='pferr'+(h?' on':'')}}
+function pfU(){const t=today(),s=$('ps').value,e=$('pe').value||null,id=(window._pid||''),sm=$('psum');if(!s){sm.innerHTML='';return}
+  const er=pfCheck(id,s,e);pfErr(er);const n=e&&!er?dd2(s,e)+1:null,run=!e?Math.min(dd2(s,t)+1,14):null;
+  sm.innerHTML=`<div class="pfsr"><span class="pfp">${fd2(s)}<small>início</small></span><span class="pfl2"></span><span class="pfp ${e?'':'op'}">${e?fd2(e):'—'}<small>${e?'término':'em aberto'}</small></span></div>${n?`<div class="pfst">${pfDots(n)}<b>${pl(n,'dia','dias')} de menstruação</b></div>`:`<div class="pfst"><b>${e?'Confira as datas':'Sem data de término'}</b></div><p class="mu" style="margin:2px 0 0;font-size:12.5px">${e?'':'Tudo bem: depois é só tocar em “Finalizar menstruação”.'}</p>`}`}
+function pfS(n){$('ps').value=dsAdd(today(),n);pfU()}function pfE(n){$('pe').value=dsAdd(today(),n);pfU()}
+function pfD(n){const s=$('ps').value;if(!s)return;const e=dsAdd(s,n-1);$('pe').value=e>today()?today():e;pfU()}
+function pfN(b){const ta=$('pn'),x=b.textContent.toLowerCase();b.classList.toggle('on');const parts=ta.value.split(/,\s*/).filter(Boolean),i=parts.indexOf(x);if(i>=0)parts.splice(i,1);else parts.push(x);ta.value=parts.join(', ')}
+function ePForm(id){window._pid=id||'';const t=today(),p=EL.per.find(x=>x.id==id)||{start_date:t,end_date:'',notes:''},ed=!!id,nt=EL.v2?esc(p.notes||''):'';
+  sheet(`<div class="pfh"><span class="pfi">🩸</span><div><h3>${ed?'Editar':'Nova'} menstruação</h3><p>Registrar as datas com cuidado ajuda o app a conhecer o seu ciclo e a melhorar as previsões.</p></div></div>
+<div class="pfc"><div class="pfl"><b>Primeiro dia</b><em class="req">obrigatório</em></div><input type="date" id="ps" max="${t}" value="${p.start_date}" oninput="pfU()"><div class="pq"><button type="button" onclick="pfS(0)">Hoje</button><button type="button" onclick="pfS(-1)">Ontem</button><button type="button" onclick="pfS(-2)">Há 2 dias</button></div></div>
+<div class="pfc"><div class="pfl"><b>Último dia</b><em>opcional</em></div><input type="date" id="pe" max="${t}" value="${p.end_date||''}" oninput="pfU()"><div class="pq"><button type="button" onclick="pfE(0)">Hoje</button><button type="button" onclick="pfE(-1)">Ontem</button><button type="button" onclick="pfD(5)">5 dias no total</button></div><p class="mu" style="margin:8px 0 0;font-size:12.5px">Ainda está menstruada? Deixe em branco. Depois é só tocar em “Finalizar menstruação”.</p></div>
+<div class="pfsum" id="psum"></div><div class="pferr" id="perr" role="alert"></div>
+<div class="pfc"><div class="pfl"><b>Observações</b><em>opcional · só você vê</em></div><div class="pq nt">${PNOTES.map(x=>`<button type="button" class="${nt.toLowerCase().includes(x.toLowerCase())?'on':''}" onclick="pfN(this)">${x}</button>`).join('')}</div><textarea id="pn" rows="3" maxlength="1000" placeholder="Ex.: fluxo diferente do habitual, dor, coágulos...">${nt}</textarea>${EL.v2?'':'<p class="mu" style="font-size:13px">Observações exigem a migration 003.</p>'}</div>
+<button class="btn pfb" id="psv" onclick="ePSave('${id||''}')"><span>Salvar menstruação</span></button>`);pfU()}
+async function ePSave(id){const b=$('psv'),s=$('ps').value,e=$('pe').value||null,n=($('pn').value||'').trim()||null,er=pfCheck(id,s,e);if(er){pfErr(er);return}
+  b.disabled=true;b.classList.add('ld');b.firstChild.textContent='Salvando...';const f={start_date:s,end_date:e};if(EL.v2)f.notes=n;
+  const r=id?await sb.from('cycle_periods').update(f).eq('id',id):await sb.from('cycle_periods').insert({owner:U.id,...f});
+  if(r.error){b.disabled=false;b.classList.remove('ld');b.firstChild.textContent='Salvar menstruação';if(r.error.code=='23505'||/duplicate|unique/i.test(r.error.message||''))return pfErr('Já existe uma menstruação com este primeiro dia.');return eerr(r.error)}
+  b.classList.remove('ld');b.classList.add('ok');b.firstChild.textContent='✓ Salvo!';heart();setTimeout(async()=>{close_();await loadEla()},500)}
+function eFin(id){const t=today(),p=id?EL.per.find(x=>x.id==id):eOpenP();if(!p)return T('Nenhuma menstruação em andamento');const mx=dsAdd(p.start_date,19)<t?dsAdd(p.start_date,19):t,ok=x=>x>=p.start_date&&x<=mx;
+  sheet(`<div class="pfh"><span class="pfi">✅</span><div><h3>Finalizar menstruação</h3><p>Começou em <b>${fdt(p.start_date)}</b>. Qual foi o último dia?</p></div></div><div class="pfc"><div class="pq">${ok(t)?`<button type="button" onclick="eFinPick('${t}')">Hoje</button>`:''}${ok(dsAdd(t,-1))?`<button type="button" onclick="eFinPick('${dsAdd(t,-1)}')">Ontem</button>`:''}${ok(dsAdd(t,-2))?`<button type="button" onclick="eFinPick('${dsAdd(t,-2)}')">Há 2 dias</button>`:''}</div><input type="date" id="fe" min="${p.start_date}" max="${mx}" value="${mx}" oninput="eFinSum('${p.start_date}')"></div><div class="pfsum" id="fsum"></div><button class="btn pfb" id="fsv" onclick="eFinSave('${p.id}')"><span>Finalizar menstruação</span></button>`);eFinSum(p.start_date)}
+function eFinPick(d){$('fe').value=d;eFinSum($('fe').min)}
+function eFinSum(s){const e=$('fe').value,sm=$('fsum');if(!e||e<s||e>today()){sm.innerHTML='<div class="pfst"><b>Confira a data</b></div>';return}const n=dd2(s,e)+1;sm.innerHTML=`<div class="pfsr"><span class="pfp">${fd2(s)}<small>início</small></span><span class="pfl2"></span><span class="pfp">${fd2(e)}<small>término</small></span></div><div class="pfst">${pfDots(n)}<b>${pl(n,'dia','dias')} de menstruação</b></div>`}
+async function eFinSave(id){const p=EL.per.find(x=>x.id==id),e=$('fe').value,b=$('fsv');if(!p||!e||e<p.start_date||e>today()||dd2(p.start_date,e)>19)return T('Confira a data do último dia');b.disabled=true;b.classList.add('ld');b.firstChild.textContent='Salvando...';
+  const r=await sb.from('cycle_periods').update({end_date:e}).eq('id',id);if(r.error){b.disabled=false;b.classList.remove('ld');b.firstChild.textContent='Finalizar menstruação';return eerr(r.error)}
+  b.classList.remove('ld');b.classList.add('ok');b.firstChild.textContent='✓ Finalizada!';heart();setTimeout(async()=>{close_();await loadEla()},500)}
+
 function eFas(){const m=fasModel(EL.per,EL.logs),sh=EL.share,o=other(),on=esc(o?o.name:'ele'),act=sh&&sh.status=='active'&&sh.perms&&sh.perms.calendar===true;
   return eHead('fas','Em que fase você está e o que esperar nos próximos dias.')+v2warn()+fasView(m,{})+`<div class="pr">${act?`👀 Este calendário está compartilhado com ${on}. Você pode desativar em Compartilhar a qualquer momento.`:`🔒 Só você vê este calendário. Para que ${on} também veja, ative “Calendário e fases” em Compartilhar.`}</div><button class="btn s" onclick="setSec('cmp')">💞 Ir para Compartilhar</button><p class="mu" style="font-size:12.5px;text-align:center;line-height:1.5">As fases e datas são estimativas baseadas nos seus registros e não servem para evitar nem planejar gravidez.</p>`}
 function ePtnCal(v){const P=v.perms||{};if(P.calendar!==true)return '';const d=EL.pcal;
@@ -1077,34 +1253,20 @@ function eCyc(){const c=emen();let h='';
   if(!c.has)return h+`<div class="card"><h3>Nenhuma menstruação registrada</h3><p class="mu">Registre a data de início da última menstruação de que você se lembra. Quanto mais registros reais, mais útil fica o acompanhamento.</p><button class="btn" onclick="ePForm()">🩸 Registrar menstruação</button></div>`;
   const st=esit(c),open=EL.per[EL.per.length-1];
   h+=`<div class="card sit s-${st.k}"><small class="mu">Situação atual</small><h3 class="sit-t">${st.t}</h3><p class="mu" style="margin:0">${st.s}</p></div>`+eAlert(c,0);
-  h+=`<div class="row"><button class="btn" onclick="ePForm()">🩸 Registrar início</button><button class="btn s" style="height:62px;margin:14px 0" ${open&&!open.end_date?'':'disabled'} onclick="eEnd('${today()}')">Terminou hoje</button></div>`;
-  h+=`<h4 class="h4">Previsão</h4><div class="card">${c.can?`<b>Próxima menstruação estimada entre ${fdt(c.nx0)} e ${fdt(c.nx1)}</b><p class="mu" style="margin:6px 0 0;font-size:14px">Baseada nos seus últimos ${c.ni} intervalos (de ${c.lo} a ${c.hi} dias). É uma estimativa, não uma certeza.</p>`:`<b>${NOPRED}</b><p class="mu" style="margin:6px 0 0;font-size:14px">${c.tier=='ok'||c.inP?relText(c):'Com um período prolongado sem menstruar, o app não estima datas.'}</p>`}${c.fert?`<p class="mu" style="margin:10px 0 0;font-size:14px">Ovulação estimada por volta de ${fdt(c.ov)}; janela fértil estimada de ${fd2(c.fw0)} a ${fd2(c.fw1)}. Estimativa apenas: <b>não use para evitar nem para planejar gravidez com segurança.</b></p>`:`<p class="mu" style="margin:10px 0 0;font-size:13px">Ovulação e período fértil só são estimados com 6 ou mais intervalos regulares.</p>`}<div class="relm"><span>Confiabilidade dos dados</span>${eRelBar(c)}</div></div>`;
+  h+=`<div class="row"><button class="btn" onclick="ePForm()">🩸 Registrar início</button><button class="btn s" style="height:62px;margin:14px 0" ${eOpenP()?'':'disabled'} onclick="eFin()">Finalizar menstruação</button></div>`;
+  h+=`<h4 class="h4">Previsão</h4><div class="card">${c.can?`<b>Próxima menstruação estimada entre ${fdt(c.nx0)} e ${fdt(c.nx1)}</b><p class="mu" style="margin:6px 0 0;font-size:14px">Baseada nos seus últimos ${c.ni} intervalos (de ${c.lo} a ${c.hi} dias). Confiança: ${RELN[c.rel][0]}. É uma estimativa, não uma certeza.</p>`:`<b>${NOPRED}</b><p class="mu" style="margin:6px 0 0;font-size:14px">${c.tier=='ok'||c.inP?relText(c):'Com um período prolongado sem menstruar, o app não estima datas.'}</p>`}${c.fert?`<p class="mu" style="margin:10px 0 0;font-size:14px">Ovulação estimada por volta de ${fdt(c.ov)}; janela fértil estimada de ${fd2(c.fw0)} a ${fd2(c.fw1)}. Estimativa apenas: <b>não use para evitar nem para planejar gravidez com segurança.</b></p>`:`<p class="mu" style="margin:10px 0 0;font-size:13px">Ovulação e período fértil só são estimados com confiança moderada ou alta (3 ou mais intervalos regulares).</p>`}<div class="relm"><span>Confiabilidade dos dados</span>${eRelBar(c)}</div></div>`;
   h+=`<h4 class="h4">Intervalos entre as menstruações</h4><div class="card">${eIvChart(c)}</div>`;
   const ls=c.iv.map(x=>x.l);
-  h+=`<h4 class="h4">Regularidade</h4><div class="card">${ls.length<3?`<p style="margin:0">Dados insuficientes para avaliar a regularidade: são necessários pelo menos 3 intervalos (você tem ${ls.length}).</p>`:`<div class="kp"><div><b>${ls.length}</b>intervalos</div><div><b>${Math.min(...ls)}–${Math.max(...ls)}</b>dias (menor e maior)</div><div><b>${Math.round(median(ls))}</b>dias (mediana)</div></div><p style="margin:10px 0 0">${c.irr?'<b>Padrão irregular:</b> os intervalos recentes variam muito entre si ou saem da faixa de 21 a 35 dias. Isso é uma observação sobre os seus registros, não um diagnóstico.':'Os intervalos recentes são parecidos entre si e estão na faixa de 21 a 35 dias.'}</p>`}</div>`;
+  h+=`<h4 class="h4">Regularidade</h4><div class="card">${ls.length<3?`<p style="margin:0">Dados insuficientes para avaliar a regularidade: são necessários pelo menos 3 intervalos (você tem ${ls.length}).</p>`:`<div class="kp"><div><b>${ls.length}</b>intervalos</div><div><b>${Math.min(...ls)}–${Math.max(...ls)}</b>dias (menor e maior)</div><div><b>${cycleLen(ls)}</b>dias (média usada na previsão)</div></div><p style="margin:10px 0 0">${c.irr?'<b>Padrão irregular:</b> os intervalos recentes variam muito entre si ou saem da faixa de 21 a 35 dias. Isso é uma observação sobre os seus registros, não um diagnóstico.':'Os intervalos recentes são parecidos entre si e estão na faixa de 21 a 35 dias.'}</p>`}</div>`;
   h+=`<h4 class="h4">Histórico</h4>`+EL.per.slice().reverse().map((p,i,a)=>{const prev=a[i+1],iv=prev?dd2(prev.start_date,p.start_date):null,cl=iv?ivClass(iv):null;
-    return `<div class="li hist"><span><b>🩸 ${fdt(p.start_date)}${p.end_date?' a '+fdt(p.end_date):' (sem término)'}</b><br><small>${p.end_date?pl(dd2(p.start_date,p.end_date)+1,'dia','dias')+' de menstruação':'sem data de término'}${iv?` · ${iv} dias desde a anterior <em class="tg2" style="background:${IVC[cl][1]}">${IVC[cl][0]}</em>${iv>=90?' · ≈ '+moText(iv).replace('cerca de ','')+' sem menstruar':''}`:''}</small>${p.notes?`<br><small>📝 ${esc(p.notes)}</small>`:''}</span><button onclick="ePForm('${p.id}')" aria-label="Editar">${ic('edit',20)}</button><button onclick="ePDel('${p.id}')" aria-label="Excluir">${ic('trash',20)}</button></div>`}).join('');
+    return `<div class="li hist"><span><b>🩸 ${fdt(p.start_date)}${p.end_date?' a '+fdt(p.end_date):' (sem término)'}</b><br><small>${p.end_date?pl(dd2(p.start_date,p.end_date)+1,'dia','dias')+' de menstruação':'sem data de término'}${iv?` · ${iv} dias desde a anterior <em class="tg2" style="background:${IVC[cl][1]}">${IVC[cl][0]}</em>${iv>=90?' · ≈ '+moText(iv).replace('cerca de ','')+' sem menstruar':''}`:''}</small>${p.notes?`<br><small>📝 ${esc(p.notes)}</small>`:''}</span>${p.end_date?'':`<button onclick="eFin('${p.id}')" aria-label="Registrar término" style="font-size:12px;font-weight:800;color:var(--pri);width:auto;padding:0 6px">Finalizar</button>`}<button onclick="ePForm('${p.id}')" aria-label="Editar">${ic('edit',20)}</button><button onclick="ePDel('${p.id}')" aria-label="Excluir">${ic('trash',20)}</button></div>`}).join('');
   return h}
 
 /* calendário */
 function eMonth(n){EL.cm=new Date(EL.cm.getFullYear(),EL.cm.getMonth()+n,1);render()}
-function etype(ds){const r={},t=today();
-  EL.per.forEach(p=>{const e=p.end_date||(dd2(p.start_date,t)<=9?t:p.start_date);if(ds>=p.start_date&&ds<=e)r.per=1});
-  const fl=EL.logs[ds]&&EL.logs[ds].flow;if(fl&&fl!='none')r.per=1;
-  if(EL.cons.some(x=>x.day==ds))r.cn=1;
-  const c=emen();if(c.can&&ds>t){if(ds>=c.nx0&&ds<=c.nx1)r.pp=1;if(c.fert){if(ds>=c.fw0&&ds<=c.fw1)r.fe=1;if(ds==c.ov)r.ov=1}}
-  return r}
-function eCal(){const y=EL.cm.getFullYear(),m=EL.cm.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),c=emen();let g=['D','S','T','Q','Q','S','S'].map(x=>`<i>${x}</i>`).join('');for(let i=0;i<f;i++)g+='<span></span>';
-  for(let d=1;d<=n;d++){const ds=dsOf(y,m,d),t=etype(ds),cl=(t.per?' cp':'')+(t.pp?' cpp':'')+(t.fe?' cf':'')+(t.ov?' co':'')+(ds==today()?' td':'');g+=`<button class="ed${cl}" onclick="eDay('${ds}')"><span>${d}</span>${EL.logs[ds]?'<u></u>':''}${t.cn?'<b class="cd"></b>':''}</button>`}
-  return `<div class="agc"><div class="mh"><button onclick="eMonth(-1)" aria-label="Mês anterior">‹</button><div>${EL.cm.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</div><button onclick="eMonth(1)" aria-label="Próximo mês">›</button></div><div class="cal2">${g}</div><div class="lgd"><span><i style="background:#e0568a"></i>Menstruação registrada</span>${c.can?'<span><i class="dsh"></i>Estimada</span>':''}${c.fert?'<span><i style="background:#e9d5f7"></i>Fértil (est.)</span><span><i class="ovd"></i>Ovulação (est.)</span>':''}<span><u></u>Diário</span><span><b class="cd" style="position:static"></b>Consulta</span></div></div>${c.has&&!c.can?`<p class="mu" style="text-align:center;font-size:14px">${NOPRED} O calendário mostra apenas o que você registrou.</p>`:''}<button class="btn" onclick="ePForm()">${ic('plus',22)}<span class="sp">Registrar menstruação</span></button>`}
 function logSum(l){const a=[];if(l.flow)a.push('💧 Fluxo: '+FLOW[l.flow]);if(l.symptoms.length)a.push('🩹 '+l.symptoms.map(symL).join(', '));if(l.moods.length)a.push('💭 '+l.moods.map(x=>(MOOD[x]||[x])[0]).join(', '));if(l.energy)a.push('⚡ Energia '+l.energy+'/5');if(l.sleep)a.push('😴 Sono '+l.sleep+'/5');if(l.water)a.push('🚰 '+pl(l.water,'copo','copos'));if(l.notes)a.push('📝 '+l.notes);return a.map(x=>`<div class="li"><span>${esc(x)}</span></div>`).join('')}
-function eDay(ds){const t=etype(ds),l=EL.logs[ds],cs=EL.cons.filter(x=>x.day==ds),lb=new Date(ds+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-  sheet(`<h3>🌸 ${lb}</h3><div class="pr">${t.per?'🩸 Menstruação registrada':t.pp?'🩸 Janela estimada da próxima menstruação':t.fe?'💜 Janela fértil estimada':'Sem marcação'}${t.ov?'<br>✦ Ovulação estimada neste dia':''}</div>${cs.map(x=>`<div class="li"><span>${KIND[x.kind][1]} <b>${esc(x.title||KIND[x.kind][0])}</b>${x.prof?'<br><small>'+esc(x.prof)+'</small>':''}</span></div>`).join('')}${l?logSum(l):'<div class="empty">Nenhum registro neste dia.</div>'}<button class="btn" onclick="close_();eOpenDia('${ds}')">${l?'Editar diário':'Registrar este dia'}</button><button class="btn s" onclick="eStart('${ds}')">🩸 Marcar como início da menstruação</button><button class="btn s" onclick="eEnd('${ds}')">Marcar como último dia da menstruação</button><button class="btn s" onclick="close_();eCForm(null,'${ds}')">Registrar consulta neste dia</button>`)}
 async function eStart(ds){if(ds>today())return T('O início não pode ser no futuro');const r=await sb.from('cycle_periods').upsert({owner:U.id,start_date:ds},{onConflict:'owner,start_date'});if(r.error)return eerr(r.error);close_();heart();T('Início registrado 🌸');await loadEla()}
 async function eEnd(ds){const p=EL.per.filter(x=>x.start_date<=ds).pop();if(!p)return T('Marque primeiro o início da menstruação');if(dd2(p.start_date,ds)>20)return T('O fim está muito distante do início');const r=await sb.from('cycle_periods').update({end_date:ds}).eq('id',p.id);if(r.error)return eerr(r.error);close_();T('Fim registrado');await loadEla()}
-function ePForm(id){const p=EL.per.find(x=>x.id==id)||{start_date:today(),end_date:'',notes:''};sheet(`<h3>🩸 ${id?'Editar':'Nova'} menstruação</h3><label>Primeiro dia</label><input type="date" id="ps" max="${today()}" value="${p.start_date}"><label>Último dia (opcional)</label><input type="date" id="pe" value="${p.end_date||''}"><label>Alterações percebidas (opcional, só você vê)</label><textarea id="pn" rows="3" maxlength="1000" placeholder="Ex.: fluxo diferente do habitual, dor, coágulos...">${EL.v2?esc(p.notes||''):''}</textarea>${EL.v2?'':'<p class="mu" style="font-size:13px">Observações exigem a migration 003.</p>'}<button class="btn" onclick="ePSave('${id||''}')">Salvar</button>`)}
-async function ePSave(id){const s=$('ps').value,e=$('pe').value||null,n=($('pn').value||'').trim()||null;if(!s)return T('Informe o primeiro dia');if(s>today())return T('O primeiro dia não pode ser no futuro');if(e&&(e<s||dd2(s,e)>20))return T('Confira a data final');
-  const f={start_date:s,end_date:e};if(EL.v2)f.notes=n;const r=id?await sb.from('cycle_periods').update(f).eq('id',id):await sb.from('cycle_periods').upsert({owner:U.id,...f},{onConflict:'owner,start_date'});if(r.error)return eerr(r.error);close_();heart();await loadEla()}
 async function ePDel(id){if(!await askBox('Excluir este registro de menstruação?'))return;const r=await sb.from('cycle_periods').delete().eq('id',id);if(r.error)return eerr(r.error);await loadEla()}
 
 /* ausência menstrual */
@@ -1358,7 +1520,7 @@ function eRemind(){const r=EL.set.remind||{},c=emen(),a=[],l=EL.logs[today()],t=
   if(r.log!==false&&t>=(r.logt||'18:00')&&!l)a.push(['📝 Que tal registrar o seu dia hoje?',"eOpenDia('"+today()+"')"]);
   if(r.sym&&t>=(r.symt||'14:00')&&!(l&&((l.symptoms||[]).length||l.cramp)))a.push(['🩹 Como está o seu corpo hoje? Registre seus sintomas se quiser.',"eQ('Sintomas')"]);
   if(r.period!==false&&c.can&&dd2(today(),c.nx0)<=1)a.push(['🩸 A menstruação pode chegar nos próximos dias (estimativa).',go1('cal')]);
-  if(r.pend&&c.inP&&lp&&!lp.end_date&&c.pday>=4)a.push(['🩸 A menstruação já terminou? Registre o dia do término.',"ePForm('"+lp.id+"')"]);
+  if(r.pend&&c.inP&&lp&&!lp.end_date&&c.pday>=4)a.push(['🩸 A menstruação já terminou? Registre o dia do término.','eFin()']);
   if(r.water){const h=new Date().getHours(),ev=+r.watere||3;if(h>=8&&h<=21&&((l&&l.water)||0)<Math.min(8,Math.floor((h-7)/ev)))a.push(['🚰 Que tal um copo de água?','eQW(1)'])}
   (r.meds||[]).forEach(m=>{if(m.n&&m.t&&t>=m.t&&!eTaken().includes(m.id))a.push(['💊 '+esc(m.n)+' ('+m.t+'). Toque quando tomar.',"eMedTake('"+m.id+"')"])});
   if(r.cons!==false){const k=EL.cons.find(x=>x.kind!='guidance'&&x.day>=today()&&dd2(today(),x.day)<=(+r.cd||2));if(k)a.push([(k.kind=='exam'?'🧪 ':'🩺 ')+(k.day==today()?'Hoje':'Em breve')+': '+esc(k.title||KIND[k.kind][0])+'.',go1('con')])}

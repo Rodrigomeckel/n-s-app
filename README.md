@@ -30,3 +30,10 @@
 
 ## Tema claro / escuro
 Botão redondo (lua/sol) no canto inferior direito, acima da barra de navegação. A escolha fica salva no aparelho (`localStorage.entheme`); o padrão é o tema claro. O tema escuro usa tons de ameixa e rosa suave, e as cores vêm de variáveis CSS e de regras `html[data-theme=dark]` ao fim do CSS.
+
+## Fases do ciclo, calendário e registro de menstruação
+- As fases (menstrual, folicular, ovulatória e lútea) são estimadas a partir de 3 menstruações registradas (2 intervalos), com nível de confiança baixo, moderado ou alto conforme a quantidade e a regularidade dos intervalos. Ciclos passados são coloridos com o comprimento real de cada ciclo; os próximos, com a média dos até 6 últimos intervalos.
+- Regras únicas (`cycleDays` em `index.html`): ovulação = próxima menstruação − 14; janela fértil = os 5 dias anteriores e o dia da ovulação; folicular = do 1º dia da menstruação até a véspera da ovulação; lútea = do dia seguinte até a véspera da próxima menstruação.
+- O calendário pinta como prevista só a duração estimada da menstruação; a margem de variação aparece no texto (e no calendário apenas quando o ciclo atual está atrasado).
+- O calendário diferencia registrado (cor cheia), calculado (cor suave) e previsto (tracejado). Tocar em um dia mostra a fase, o dia do ciclo e a explicação.
+- "Finalizar menstruação" aparece na tela inicial, no calendário, em Ciclo e no histórico quando há uma menstruação em andamento. O formulário evita datas no futuro, término antes do início e registros duplicados ou sobrepostos.
