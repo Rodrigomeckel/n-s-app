@@ -669,6 +669,10 @@ body.dplock{overflow:hidden}
  .dpact .btn{margin:0;flex:1;width:auto;font-size:14px;min-height:48px;height:auto}
  .dpact .dp2{flex:2;gap:10px}
 }
+
+/* como o dia pode ser */
+.fc{display:flex;gap:12px;align-items:flex-start;text-align:left}.fc>b{font-size:34px;line-height:1.1;display:block}.dpnote .fc>b{color:inherit}.fc strong{display:block;font-size:15px}.fc p{margin:3px 0;font-size:13.5px;line-height:1.45}.fc small{display:block;font-size:11.5px;line-height:1.4;color:var(--mut)}
+.fcd{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}.fcd button{flex:none;width:92px;border:0;border-radius:16px;background:var(--bg);color:var(--txt);padding:9px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}.fcd small{font-size:11.5px;color:var(--mut);text-transform:capitalize}.fcd b{font-size:24px}.fcd span{font-size:11px;line-height:1.25;text-align:center}
 </style></head><body>
 <div id="app"></div><div id="sh"></div><nav class="nav" id="nav"></nav>
 <button id="tg" type="button" aria-label="Mudar para o modo escuro" title="Modo escuro" aria-pressed="false"></button>
@@ -1085,7 +1089,7 @@ const eT=(cl,em,t,s,go)=>`<button class="tl ${cl}" onclick="${go}"><b>${em}</b><
 function eOv(){const c=emen(),st=esit(c),l=EL.logs[today()],lp=EL.per.filter(p=>p.start_date<=today()).slice(-1)[0];
   let h='<div class="ov2"><div class="ovl">'+eWeek()+v2warn();
   h+=EL.rem.map(r=>`<div class="rm" onclick="${r[1]}">${r[0]}</div>`).join('');
-  h+=eRing(c)+eAlert(c,1)+eOngoing()+eQuick(c,l,lp);
+  h+=eRing(c)+eAlert(c,1)+eOngoing()+eQuick(c,l,lp)+eForecast();
   if(c.has&&c.tier!='ok'&&!c.inP&&EL.v2&&!c.conf)h+=`<button class="btn s" onclick="eAbsConfirm()">Confirmo: ainda não menstruei</button>`;
   h+='</div><div class="ovr">';
   if(!c.has)h+=`<div class="card"><h3>Vamos começar?</h3><p class="mu" style="margin:0">Registre a data da última menstruação de que você se lembra (uma data aproximada já ajuda; você pode editar depois). Se ainda não sabe, comece pelo diário. As estimativas só aparecem quando houver registros suficientes.</p></div>`;
@@ -1144,6 +1148,27 @@ function fasLeg(m,o){const ph=m.est||m.c.n>=2;return `<div class="lgd"><span><i 
 function fasMonth(n){const b=EL.fm||(EL.fm=new Date()),t=new Date(b.getFullYear(),b.getMonth()+n,1),now=new Date();
   if(EL.mode=='ptn'){const d=(t.getFullYear()-now.getFullYear())*12+t.getMonth()-now.getMonth();if(d<-2||d>3)return}
   EL.fm=t;const y=scrollY;render();scrollTo(0,y)}
+/* ---- como o dia pode ser: usa o diário dela; sem registros suficientes, mostra só uma tendência geral ---- */
+const FCG={m:['🛋️','Pode ser um dia de menos energia','Cólicas e cansaço são comuns. Se precisar, pegue leve.'],f:['🌤️','Pode ser um dia de mais disposição','Muitas pessoas se sentem mais animadas nesta fase.'],o:['✨','Pode ser um dia animado','Algumas pessoas sentem mais energia e sociabilidade.'],l:['🍃','Pode ser um dia de ritmo mais calmo','O corpo pode pedir um pouco mais de pausa.'],p:['🫂','Pode ser um dia mais sensível','Nos dias antes da menstruação, algumas pessoas sentem irritação ou tristeza. Muitas não sentem nada diferente.']};
+const FCW={p:'nos dias antes da menstruação',m:'na menstruação',f:'na fase folicular',o:'na ovulação',l:'na fase lútea'};
+const fcKey=r=>!r.ph||r.late?null:r.ph=='l'&&r.L-r.d<5?'p':r.ph;
+const FCGOOD=['happy','calm','motivated'],FCHARD=['anxious','irritated','sad','sensitive','stressed','down'];
+function forecast(m,ds){
+  const r=m.type(ds),k=fcKey(r),lg=EL.logs[ds],md=x=>(MOOD[x]||[x])[0].toLowerCase();
+  if(ds==m.t&&lg&&lg.moods&&lg.moods.length)return{ic:(MOOD[lg.moods[0]]||['','📝'])[1],t:'Hoje você registrou: '+lg.moods.map(md).join(', '),x:'O que você sente vale mais do que qualquer previsão.',b:'Do seu diário'};
+  if(!k||ds<m.t)return null;
+  let n=0,good=0,hard=0,low=0,en=0;const cyc=new Set,cnt={};
+  Object.values(EL.logs).forEach(l=>{if(l.day>=m.t||!((l.moods||[]).length||l.energy))return;const q=m.type(l.day);if(fcKey(q)!=k)return;n++;cyc.add(q.cs);
+    const mo=l.moods||[],h=mo.some(x=>FCHARD.includes(x)),g=mo.some(x=>FCGOOD.includes(x));if(h&&!g)hard++;if(g&&!h)good++;if(l.energy){en++;if(l.energy<=2)low++}mo.forEach(x=>cnt[x]=(cnt[x]||0)+1)});
+  if(n<4||cyc.size<2)return{ic:FCG[k][0],t:FCG[k][1],x:FCG[k][2],b:`Tendência geral, ainda não é sobre você. Para personalizar, registre o humor no Diário: ${Math.min(n,4)} de 4 dias ${FCW[k]}, em pelo menos 2 ciclos.`};
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  const v=hard/n>=.6?['🫂','Pode ser um dia mais sensível']:good/n>=.6?['😊','Há boa chance de ser um dia bom']:en>=4&&low/en>=.6?['🛋️','Pode ser um dia de menos energia']:['🌤️','Pode variar: seus registros são mistos'];
+  return{ic:v[0],t:v[1],x:top?`Nos seus registros ${FCW[k]}, “${md(top[0])}” apareceu em ${top[1]} de ${n} dias.`:`Baseado na energia que você registrou em ${n} dias ${FCW[k]}.`,b:'Baseado no seu diário. É uma possibilidade, não uma certeza.'}}
+function eForecast(){
+  const m=fasModel(EL.per,EL.logs),t=m.t,f=forecast(m,t);
+  const nx=[1,2,3,4,5,6].map(i=>{const d=dsAdd(t,i),q=forecast(m,d);return q?`<button onclick="eDay('${d}')"><small>${new Date(d+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')} ${+d.slice(8)}</small><b>${q.ic}</b><span>${q.t.replace(/^Pode ser um dia (de )?|^Há boa chance de ser um |:.*$/g,'')}</span></button>`:''}).join('');
+  if(!f&&!nx)return'';
+  return `<h4 class="h4">🔮 Como seu dia pode ser</h4><div class="card">${f?`<div class="fc"><b>${f.ic}</b><div><strong>${esc(f.t)}</strong><p>${esc(f.x)}</p><small>${f.b}</small></div></div>`:''}${nx?`<div class="fcd">${nx}</div>`:''}</div>`}
 /* ---- janela flutuante do dia ---- */
 const DP={m:null,o:{},ds:null,el:null,from:null};
 const DPT={m:'Bolsa de água morna, descanso e movimento leve costumam ajudar.',f:'Se houver disposição, é um bom momento para se movimentar e começar algo de que gosta.',o:'Muco mais claro e elástico pode aparecer. Cada corpo tem seus sinais.',l:'Sono regular e água podem ajudar. Vá no seu ritmo.'};
@@ -1168,6 +1193,8 @@ function dpHtml(ds){
     const nx=dsAdd(r.cs,r.L),left=dd2(ds,nx);
     body+=`<div class="dpsec"><div class="dplb"><b>Onde você está no ciclo</b><span>${r.L} dias</span></div><div class="dpbar">${bar}</div><div class="dplb dpsm"><span>${fd2(r.cs)}</span><span>${fd2(dsAdd(nx,-1))}</span></div></div>`.replace('Onde você está no ciclo',me_?'Posição no ciclo':'Ciclo dela');
     body+=`<div class="dpkp"><div><b>${fd2(nx)}</b>próximo ciclo${nx>t?' (estimado)':''}</div><div><b>${pl(left,'dia','dias')}</b>deste dia até lá</div></div>`}
+  const fc=me_?forecast(m,ds):null;
+  if(fc)body+=`<div class="dpnote"><b>🔮 Como o dia pode ser</b><div class="fc"><b>${fc.ic}</b><div><strong>${esc(fc.t)}</strong><p>${esc(fc.x)}</p><small>${fc.b}</small></div></div></div>`;
   if(me_&&r.fw)body+=`<div class="dpnote gold"><b>✦ Janela fértil estimada</b><span>Há chance de engravidar. Esta estimativa não serve como método contraceptivo.</span></div>`;
   const w=ds>t&&m.win.find(w=>ds>=w[0]&&ds<=w[1]);
   if(w&&!r.per)body+=`<div class="dpnote"><b>🗓️ Margem de variação</b><span>A próxima menstruação pode começar entre ${fd2(w[0])} e ${fd2(w[1])}.</span></div>`;
