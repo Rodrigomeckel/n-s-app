@@ -673,6 +673,175 @@ body.dplock{overflow:hidden}
 /* como o dia pode ser */
 .fc{display:flex;gap:12px;align-items:flex-start;text-align:left}.fc>b{font-size:34px;line-height:1.1;display:block}.dpnote .fc>b{color:inherit}.fc strong{display:block;font-size:15px}.fc p{margin:3px 0;font-size:13.5px;line-height:1.45}.fc small{display:block;font-size:11.5px;line-height:1.4;color:var(--mut)}
 .fcd{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}.fcd button{flex:none;width:92px;border:0;border-radius:16px;background:var(--bg);color:var(--txt);padding:9px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}.fcd small{font-size:11.5px;color:var(--mut);text-transform:capitalize}.fcd b{font-size:24px}.fcd span{font-size:11px;line-height:1.25;text-align:center}
+
+/* companheiro: fase de hoje */
+.ptph{border-radius:28px;overflow:hidden;background:var(--card);box-shadow:var(--sh);margin:0 0 14px}
+.ptph .dph2{position:relative;display:block;text-align:left;padding:18px 20px}
+.ptph .dph2 small{font-weight:700;opacity:.9}.ptph .dph2 h3{font-size:26px;margin:4px 0}.ptph .dph2 p{margin:0 0 10px;font-size:14px;max-width:85%}.ptph .dpch{justify-content:flex-start}
+.ptph .dpem{position:absolute;right:-6px;bottom:-14px;font-size:92px;opacity:.22}
+.ptb{padding:12px 16px 14px}.ptb p{margin:8px 0 0;font-size:13.5px}.ptb .btn{width:100%;margin:10px 0 0}
+.ptlg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mut);margin-top:6px}.ptlg i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.ptlg .km{background:#e0568a}.ptlg .kf{background:#a284d6}.ptlg .ko{background:#f2c94c}.ptlg .kl{background:#6f9fd0}
+
+/* o destaque (div.ph) não herda a proporção das fotos (img.ph) */
+div.ph{aspect-ratio:auto}
+/* companheiro: a fase de hoje já resume os cartões que ficavam acima do calendário */
+.ptcal>.card{display:none}
+.ptw{display:flex;flex-direction:column}.ptl,.ptr{display:contents}
+.ptph{order:1}.ptr .pgrid{order:2}.ptcal{order:3}
+@media (min-width:900px){
+ /* calendário com dias baixos: o mês inteiro cabe na tela */
+ .ela .cal2 .ed{aspect-ratio:auto;height:60px;align-self:stretch}
+ .ela .cal2 .ed.fw::after{left:30%;right:30%}
+ .ptw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+ .ptl{display:block;grid-column:1;grid-row:1;min-width:0}.ptr{display:block;grid-column:2;grid-row:1;min-width:0}
+ .ptr .pgrid{columns:1}.ptr .pcd{margin:0 0 14px}
+ .ptl .h4{margin-top:4px}.ptl .cal2 .ed{height:52px}
+}
+
+/* ---- computador: cabeçalho e organização das abas ---- */
+.phd{display:none}
+@media (min-width:900px){
+ .pg:has(>.phd)>.top{display:none}
+ .pg:has(>.phd),.pg.nw:has(>.phd){max-width:1180px;padding:0 36px}
+ .phd{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:22px 0 18px;padding:22px 30px;border-radius:30px;background:linear-gradient(135deg,#ffd6e6,#e6d3fa);box-shadow:var(--sh);color:var(--wine)}
+ html[data-theme=dark] .phd{background:linear-gradient(135deg,#4b2a49,#3e2948)}
+ .phd small{font-weight:700;opacity:.8}.phd small::first-letter{text-transform:uppercase}.phd h2{margin:2px 0;font-size:32px;line-height:1.2}.phd p{margin:0;font-size:14.5px;opacity:.85}
+ .pha{display:flex;align-items:center;gap:12px;flex:none}.pha .btn{width:auto;margin:0;padding:0 22px;height:48px;font-size:15px;display:flex;align-items:center;gap:8px}
+ .pha button.av{border:0;width:48px;height:48px}.pha .bell{position:relative}
+
+ /* Início: capa e atalhos lado a lado, quatro cartões embaixo */
+ .hm{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 1fr 1fr auto auto;gap:16px;align-items:stretch}
+ .hm>div,.hm .row.r{display:contents}
+ .hm .hero{grid-area:1/1/4/3;margin:0;min-height:290px}
+ .hm>div:first-child>.btn{grid-area:4/1/5/3;margin:0}
+ .hm .sec{grid-area:1/3/2/5;margin:0!important}
+ .hm .grid4{grid-area:2/3/5/5;margin:0;gap:12px;grid-auto-rows:1fr}
+ .hm .card{grid-row:5;margin:0;display:flex;flex-direction:column;min-width:0}
+ .hm>div:first-child .card:nth-child(1){grid-column:1}.hm>div:first-child .card:nth-child(2){grid-column:2}
+ .hm>div:last-child .card:nth-child(1){grid-column:3}.hm>div:last-child .card:nth-child(2){grid-column:4}
+ .hm .card>.btn{margin-top:auto!important}.hm .card .date .d{font-size:32px}
+
+ /* Memórias: filtros em uma barra só */
+ .mtb{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--card);border-radius:26px;padding:12px 16px;box-shadow:var(--sh);margin-bottom:18px}
+ .mtb .chips{padding:0;flex:1}.mtb .row.f{margin:0!important;grid-template-columns:200px 190px}.mtb input{order:3;width:100%;margin:0}
+ .mtb .chip{height:44px;padding:0 18px;font-size:14.5px}
+
+ /* Nós: duas colunas */
+ .nsw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+ .nsw>*{margin:0!important;min-width:0}
+ .nsc{grid-area:1/1}.nsm{grid-area:1/2}.nsq{grid-area:2/1}
+ .nsl{grid-area:2/2;display:flex;flex-direction:column;gap:12px}.nsl .ml{flex:1;margin:0}
+
+ /* Agenda: calendário maior, dia e próximos eventos em cartões */
+ .ag2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+ .ag2 .dy{aspect-ratio:auto;height:62px}
+ .agbox{background:var(--card);border-radius:26px;padding:16px 18px;box-shadow:var(--sh);margin-bottom:18px}
+ .agbox .ev{background:var(--bg);box-shadow:none}.agbox .sec:first-child{margin-top:0}
+
+ /* Mais: atalhos à esquerda, perfil à direita */
+ .msw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+ .msw>div{min-width:0}.msw>div>.sec:first-child{margin-top:0}
+ .msw .mg2{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .msw .mt{flex-direction:column;justify-content:center;gap:10px;min-height:96px;text-align:center}
+ .msr .card>.btn.s{display:inline-flex;align-items:center;justify-content:center;width:calc(50% - 5px);margin:10px 8px 0 0;vertical-align:top;min-height:52px;height:auto;font-size:14px}
+ .msr .card>.btn.s:nth-of-type(even){margin-right:0}
+}
+/* janelas de computador mais estreitas: empilha para não apertar */
+@media (min-width:900px) and (max-width:1199px){
+ .hm{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+ .hm .hero{grid-area:1/1/2/3}.hm>div:first-child>.btn{grid-area:2/1/3/3}
+ .hm .sec{grid-area:3/1/4/3}.hm .grid4{grid-area:4/1/5/3;grid-auto-rows:auto}
+ .hm>div:first-child .card{grid-row:5}.hm>div:last-child .card{grid-row:6}
+ .hm>div:first-child .card:nth-child(1),.hm>div:last-child .card:nth-child(1){grid-column:1}
+ .hm>div:first-child .card:nth-child(2),.hm>div:last-child .card:nth-child(2){grid-column:2}
+ .mtb .chips{flex:1 1 100%;flex-wrap:wrap}
+ .phd .pha .btn{padding:0 16px}
+ .ag2,.msw{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---- telefone: cabeçalho e organização das abas ---- */
+@media (max-width:899px){
+ .pg:has(>.phd)>.top{display:none}
+ .phd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(14px,env(safe-area-inset-top)) 2px 14px}
+ .phd>div:first-child{min-width:0}
+ .phd small{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}.phd small::first-letter{text-transform:uppercase}
+ .phd h2{margin:1px 0 0;font-size:27px;line-height:1.15;color:var(--wine)}.phd p{display:none}
+ .pha{display:flex;align-items:center;gap:7px;flex:none}
+ .pha .av,.pha button.av{width:42px;height:42px;border:0}
+ .pha .bell{position:relative;width:42px;height:42px;display:grid;place-items:center}
+ .pha .btn{font-size:0;width:44px;height:44px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center;gap:0;flex:none}
+
+ /* Início: capa grande, atalhos em círculos, cartões em mosaico */
+ .hm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .hm>div,.hm .row.r{display:contents}
+ .hm .hero{grid-column:1/3;order:1;margin:0;min-height:250px;border-radius:30px}
+ .hm>div:first-child>.btn{grid-column:1/3;order:2;margin:-34px 18px 0;width:auto;position:relative;z-index:3;box-shadow:0 12px 26px rgba(122,18,54,.35)}
+ .hm .sec{grid-column:1/3;order:3;margin:6px 0 0!important}
+ .hm .grid4{grid-column:1/3;order:4;margin:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px}
+ .hm .tile{background:none;box-shadow:none;padding:0;min-height:0;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;font-size:11.5px;line-height:1.2}
+ .hm .tile svg{box-sizing:border-box;width:58px;height:58px;padding:15px;border-radius:50%;background:var(--card);box-shadow:var(--sh)}
+ .hm .card{margin:0;min-width:0}
+ .hm>div:first-child .card:nth-child(2){grid-column:1/3;order:5}
+ .hm>div:first-child .card:nth-child(1){grid-column:1;order:6}
+ .hm>div:last-child .card:nth-child(1){grid-column:2;order:6}
+ .hm>div:last-child .card:nth-child(2){grid-column:1/3;order:7;background:linear-gradient(135deg,var(--tile),var(--card))}
+ .hm .card h3{font-size:14px}
+ .hm>div:first-child .card:nth-child(1) .ph,.hm>div:last-child .card:nth-child(1) .ph{aspect-ratio:1;width:100%}
+ .hm>div:last-child .card:nth-child(1)>div{flex-direction:column;align-items:stretch!important;gap:6px!important}
+ .hm>div:last-child .card:nth-child(1)>div>div{width:100%!important}
+
+ /* Memórias: filtros deslizantes e destaque para a foto mais nova */
+ .mtb .chips{display:flex;overflow-x:auto;justify-content:flex-start;gap:8px;padding:0 0 10px;scrollbar-width:none}
+ .mtb .chips::-webkit-scrollbar{display:none}
+ .mtb .chip{height:40px;border-radius:99px;padding:0 15px}
+ .mg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mg>div:first-child:not(.empty){grid-column:1/3;aspect-ratio:4/3}
+ .mg>div{border-radius:20px}.mg em{font-size:12px}
+
+ /* Nós: o casal em destaque e marcos em linha do tempo */
+ .nsc{background:linear-gradient(160deg,var(--tile),var(--card) 70%);border-radius:32px;padding:24px 18px 16px}
+ .nsm .li{position:relative;margin-left:8px;padding-left:18px;border-radius:0;background:none;box-shadow:none;border:0;border-left:3px solid var(--tile)}
+ .nsm .li::before{content:'';position:absolute;left:-8px;top:50%;width:13px;height:13px;margin-top:-6px;border-radius:50%;background:var(--pri)}
+ .nsq{border-left:6px solid var(--pri)}.nsq .qtx{font-size:20px;font-weight:700;line-height:1.35;color:var(--wine)}
+ .nsl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .nsl .ml{flex-direction:column;justify-content:center;text-align:center;gap:8px;margin:0;padding:14px 6px;min-height:92px;font-size:12.5px;line-height:1.25}
+
+ /* Agenda: tipos em uma fileira e o dia em cartões */
+ .ag2 .chips2{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
+ .ag2 .chips2::-webkit-scrollbar{display:none}.ag2 .chips2 .chip{flex:none;border-radius:99px;height:40px}
+ .agbox{background:var(--card);border-radius:26px;padding:14px;box-shadow:var(--sh);margin-bottom:14px}
+ .agbox .ev{background:var(--bg);box-shadow:none}.agbox .sec:first-child{margin-top:0}.agbox .dph{margin-top:0}
+
+ /* Mais: grade de atalhos coloridos e configurações em lista */
+ .msw .mg2{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .msw .mt{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:14px 4px;min-height:104px;font-size:12px;line-height:1.2}
+ .msw .mt svg{box-sizing:border-box;width:46px;height:46px;padding:10px;border-radius:16px;flex:none;color:#fff;background:#e0568a}
+ .msw .mt:nth-child(3n+2) svg{background:#9273c9}.msw .mt:nth-child(3n) svg{background:#5585b8}
+ .msr .card>div:first-child{flex-direction:column;text-align:center}.msr .card>div:first-child>div:last-child{width:100%;text-align:left}
+ .msr .card>.btn.s{display:flex;align-items:center;justify-content:space-between;width:100%;margin:0;border-radius:0;background:none;box-shadow:none;border-bottom:1px solid var(--tile);padding:0 4px;height:52px;font-size:15px}
+ .msr .card>.btn.s::after{content:'›';font-size:22px;opacity:.55;margin-left:auto;padding-left:10px}
+}
+
+/* ---- telefone: ajustes finos ---- */
+@media (max-width:899px){
+ .phd small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .phd h2{font-size:clamp(19px,5.9vw,26px);white-space:nowrap}
+ .pha{gap:5px}
+ .pha .av,.pha button.av,.pha .bell{width:38px;height:38px}
+ .pha .btn{width:42px;height:42px;line-height:0}.pha .btn svg{margin:0;display:block}
+ .hm>div:first-child>.btn{margin-left:10px;margin-right:10px;gap:8px;padding-left:14px;padding-right:12px;font-size:clamp(13px,3.9vw,16px);white-space:nowrap}
+ .nsm .nsm.li,.nsm .li.li{background:transparent;box-shadow:none;border-radius:0}
+}
+@media (max-width:359px){
+ .pha .av:not([aria-label]){display:none}
+ .hm .tile svg{width:50px;height:50px;padding:13px}.hm .tile{font-size:10.5px}
+ .msw .mg2,.nsl{gap:6px}.msw .mt{font-size:11px}
+}
+@media (max-width:899px){.phd .dtl{display:none}.pha .btn{display:flex;align-items:center;justify-content:center}}
+@media (max-width:359px){.phd{gap:6px}.phd h2{font-size:17.5px}.pha{gap:2px}.pha .btn{width:36px;height:36px}.hm .hero .btn{transform:scale(.85);transform-origin:top right;top:8px;right:8px}.hm .hero{padding-top:52px}.mtb .btn,.mtb button{font-size:12px;padding-left:10px;padding-right:8px;gap:5px}}
+@media (max-width:359px){.pg .mtb button{font-size:11.5px!important;padding-left:8px!important;padding-right:6px!important;gap:4px!important}.pg .mtb button svg{width:15px;height:15px;flex:none}}
+@media (max-width:359px){.pg .mtb .sel{font-size:11.5px;gap:4px;padding-left:8px;padding-right:6px}.pg .mtb .sel svg{width:15px;height:15px;flex:none}}
 </style></head><body>
 <div id="app"></div><div id="sh"></div><nav class="nav" id="nav"></nav>
 <button id="tg" type="button" aria-label="Mudar para o modo escuro" title="Modo escuro" aria-pressed="false"></button>
@@ -737,8 +906,11 @@ async function loadIt(){it=(await sb.from('items').select('*').order('created_at
 /* ---------- PÁGINAS ---------- */
 const SC=[['bookF','Nossa<br>História','hist'],['checkF','Lista de<br>Desejos','wish'],['mailF','Cartinhas','cart'],['bars','Nosso<br>Contador','cont'],['calF','Como foi<br>meu dia?','dia'],['camF','Foto do Dia','fdd'],['diceF','Sorteador','sort'],['pinF','Lugares','lug']];
 const tiles=()=>`<div class="grid4">${SC.map(c=>`<button class="tile" onclick="tool('${c[2]}')">${ic(c[0],32)}<span>${c[1]}</span></button>`).join('')}</div>`;
+/* cabeçalho das abas no computador (no celular fica escondido e vale o topo com o logo) */
+const phd=(k,t,sub,act)=>`<div class="phd"><div><small>${k}</small><h2>${t}</h2><p>${sub}</p></div>${act?`<div class="pha">${act}</div>`:''}</div>`;
 function home(){const s=span(),n=nextEv(),l=po[0],r=po.find(p=>p.id==pick),o=other(),nn=news().length,hh=C.hero_path&&url[C.hero_path];let nd='';if(n){const d=new Date(n.date+'T00:00:00');nd=`<div class="date"><div class="d">${d.getDate()}<span>${d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','').replace(/^./,c=>c.toUpperCase())}</span></div><div><b>${esc(n.title)} ${EK[n.kind]||''}</b><div style="color:var(--mut);font-size:15px;margin-top:6px">${d.toLocaleDateString('pt-BR',{weekday:'long'}).replace(/^./,c=>c.toUpperCase())}${n.time?' • '+n.time.slice(0,5):''}</div></div></div>`}
-return `<div class="top">${av(me())}<div class="lg2">${logo()}</div>${av(o)}<button class="bell" onclick="bell()">${ic('bell',30)}${nn?`<b>${nn}</b>`:''}</button></div><div class="hm"><div>
+const hr=new Date().getHours(),gr=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';
+return phd(`${gr}, ${esc((me()||{}).name||'')}<span class="dtl"> · ${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</span>`,'Nosso espaço ❤️',o?`O cantinho particular de vocês dois.`:'Convide sua pessoa para começar.',`${av(me())}${av(o)}<button class="bell" onclick="bell()" aria-label="Notificações">${ic('bell',26)}${nn?`<b>${nn}</b>`:''}</button>`)+`<div class="top">${av(me())}<div class="lg2">${logo()}</div>${av(o)}<button class="bell" onclick="bell()">${ic('bell',30)}${nn?`<b>${nn}</b>`:''}</button></div><div class="hm"><div>
 <div class="hero" style="${hh?`background-image:url('${url[C.hero_path]}')`:''}"><button class="hb" onclick="heroUp()" aria-label="Foto de fundo">${ic('cam',20)}${hh?'':'<span>Foto de fundo</span>'}</button><div><small>Estamos juntos há</small>${s?`<div class="n">${s.d} ${s.d==1?'dia':'dias'}</div><svg width="190" height="26" viewBox="0 0 190 26" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M0 14h72M118 14h72"/><path d="M95 22c-12-9-14-14-9-17 4-2 8 1 9 4 1-3 5-6 9-4 5 3 3 8-9 17z"/></svg><div style="font-size:19px">♡ ${s.m} ${s.m==1?'mês':'meses'} • ${s.y} ${s.y==1?'ano':'anos'}</div>`:`<div class="n" style="font-size:28px">Defina a data</div><button class="btn s" onclick="setStart()">Configurar início</button>`}</div></div>
 <button class="btn" onclick="share()">${ic('cam',34)}<span class="sp">Compartilhar um momento</span>${ic('chev',26)}</button>
 <div class="row r"><div class="card"><h3>${ic('img',22,0)}Nossa última foto</h3>${l?`<div class="pw" onclick="view('${l.id}')">${media(l).replace('<img','<img class="ph"').replace('<video','<video class="ph"')}<div class="lk">${ic('heart',22,1)}</div></div>`:'<div class="empty">Ainda sem fotos</div>'}</div>
@@ -748,13 +920,13 @@ return `<div class="top">${av(me())}<div class="lg2">${logo()}</div>${av(o)}<but
 <div class="card"><h3>${ic('star',22,1)}Nossa retrospectiva</h3><div style="display:flex;gap:8px;align-items:center;font-size:14px"><span style="color:var(--wine)">${ic('bars',44)}</span>Veja um resumo do nosso mês!</div><button class="btn s" onclick="retro()">Ver agora ${ic('arr',16)}</button></div></div></div></div>`}
 const fl=()=>po.filter(p=>(flt=='all'||(flt=='fav'?liked(p.id):p.media_type==flt))&&(!mon||p.taken_at.slice(0,7)==mon)&&(!q||(p.caption||'').toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>(ord=='desc'?-1:1)*((a.taken_at+a.created_at)<(b.taken_at+b.created_at)?-1:1));
 const gridH=()=>{const a=fl();return a.length?a.map(p=>`<div onclick="view('${p.id}')">${media(p)}<div class="g"></div>${p.media_type=='video'?`<span class="pl">${ic('play',22,1)}</span>`:''}<b onclick="event.stopPropagation();like('${p.id}')">${ic('heart',28,liked(p.id))}</b><em>${ic('cal',18)}${fdt(p.taken_at)}</em></div>`).join(''):`<div class="empty" style="grid-column:1/3">${po.length?'Nada encontrado.':'Nenhuma memória ainda.<br>Toque em Compartilhar um momento.'}</div>`};
-function mem(){const ms=[...new Set(po.map(p=>p.taken_at.slice(0,7)))],r=po.find(p=>p.id==pick);return `<div class="top" style="justify-content:space-between"><span style="color:var(--wine)">${ic('heart',32)}</span><div class="lg2">${logo()}</div><button class="bell" onclick="sq=!sq;render()">${ic('search',30)}</button><button class="av" style="border:0;width:48px;height:48px" onclick="menu()">${ic('dots',26)}</button></div>
-<div class="chips">${[['all','img','Todas'],['image','cam','Fotos'],['video','play','Vídeos'],['fav','heart','Favoritos']].map(f=>`<button class="chip ${flt==f[0]?'on':''}" onclick="flt='${f[0]}';render()">${ic(f[1],20)}${f[2]}</button>`).join('')}</div>
+function mem(){const ms=[...new Set(po.map(p=>p.taken_at.slice(0,7)))],r=po.find(p=>p.id==pick);return phd('Álbum do casal','Nossas memórias',po.length?pl(po.length,'momento guardado','momentos guardados')+' de vocês dois.':'O primeiro momento de vocês vai aparecer aqui.',`<button class="btn" onclick="share()">${ic('cam',22)} Compartilhar momento</button><button class="bell" onclick="sq=!sq;render()" aria-label="Buscar">${ic('search',26)}</button><button class="av" onclick="menu()" aria-label="Mais opções">${ic('dots',24)}</button>`)+`<div class="top" style="justify-content:space-between"><span style="color:var(--wine)">${ic('heart',32)}</span><div class="lg2">${logo()}</div><button class="bell" onclick="sq=!sq;render()">${ic('search',30)}</button><button class="av" style="border:0;width:48px;height:48px" onclick="menu()">${ic('dots',26)}</button></div>
+<div class="mtb"><div class="chips">${[['all','img','Todas'],['image','cam','Fotos'],['video','play','Vídeos'],['fav','heart','Favoritos']].map(f=>`<button class="chip ${flt==f[0]?'on':''}" onclick="flt='${f[0]}';render()">${ic(f[1],20)}${f[2]}</button>`).join('')}</div>
 ${sq?`<input placeholder="Buscar por legenda" value="${esc(q)}" oninput="q=this.value;$('mg').innerHTML=gridH()">`:''}
-<div class="row f" style="margin-top:6px"><div class="sel">${ic('cal',22)}${mon?mon.slice(5)+'/'+mon.slice(0,4):'Todos os meses'}${ic('chev',18)}<select onchange="mon=this.value;render()"><option value="">Todos os meses</option>${ms.map(m=>`<option value="${m}" ${m==mon?'selected':''}>${m.slice(5)}/${m.slice(0,4)}</option>`).join('')}</select></div><div class="sel">${ic('sort',22)}${ord=='desc'?'Mais recentes':'Mais antigas'}${ic('chev',18)}<select onchange="ord=this.value;render()"><option value="desc">Mais recentes</option><option value="asc" ${ord=='asc'?'selected':''}>Mais antigas</option></select></div></div>
+<div class="row f" style="margin-top:6px"><div class="sel">${ic('cal',22)}${mon?mon.slice(5)+'/'+mon.slice(0,4):'Todos os meses'}${ic('chev',18)}<select onchange="mon=this.value;render()"><option value="">Todos os meses</option>${ms.map(m=>`<option value="${m}" ${m==mon?'selected':''}>${m.slice(5)}/${m.slice(0,4)}</option>`).join('')}</select></div><div class="sel">${ic('sort',22)}${ord=='desc'?'Mais recentes':'Mais antigas'}${ic('chev',18)}<select onchange="ord=this.value;render()"><option value="desc">Mais recentes</option><option value="asc" ${ord=='asc'?'selected':''}>Mais antigas</option></select></div></div></div>
 <div class="mg" id="mg">${gridH()}</div>${r?`<div class="mem"><div class="pol">${media(r)}</div><div style="flex:1"><h4>${ic('spark',22)}Lembrança especial</h4><p>Você e ela em um dia inesquecível! ❤️</p></div><button class="btn" onclick="view('${r.id}')">Ver ${ic('chev',18)}</button></div>`:''}`}
-function nos(){const s=span(),o=other();return `<div class="top"><div class="lg2">${logo()}</div></div><div class="card" style="text-align:center"><div style="display:flex;justify-content:center;gap:14px;align-items:center">${av(me(),1)}<span style="color:var(--pri)">${ic('heart',30,1)}</span>${av(o,1)}</div><p style="font-weight:600">${esc(me().name)} ${o?'& '+esc(o.name):''}</p>${o?'':`<p style="color:var(--mut)">Convide sua pessoa com o código:<br><b style="font-size:24px;color:var(--wine)">${C.invite_code}</b></p>`}${s?`<div style="font-size:44px;font-weight:700;color:var(--wine)">${s.d} dias</div>${s.m} meses • ${s.y} ${s.y==1?'ano':'anos'}<br><small style="color:var(--mut)">desde ${fdt(C.start_date)}</small>`:'<div class="empty">Data de início não definida</div>'}<button class="btn s" onclick="setStart()">Alterar data de início</button></div>
-<div class="card" style="margin:12px 0"><h3>🏆 Próximos marcos</h3>${marcos()||'<div class="empty">Defina a data de início</div>'}</div><div class="card" style="margin:12px 0"><h3>💭 Pergunta do dia</h3><p class="qtx">${esc(qd())}</p><button class="btn s" onclick="ask()">Responder no diário</button><div class="qact"><button onclick="qEdit('home')">✏️ Editar</button><button onclick="qShuf()">🎲 Outra pergunta</button></div></div><button class="ml" onclick="tool('dat')">${ic('star',26)}Datas especiais</button><button class="ml" onclick="tool('diar')">${ic('book',26)}Diário compartilhado</button><button class="ml" onclick="tool('cart')">${ic('mail',26)}Cartinhas</button>`}
+function nos(){const s=span(),o=other();return phd('O casal','Nós',o?`${esc(me().name)} & ${esc(o.name)}, marcos e conversas de vocês.`:'Marcos e conversas de vocês.','')+`<div class="top"><div class="lg2">${logo()}</div></div><div class="nsw"><div class="card nsc" style="text-align:center"><div style="display:flex;justify-content:center;gap:14px;align-items:center">${av(me(),1)}<span style="color:var(--pri)">${ic('heart',30,1)}</span>${av(o,1)}</div><p style="font-weight:600">${esc(me().name)} ${o?'& '+esc(o.name):''}</p>${o?'':`<p style="color:var(--mut)">Convide sua pessoa com o código:<br><b style="font-size:24px;color:var(--wine)">${C.invite_code}</b></p>`}${s?`<div style="font-size:44px;font-weight:700;color:var(--wine)">${s.d} dias</div>${s.m} meses • ${s.y} ${s.y==1?'ano':'anos'}<br><small style="color:var(--mut)">desde ${fdt(C.start_date)}</small>`:'<div class="empty">Data de início não definida</div>'}<button class="btn s" onclick="setStart()">Alterar data de início</button></div>
+<div class="card nsm" style="margin:12px 0"><h3>🏆 Próximos marcos</h3>${marcos()||'<div class="empty">Defina a data de início</div>'}</div><div class="card nsq" style="margin:12px 0"><h3>💭 Pergunta do dia</h3><p class="qtx">${esc(qd())}</p><button class="btn s" onclick="ask()">Responder no diário</button><div class="qact"><button onclick="qEdit('home')">✏️ Editar</button><button onclick="qShuf()">🎲 Outra pergunta</button></div></div><div class="nsl"><button class="ml" onclick="tool('dat')">${ic('star',26)}Datas especiais</button><button class="ml" onclick="tool('diar')">${ic('book',26)}Diário compartilhado</button><button class="ml" onclick="tool('cart')">${ic('mail',26)}Cartinhas</button></div></div>`}
 Object.assign(EK,{data:'❤️',mes:'💞'});Object.assign(EN,{data:'Data especial',mes:'Mêsversário'});
 const KC={encontro:'#d6406f',viagem:'#3b8fd6',aniversario:'#e0a030',compromisso:'#7a1236',lembrete:'#5aa86b',data:'#e0568a',mes:'#b04a62'};
 let agSel=today(),agF='all',agDir='',tx=null;
@@ -766,7 +938,7 @@ function evOn(ds){const o=ev.filter(e=>(agF=='all'||e.kind==agF)&&(e.date==ds||(
 function dayPanel(){const es=evOn(agSel),lbl=new Date(agSel+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});return `<div class="dph"><b>${lbl}</b>${agSel==today()?'<span class="hj">Hoje</span>':''}</div>${es.length?es.map((e,i)=>`<div class="ev" style="animation-delay:${i*70}ms;border-color:${KC[e.kind]||'#b04a62'}" ${e.t=='ev'?`onclick="evDet('${e.id}')"`:''}><span class="ei">${EK[e.kind]||'📌'}</span><span class="et"><b>${esc(e.title)}</b><small>${EN[e.kind]||''}${e.time?' • '+e.time.slice(0,5):''}</small></span>${e.t=='ev'?ic('chev',18):''}</div>`).join(''):'<div class="empty">Nada marcado neste dia 🌿</div>'}<button class="btn s" onclick="evForm('','${agSel}')">${ic('plus',20)} Adicionar neste dia</button>`}
 function ag(){const y=calM.getFullYear(),m=calM.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),k=dsOf(y,m,1).slice(0,7),cur=today().slice(0,7)==k;if(agSel.slice(0,7)!=k)agSel=cur?today():k+'-01';let g=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(x=>`<i>${x}</i>`).join('');for(let i=0;i<f;i++)g+='<span></span>';for(let d=1;d<=n;d++){const ds=dsOf(y,m,d),ks=[...new Set(evOn(ds).map(e=>e.kind))].slice(0,3);g+=`<button class="dy ${ds==agSel?'sel':''} ${ds==today()?'td':''}" data-d="${ds}" style="animation-delay:${(f+d)*12}ms" onclick="agPick('${ds}')"><span>${d}</span><div class="dts">${ks.map(x=>`<u style="background:${KC[x]||'#b04a62'}"></u>`).join('')}</div></button>`}
 const up=ev.map(e=>({e,d:nextOcc(e)})).filter(x=>x.d>=today()).sort((a,b)=>a.d<b.d?-1:1).slice(0,5).map(x=>`<div class="ev" style="border-color:${KC[x.e.kind]}" onclick="agGo('${x.d}')"><span class="ei">${EK[x.e.kind]||'📌'}</span><span class="et"><b>${esc(x.e.title)}</b><small>${fdt(x.d)}${x.e.time?' • '+x.e.time.slice(0,5):''}</small></span><span class="bg2">${cd(x.e)}</span></div>`).join('')||'<div class="empty">Nenhum evento futuro. Toque em um dia para criar! ✨</div>';
-return `<div class="top"><div class="lg2">${logo()}</div></div><div class="ag2"><div><div class="agc"><div class="mh"><button onclick="agMonth(-1)">‹</button><div style="text-align:center">${calM.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}${cur?'':'<br><span class="hoje" onclick="agToday()">Voltar para hoje</span>'}</div><button onclick="agMonth(1)">›</button></div><div class="cal2 ${agDir}">${g}</div></div><div class="chips2" style="margin:12px 0">${[['all','Todos'],...Object.keys(EN).filter(x=>x!='data'&&x!='mes').map(x=>[x,EK[x]+' '+EN[x]])].map(c=>`<button class="chip ${agF==c[0]?'on':''}" onclick="agF='${c[0]}';render()">${c[1]}</button>`).join('')}</div></div><div><div id="agd">${dayPanel()}</div><div class="sec"><span>⏳ Próximos eventos</span></div>${up}</div></div>`}
+return phd('Planos a dois','Nossa agenda',ev.length?'Encontros, viagens e datas que importam.':'Toque em um dia para criar o primeiro evento.',`<button class="btn" onclick="evForm('','${agSel}')">${ic('plus',22)} Novo evento</button>`)+`<div class="top"><div class="lg2">${logo()}</div></div><div class="ag2"><div><div class="agc"><div class="mh"><button onclick="agMonth(-1)">‹</button><div style="text-align:center">${calM.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}${cur?'':'<br><span class="hoje" onclick="agToday()">Voltar para hoje</span>'}</div><button onclick="agMonth(1)">›</button></div><div class="cal2 ${agDir}">${g}</div></div><div class="chips2" style="margin:12px 0">${[['all','Todos'],...Object.keys(EN).filter(x=>x!='data'&&x!='mes').map(x=>[x,EK[x]+' '+EN[x]])].map(c=>`<button class="chip ${agF==c[0]?'on':''}" onclick="agF='${c[0]}';render()">${c[1]}</button>`).join('')}</div></div><div><div class="agbox" id="agd">${dayPanel()}</div><div class="agbox"><div class="sec"><span>⏳ Próximos eventos</span></div>${up}</div></div></div>`}
 function agPick(ds){agSel=ds;document.querySelectorAll('.dy.sel').forEach(b=>b.classList.remove('sel'));const b=document.querySelector('.dy[data-d="'+ds+'"]');if(b)b.classList.add('sel');$('agd').innerHTML=dayPanel()}
 function agGo(ds){calM=new Date(+ds.slice(0,4),+ds.slice(5,7)-1,1);agSel=ds;render();agDir=''}
 function agToday(){agDir=calM<new Date()?'r':'l';agGo(today())}
@@ -775,7 +947,7 @@ function evDet(id){const e=ev.find(x=>x.id==id);if(!e)return;sheet(`<h3>${EK[e.k
 document.addEventListener('touchstart',e=>{tx=e.target.closest&&e.target.closest('.cal2')?e.touches[0].clientX:null},{passive:true});
 document.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>60)agMonth(d<0?1:-1)});
 const MT=(i,l,k)=>`<button class="mt" onclick="tool('${k}')">${ic(i,30)}<span>${l}</span></button>`;
-function mais(){return `<div class="top"><div class="lg2">${logo()}</div></div><div class="sec"><span>💞 Juntos</span></div><div class="mg2">${MT('bookF','Nossa História','hist')}${MT('star','Datas especiais','dat')}${MT('book','Diário','diar')}${MT('mailF','Cartinhas','cart')}${MT('calF','Como foi meu dia?','dia')}${MT('bars','Contador','cont')}</div><div class="sec"><span>🗺️ Planos</span></div><div class="mg2">${MT('checkF','Lista de desejos','wish')}${MT('pinF','Lugares','lug')}${MT('diceF','Sorteador','sort')}</div><div class="sec"><span>🖼️ Memórias</span></div><div class="mg2">${MT('camF','Foto do dia','fdd')}${MT('star','Retrospectiva','retro')}</div><div class="sec"><span>🚀 Nosso futuro</span></div><div class="card"><a class="btn" href="https://rodrigomeckel.github.io/projeto3D/" target="_blank" rel="noopener" style="text-decoration:none;margin:0">Ir para o nosso futuro ${ic('chev',22)}</a></div><div class="sec"><span>${ic('gear',24)} Perfil e configurações</span></div><div class="card"><div style="display:flex;align-items:center;gap:14px">${av(me(),1)}<div style="flex:1"><label>Seu nome</label><input id="cn" value="${esc(me().name)}"></div></div><label>Início do relacionamento</label><input id="cs" type="date" value="${C.start_date||''}"><button class="btn s" onclick="cfg()">Salvar</button><button class="btn s" onclick="avatarUp()">Alterar minha foto de perfil</button><button class="btn s" onclick="avatarAdj()">Ajustar enquadramento da foto</button><button class="btn s" onclick="heroUp()">Alterar foto de capa do casal</button><p style="color:var(--mut);font-size:14px">Código de convite: <b style="color:var(--wine)">${C.invite_code}</b></p><button class="btn s" onclick="sb.auth.signOut()">${ic('out',20)} Sair</button></div>`}
+function mais(){return phd('Tudo do app','Mais','Atalhos, planos e as configurações de vocês.','')+`<div class="top"><div class="lg2">${logo()}</div></div><div class="msw"><div><div class="sec"><span>💞 Juntos</span></div><div class="mg2">${MT('bookF','Nossa História','hist')}${MT('star','Datas especiais','dat')}${MT('book','Diário','diar')}${MT('mailF','Cartinhas','cart')}${MT('calF','Como foi meu dia?','dia')}${MT('bars','Contador','cont')}</div><div class="sec"><span>🗺️ Planos</span></div><div class="mg2">${MT('checkF','Lista de desejos','wish')}${MT('pinF','Lugares','lug')}${MT('diceF','Sorteador','sort')}</div><div class="sec"><span>🖼️ Memórias</span></div><div class="mg2">${MT('camF','Foto do dia','fdd')}${MT('star','Retrospectiva','retro')}</div><div class="sec"><span>🚀 Nosso futuro</span></div><div class="card"><a class="btn" href="https://rodrigomeckel.github.io/projeto3D/" target="_blank" rel="noopener" style="text-decoration:none;margin:0">Ir para o nosso futuro ${ic('chev',22)}</a></div></div><div class="msr"><div class="sec"><span>${ic('gear',24)} Perfil e configurações</span></div><div class="card"><div style="display:flex;align-items:center;gap:14px">${av(me(),1)}<div style="flex:1"><label>Seu nome</label><input id="cn" value="${esc(me().name)}"></div></div><label>Início do relacionamento</label><input id="cs" type="date" value="${C.start_date||''}"><button class="btn s" onclick="cfg()">Salvar</button><button class="btn s" onclick="avatarUp()">Alterar minha foto de perfil</button><button class="btn s" onclick="avatarAdj()">Ajustar enquadramento da foto</button><button class="btn s" onclick="heroUp()">Alterar foto de capa do casal</button><p style="color:var(--mut);font-size:14px">Código de convite: <b style="color:var(--wine)">${C.invite_code}</b></p><button class="btn s" onclick="sb.auth.signOut()">${ic('out',20)} Sair</button></div></div></div>`}
 /* soft = atualização em segundo plano (tempo real, presença, recarga): só mexe na tela se algo mudou, e sem repetir as animações de entrada */
 let RD={};
 function render(soft){if(!C)return;soft=soft===true;document.body.classList.toggle('elab',tab=='ela');const app=$('app'),html=`<div class="pg ${tab=='nos'||tab=='mais'?'nw':''}">${{home,mem,nos,ag,mais,ela}[tab]()}</div>`,same=soft&&RD.tab===tab&&RD.node&&app.firstChild===RD.node;
@@ -1265,6 +1437,15 @@ async function eFinSave(id){const p=EL.per.find(x=>x.id==id),e=$('fe').value,b=$
 
 function eFas(){const m=fasModel(EL.per,EL.logs),sh=EL.share,o=other(),on=esc(o?o.name:'ele'),act=sh&&sh.status=='active'&&sh.perms&&sh.perms.calendar===true;
   return eHead('fas','Em que fase você está e o que esperar nos próximos dias.')+v2warn()+fasView(m,{})+`<div class="pr">${act?`👀 Este calendário está compartilhado com ${on}. Você pode desativar em Compartilhar a qualquer momento.`:`🔒 Só você vê este calendário. Para que ${on} também veja, ative “Calendário e fases” em Compartilhar.`}</div><button class="btn s" onclick="setSec('cmp')">💞 Ir para Compartilhar</button><p class="mu" style="font-size:12.5px;text-align:center;line-height:1.5">As fases e datas são estimativas baseadas nos seus registros e não servem para evitar nem planejar gravidez.</p>`}
+/* ---- companheiro: fase de hoje em destaque, com as cores (só se ela compartilhou o calendário) ---- */
+function ePtnPhase(v){
+  if(!v.perms||v.perms.calendar!==true||!EL.pcal)return '';
+  const m=fasModel(EL.pcal.periods||[],null),t=m.t,r=m.type(t),mens=r.per,k=mens?'m':r.ph||'n',nm=esc(EL.pcal.owner_name||v.owner_name||'ela');
+  const title=mens?'Menstruação':r.late?'Fim do ciclo':r.ph=='o'?'Ovulação estimada':r.ph?'Fase '+PH[r.ph][0].toLowerCase():'Sem estimativa no momento';
+  const em=mens?'🩸':r.ph?PH[r.ph][1]:'🗓️',open=`EL.fv={m:fasModel(EL.pcal.periods||[],null),o:{ptn:1}};dpOpen('${t}',EL.fv.m,EL.fv.o)`;
+  let bar='';if(r.ph&&r.cs&&r.L&&!r.late)for(let i=0;i<r.L;i++){const d=dsAdd(r.cs,i),q=m.type(d);bar+=`<i class="k${q.per||q.pp?'m':q.ph||'n'}${d==t?' on':''}"></i>`}
+  const sub=r.ph?(mens?'Hoje ela está menstruada'+(r.ph=='m'?' (também é fase folicular)':''):PH[r.ph][2]):'Ainda não há registros suficientes, ou o ciclo saiu do padrão esperado.'+(m.c.ls?' Último início registrado por ela: '+fdt(m.c.ls)+'.':' Ela ainda não registrou nenhuma menstruação.');
+  return `<section class="ptph"><div class="dph2 h${k}"><div class="dpem">${em}</div><small>Fase de ${nm} hoje</small><h3>${em} ${title}</h3><p>${sub}</p><div class="dpch">${r.d?`<span>Dia ${r.d} do ciclo</span>`:''}${r.ph?`<span>${mens?'Registrado':'Estimativa'}</span>`:''}</div></div><div class="ptb">${bar?`<div class="dpbar">${bar}</div>`:''}${bar?'<div class="ptlg"><span><i class="km"></i>Menstruação</span><span><i class="kf"></i>Folicular</span><span><i class="ko"></i>Ovulação</span><span><i class="kl"></i>Lútea</span></div>':''}${m.c.can&&!m.c.inP?`<p class="mu">Próxima menstruação entre <b>${fd2(m.c.nx0)}</b> e <b>${fd2(m.c.nx1)}</b> (estimativa).</p>`:''}<button class="btn s" onclick="${open}">Ver detalhes de hoje</button></div></section>`}
 function ePtnCal(v){const P=v.perms||{};if(P.calendar!==true)return '';const d=EL.pcal;
   if(!d)return `<div class="pc"><b>📅 Calendário dela</b><p>Não foi possível carregar o calendário agora. Atualize a tela em instantes.</p></div>`;
   return `<h4 class="h4">📅 Calendário dela</h4>`+fasView(fasModel(d.periods||[],null),{ptn:1,name:d.owner_name||v.owner_name})+`<div class="pr">🔒 Ela escolheu compartilhar este calendário com você e pode desativar quando quiser. São estimativas baseadas nos registros dela, não um diagnóstico.</div>`}
@@ -1667,7 +1848,7 @@ function ePtn(){const i=EL.inc,o=other(),on=esc(o?o.name:'ela');
     const nm=esc(v.owner_name||'ela'),mens=P.general&&v.menstruating===true;
   const cd=(e,t,b,c)=>`<section class="pcd ${c||''}"><h3><i>${e}</i>${t}</h3>${b}</section>`,sl=k=>SYM[k]||['',String(k).replace(/^c:/,'')];
   let h=`<div class="ph"><svg class="hs" viewBox="0 0 120 50" aria-hidden="true"><g fill="#fff" opacity=".55"><path transform="translate(8 14) scale(1.4)" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/><path transform="translate(60 2) scale(1)" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/><path transform="translate(90 22) scale(.8)" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></g></svg><small>Hoje com ${nm}</small><h2>Como posso cuidar dela hoje? ❤️</h2><p>Aqui está só o que ela escolheu compartilhar com você.</p></div>`;
-  h+='<div class="pgrid">';
+  h+='<div class="ptw"><div class="ptr"><div class="pgrid">';
   let st='';if(mens)st+='<span class="pchip rd">🩸 Menstruada hoje</span>';if(ab)st+=`<span class="pchip lc">🌙 ${pl(ab.months,'mês','meses')} sem menstruar</span>`;
   st+=mo.map(m=>`<span class="pchip">${(MOOD[m]||['','💭'])[1]} ${esc((MOOD[m]||[m])[0])}</span>`).join('')+sy.map(k=>`<span class="pchip sy">${sl(k)[0]?sl(k)[1]:'🩹'} ${esc(sl(k)[0]||sl(k)[1])}</span>`).join('');
   h+=cd('💗','Como ela está hoje?',(st?`<div class="chs2">${st}</div>`:'')+(en?`<div class="en"><b>⚡ Energia: ${enL(en)}</b><div class="batt">${[1,2,3,4,5].map(i=>`<i class="${i<=en?'on':''}"></i>`).join('')}</div></div>`:'')+(!st&&!en?`<p class="mu" style="margin:0">${esc(s.feel)}</p>`:'')+(s.shared.length?`<details class="dt"><summary>Ver em texto</summary>${s.shared.map(x=>`<p>${esc(x)}</p>`).join('')}</details>`:''));
@@ -1676,8 +1857,9 @@ function ePtn(){const i=EL.inc,o=other(),on=esc(o?o.name:'ela');
     h+=cd('🤝','Como posso ajudá-la?',`<p class="mu" style="margin:0 0 4px;font-size:13px">Toque para marcar o que você já fez.</p>`+s.help.map(x=>`<div class="ck" onclick="this.classList.toggle('done')"><span>${esc(x)}</span></div>`).join(''));
     h+=cd('💞','Pequenos gestos de carinho',`<div class="gst">${s.small.map((x,i)=>`<div class="gs g${i%3}"><b>${gi[i%gi.length]}</b><span>${esc(x)}</span></div>`).join('')}</div>`,'c4')}
   else h+=cd('🤍','Orientações de apoio','<p class="mu" style="margin:0">Ela não ativou as orientações de apoio. Você sempre pode perguntar como ela gostaria de ser apoiada.</p>');
-  h+='</div>';
+  h+='</div></div><div class="ptl">'+ePtnPhase(v)+'<div class="ptcal">';
   h+=P.calendar===true?ePtnCal(v):cd('📅','Calendário dela','<p class="mu" style="margin:0">🔒 Ela não compartilhou o calendário. Se quiser, ela pode ativar a qualquer momento.</p>');
+  h+='</div></div></div>';
   h+=`<button class="btn s" onclick="go('mais');tool('cart')">💌 Escrever uma cartinha para ela</button><div class="pr"><b>🔒 O que ela compartilhou com você:</b> ${sh.length?sh.join(', '):'nada além de você estar conectado'}.<br>Você não vê o diário nem informações íntimas${P.calendar?'':', nem o histórico menstrual'}, e não pode editar nada. Ela pode mudar isso a qualquer momento.</div><button class="btn s" onclick="eRevoke()">Sair do compartilhamento</button><p class="mu disc">${DISCL}</p>`;return h}
 
 /* ---------- ajustes, lembretes e privacidade (dentro da seção 05) ---------- */
