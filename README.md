@@ -28,6 +28,10 @@
 - Novos recursos (todos privados, nunca compartilhados com o companheiro): intensidade de cólicas e estresse no diário, **Padrões** ("Conheça melhor seu corpo"), **Corpo** (mapa corporal), **Meu momento**, **Minha consulta** (dúvidas, histórico e resumo em PDF), lembretes personalizados, biblioteca por categorias com recomendações e **Minha jornada**.
 - `cycle_partner_view`, convites, permissões e revogação não foram alterados.
 
+## Calendário: todos os meses e "Ausente"
+- Para o companheiro ver também os meses antigos, rode `supabase/migrations/006_ela_calendario_completo.sql` (antes o banco enviava só as 8 últimas menstruações).
+- **Ausente** (cinza): depois de 35 dias sem nova menstruação registrada (até 45, se os ciclos costumam ser mais longos), o calendário mostra o ciclo típico e marca como Ausente a partir da data em que a próxima era esperada. Intervalos antigos com mais de 60 dias seguem a mesma regra. Com menos de 3 menstruações registradas, não há ciclo típico: Ausente começa no 36º dia.
+
 ## Tema claro / escuro
 Botão redondo (lua/sol) no canto inferior direito, acima da barra de navegação. A escolha fica salva no aparelho (`localStorage.entheme`); o padrão é o tema claro. O tema escuro usa tons de ameixa e rosa suave, e as cores vêm de variáveis CSS e de regras `html[data-theme=dark]` ao fim do CSS.
 

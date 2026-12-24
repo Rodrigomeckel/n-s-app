@@ -305,7 +305,8 @@ label.tg{display:flex;align-items:center;gap:12px;padding:10px 4px;font-size:15p
 
 /* calendário proporcional em qualquer tela */
 .agc{box-sizing:border-box;width:100%;padding:clamp(10px,3.4vw,16px);overflow:hidden}
-.agc .mh{gap:8px}.agc .mh>div{flex:1;min-width:0;font-size:clamp(16px,5vw,19px);line-height:1.2}
+.agc .mh{gap:8px}.agc .mh>div{flex:1;min-width:0;font-size:clamp(16px,5vw,19px);line-height:1.2;text-transform:none}
+.agc .mh>div::first-letter{text-transform:uppercase}
 .agc .mh button{flex:none;width:clamp(34px,10.5vw,42px);height:clamp(34px,10.5vw,42px)}
 .cal2{grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(2px,1.2vw,6px);width:100%;box-sizing:border-box}
 .cal2>i{min-width:0;font-size:clamp(10px,3vw,12.5px)}
@@ -859,6 +860,16 @@ div.ph{aspect-ratio:auto}
 .atw{display:flex;flex-wrap:wrap;gap:8px}.atw span{background:var(--tile);border-radius:99px;padding:8px 12px;font-size:13px;font-weight:600}
 .atx{border-left:6px solid #e0476a}.atx p{line-height:1.5}
 .atq{background:var(--tile);border-radius:18px 18px 18px 4px;padding:14px 16px;line-height:1.5}
+/* dias sem menstruação depois do último ciclo ("Ausente"); os futuros ficam mais fracos */
+.ed.aus{background:#d9d3da;color:#544a53}
+.ed.pk.aus{background:#f0edf1;border:1.5px dashed #b5acb6;color:#7a6f79}
+.lga{background:#d9d3da;box-shadow:inset 0 0 0 1px #b5acb6}
+.wd.aus span{background:#d9d3da;color:#544a53}
+.dph2.ha{background:linear-gradient(150deg,#a99fac,#6e6473)}
+html[data-theme=dark] .ed.aus{background:#655d6b;color:#f2ecf4}
+html[data-theme=dark] .ed.pk.aus{background:#3a3440;border-color:#746b7b;color:#c8bfcd}
+html[data-theme=dark] .lga{background:#655d6b;box-shadow:none}
+html[data-theme=dark] .wd.aus span{background:#655d6b;color:#f2ecf4}
 </style></head><body>
 <!-- ===== ABERTURA: os dois giram em volta do coração e se encontram no 100% ===== -->
 <style>
@@ -1249,8 +1260,9 @@ function agGo(ds){calM=new Date(+ds.slice(0,4),+ds.slice(5,7)-1,1);agSel=ds;rend
 function agToday(){agDir=calM<new Date()?'r':'l';agGo(today())}
 function agMonth(n){calM=new Date(calM.getFullYear(),calM.getMonth()+n,1);agDir=n>0?'r':'l';agSel=today().slice(0,7)==dsOf(calM.getFullYear(),calM.getMonth(),1).slice(0,7)?today():dsOf(calM.getFullYear(),calM.getMonth(),1);render();agDir=''}
 function evDet(id){const e=ev.find(x=>x.id==id);if(!e)return;sheet(`<h3>${EK[e.kind]||'📌'} ${esc(e.title)}</h3><div class="pr"><b>${new Date(e.date+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</b><br>${e.time?'Às '+e.time.slice(0,5)+' • ':''}${EN[e.kind]||''}<br><small>${cd(e)}${e.kind=='aniversario'?' • repete todo ano':''}</small></div><small style="color:var(--mut)">Criado por ${esc(nm(e.created_by))}</small><button class="btn s" onclick="evForm('${id}')">${ic('edit',20)} Editar</button><button class="btn s" onclick="evDel('${id}')">${ic('trash',20)} Excluir</button>`)}
-document.addEventListener('touchstart',e=>{tx=e.target.closest&&e.target.closest('.cal2')?e.touches[0].clientX:null},{passive:true});
-document.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>60)agMonth(d<0?1:-1)});
+let ty=0,tc=null;
+document.addEventListener('touchstart',e=>{tc=e.target.closest&&e.target.closest('.cal2');tx=tc?e.touches[0].clientX:null;ty=tc?e.touches[0].clientY:0},{passive:true});
+document.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx,v=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(d)>60&&Math.abs(d)>Math.abs(v))tc.parentNode.querySelectorAll('.mh button')[d<0?1:0].click()});
 const MT=(i,l,k)=>`<button class="mt" onclick="tool('${k}')">${ic(i,30)}<span>${l}</span></button>`;
 function mais(){return phd('Tudo do app','Mais','Atalhos, planos e as configurações de vocês.','')+`<div class="top"><div class="lg2">${logo()}</div></div><div class="msw"><div><div class="sec"><span>💞 Juntos</span></div><div class="mg2">${MT('bookF','Nossa História','hist')}${MT('star','Datas especiais','dat')}${MT('book','Diário','diar')}${MT('mailF','Cartinhas','cart')}${MT('calF','Como foi meu dia?','dia')}${MT('bars','Contador','cont')}</div><div class="sec"><span>🗺️ Planos</span></div><div class="mg2">${MT('checkF','Lista de desejos','wish')}${MT('pinF','Lugares','lug')}${MT('diceF','Sorteador','sort')}</div><div class="sec"><span>🖼️ Memórias</span></div><div class="mg2">${MT('camF','Foto do dia','fdd')}${MT('star','Retrospectiva','retro')}</div><div class="sec"><span>🚀 Nosso futuro</span></div><div class="card"><a class="btn" href="https://rodrigomeckel.github.io/projeto3D/" target="_blank" rel="noopener" style="text-decoration:none;margin:0">Ir para o nosso futuro ${ic('chev',22)}</a></div></div><div class="msr"><div class="sec"><span>${ic('gear',24)} Perfil e configurações</span></div><div class="card"><div style="display:flex;align-items:center;gap:14px">${av(me(),1)}<div style="flex:1"><label>Seu nome</label><input id="cn" value="${esc(me().name)}"></div></div><label>Início do relacionamento</label><input id="cs" type="date" value="${C.start_date||''}"><button class="btn s" onclick="cfg()">Salvar</button><button class="btn s" onclick="avatarUp()">Alterar minha foto de perfil</button><button class="btn s" onclick="avatarAdj()">Ajustar enquadramento da foto</button><button class="btn s" onclick="heroUp()">Alterar foto de capa do casal</button><p style="color:var(--mut);font-size:14px">Código de convite: <b style="color:var(--wine)">${C.invite_code}</b></p><button class="btn s" onclick="sb.auth.signOut()">${ic('out',20)} Sair</button></div></div></div>`}
 /* soft = atualização em segundo plano (tempo real, presença, recarga): só mexe na tela se algo mudou, e sem repetir as animações de entrada */
@@ -1550,7 +1562,7 @@ const upcoming=()=>EL.cons.filter(x=>x.kind!='guidance'&&x.day>=today()).slice(0
 const PHN={menstrual:['Menstruação','🩸'],follicular:['Fase folicular','🌱'],ovulatory:['Ovulação estimada','🌼'],luteal:['Fase lútea','🌙']};
 function eGoS(s,k,v){if(EL.dirty)eSave();EL.sec=s;if(k)EL[k]=v;render();scrollTo(0,0);eNavCenter()}
 function eHd(){const nm=((me()||{}).name||'').split(' ')[0],hr=new Date().getHours(),gr=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';return `<div class="eh0"><div><small>${gr}${nm?', '+esc(nm):''} · ${new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</small><h1>Ela 🌸</h1></div><button onclick="eGoS('fas')" aria-label="Abrir calendário">📅</button></div>`}
-function eWeek(){const wm=fasModel(EL.per,EL.logs),t=today(),s=dsAdd(t,-new Date(t+'T00:00:00').getDay());return `<div class="wk">${[0,1,2,3,4,5,6].map(i=>{const ds=dsAdd(s,i),ty=wm.type(ds);return `<button class="wd${ds==t?' tod':''}${ty.per?' p':''}${!ty.per&&ty.pp?' pp':''}${!ty.per&&!ty.pp&&ty.ph&&ty.ph!='m'?' ph'+ty.ph:''}" onclick="eDay('${ds}')" aria-label="${fdt(ds)}"><small>${ds==t?'HOJE':'DSTQQSS'[i]}</small><span>${+ds.slice(8)}</span>${EL.logs[ds]?'<i></i>':'<i class="no"></i>'}</button>`}).join('')}</div>`}
+function eWeek(){const wm=fasModel(EL.per,EL.logs),t=today(),s=dsAdd(t,-new Date(t+'T00:00:00').getDay());return `<div class="wk">${[0,1,2,3,4,5,6].map(i=>{const ds=dsAdd(s,i),ty=wm.type(ds);return `<button class="wd${ds==t?' tod':''}${ty.per?' p':''}${!ty.per&&ty.pp?' pp':''}${!ty.per&&!ty.pp&&ty.ph&&ty.ph!='m'?' ph'+ty.ph:''}${!ty.per&&ty.abs?' aus':''}" onclick="eDay('${ds}')" aria-label="${fdt(ds)}"><small>${ds==t?'HOJE':'DSTQQSS'[i]}</small><span>${+ds.slice(8)}</span>${EL.logs[ds]?'<i></i>':'<i class="no"></i>'}</button>`}).join('')}</div>`}
 function eRing(c){const R=78,C=2*Math.PI*R,tr=`<circle cx="100" cy="100" r="${R}" fill="none" class="rtrk" stroke="#f8e6ef" stroke-width="18"/>`;let sg='',dot='',em='🌸',lab='',big='',sub='';
   const arc=(a,b,col)=>`<circle class="sg" cx="100" cy="100" r="${R}" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${Math.max(0.001,b-a)*C} ${C}" stroke-dashoffset="${-a*C}" transform="rotate(-90 100 100)"/>`,pt=p=>`<circle class="rdot" cx="${(100+R*Math.sin(p*2*Math.PI)).toFixed(1)}" cy="${(100-R*Math.cos(p*2*Math.PI)).toFixed(1)}" r="12" fill="#fff" stroke="#e8588c" stroke-width="5"/>`;
   const ph=ePhase(c),lp=EL.per.filter(p=>p.start_date<=today()).slice(-1)[0];
@@ -1592,12 +1604,25 @@ const PHD={m:'A menstruação é a eliminação do revestimento do útero. Cóli
 function ePhModel(per,c,t,logs){
   const lens=per.filter(x=>x.end_date).map(x=>dd2(x.start_date,x.end_date)+1).filter(n=>n>=1&&n<=15),M=lens.length?Math.round(median(lens)):5,n=per.length,S=per.map(x=>x.start_date),last=per[n-1],est=c.can&&c.L?{L:c.L,conf:c.rel}:null;
   const pm=(d,Lc,Mc)=>{const q=cycleDays(Lc);return{...q,ph:d<Mc?'m':d<q.ov?'f':d==q.ov?'o':'l'}};
+  /* ---- ausência: muito tempo sem nova menstruação ----
+     O calendário desenha o ciclo típico dela até a data em que a próxima era esperada e, dali em diante, "Ausente".
+     Ciclo atual: ausente depois de 35 dias (até 45, se os ciclos dela costumam ser mais longos). Ciclos antigos: mais de 60 dias. */
+  const tl=[];for(let k=1;k<n;k++){const l=dd2(S[k-1],S[k]);if(l>=15&&l<=60)tl.push(l)}
+  const typ=tl.length>=2?cycleLen(tl):0,days=n?dd2(S[n-1],t):0,lim=Math.max(35,Math.min(45,(c.hi||0)+2),typ+2),
+    absNow=days>lim&&!c.inP,late=!est&&typ>0&&!c.inP&&days>(c.hi||0);
+  /* ciclo sem fechamento normal (i = índice da última menstruação antes do dia; d = dias desde o início dela) */
+  const open=(r,i,d,future,absent)=>{
+    if(d<(typ||35)){if(typ){const q=pm(d,typ,per[i].end_date?dd2(S[i],per[i].end_date)+1:Math.min(M,typ-10));
+      r.ph=q.ph;r.d=d+1;r.cs=S[i];r.L=typ;r.gap=1;r.kind=r.per?'reg':'calc';if(d==q.ov)r.ov=1;if(fertOk(c.rel,typ)&&d>=q.fw0&&d<=q.fw1)r.fw=1}}
+    else if(absent&&!r.per){r.abs=1;r.d=d+1;r.cs=S[i];r.kind=future?'pred':'calc'}
+    return r};
   const at=ds=>{const r={};
     per.forEach(x=>{const e=x.end_date||(dd2(x.start_date,t)<=9?t:x.start_date);if(ds>=x.start_date&&ds<=e)r.per=1});
     const fl=logs&&logs[ds]&&logs[ds].flow;if(fl&&fl!='none')r.per=1;
     let i=-1;for(let k=0;k<n;k++)if(S[k]<=ds)i=k;if(i<0)return r;
     const d=dd2(S[i],ds),future=ds>t;let Lc,Mc,dd,cs=S[i],cur=i==n-1;
-    if(!cur){Lc=dd2(S[i],S[i+1]);if(Lc<15||Lc>60)return r;Mc=per[i].end_date?dd2(S[i],per[i].end_date)+1:Math.min(M,Lc-10);dd=d}
+    if(!cur){Lc=dd2(S[i],S[i+1]);if(Lc<15)return r;if(Lc>60){r.nx=S[i+1];return open(r,i,d,future,true)}Mc=per[i].end_date?dd2(S[i],per[i].end_date)+1:Math.min(M,Lc-10);dd=d}
+    else if(absNow||late)return open(r,i,d,future,absNow);
     else{if(!est)return r;const L=est.L;
       if(d<L){Lc=L;Mc=last.end_date?dd2(S[i],last.end_date)+1:(c.inP?Math.max(M,c.pday):M);dd=d}
       else if(!future){if(d>c.hi+7)return r;r.ph='l';r.kind='calc';r.late=1;r.d=d+1;r.cs=cs;r.conf=est.conf;return r}
@@ -1608,23 +1633,23 @@ function ePhModel(per,c,t,logs){
     if(dd==q.ov)r.ov=1;
     if(fertOk(c.rel,Lc)&&dd>=q.fw0&&dd<=q.fw1)r.fw=1;
     return r};
-  return{at,M,est,hasLens:lens.length>0}}
+  return{at,M,est,hasLens:lens.length>0,abs:absNow||S.some((x,k)=>k>0&&dd2(S[k-1],x)>60),absNow}}
 function ePhase(c){if(!c.has||!c.can)return null;const x=ePhModel(EL.per,c,today(),EL.logs).at(today());return x.ph?{m:'menstrual',f:'follicular',o:'ovulatory',l:'luteal'}[x.ph]:null}
 function fasModel(per,logs){return withPer(per,()=>{
   const t=today(),c=emen(),m={t,c,plen:null,L:null,win:[],logs:logs||null};
   const lens=per.filter(x=>x.end_date).map(x=>dd2(x.start_date,x.end_date)+1).filter(n=>n>=1&&n<=15);
   if(lens.length>=1)m.plen=Math.round(median(lens));
   if(c.can){m.L=c.L;for(let k=1;k<=2;k++){const a=dsAdd(c.ls,k*c.lo-2),b=dsAdd(c.ls,k*c.hi+2);if(dd2(a,b)>21)break;m.win.push([a,b])}}
-  const pm=ePhModel(per,c,t,logs);m.M=pm.M;m.est=pm.est;
+  const pm=ePhModel(per,c,t,logs);m.M=pm.M;m.est=pm.est;m.abs=pm.abs;m.absNow=pm.absNow;
   /* a margem (m.win) só pinta o calendário quando o ciclo atual já passou da média; antes disso vale a data estimada */
   m.type=ds=>{const r=pm.at(ds);if(ds>t&&r.late&&m.win.some(w=>ds>=w[0]&&ds<=w[1]))r.pp=1;return r};
   return m})}
-const fasCls=(r,ds,t,o,sel)=>(r.per?' cp':r.pp?' cpp':r.ph&&r.ph!='m'?' p'+r.ph:'')+(r.kind=='pred'&&!r.per?' pk':'')+(r.fw&&!o.ptn?' fw':'')+(r.ov&&!o.ptn?' co':'')+(ds==t?' td':'')+(ds==sel?' fs':'');
-function fasLeg(m,o){const ph=m.est||m.c.n>=2;return `<div class="lgd"><span><i class="lgm"></i>${ph?'Menstruação (fase folicular)':'Menstruação registrada'}</span>${m.win.length||m.est?'<span><i class="dsh"></i>Menstruação prevista</span>':''}${ph?'<span><i class="lgf"></i>Fase folicular</span><span><i class="lgo"></i>Ovulação</span><span><i class="lgl"></i>Fase lútea</span>':''}${m.logs?'<span><u></u>Diário</span>':''}</div>${ph?'<p class="mu lgn">Cores cheias: registrado. Cores suaves ou com contorno tracejado: calculado a partir dos seus ciclos ou previsto.'+(o.ptn?'':' A faixa dourada embaixo marca a janela fértil estimada.')+(m.c.can&&m.c.rel=='low'?' <b>Previsões com baixa confiança:</b> há poucos registros ou os ciclos variam bastante.':'')+'</p>':''}`}
+const fasCls=(r,ds,t,o,sel)=>(r.per?' cp':r.pp?' cpp':r.abs?' aus':r.ph&&r.ph!='m'?' p'+r.ph:'')+(r.kind=='pred'&&!r.per?' pk':'')+(r.fw&&!o.ptn?' fw':'')+(r.ov&&!o.ptn?' co':'')+(ds==t?' td':'')+(ds==sel?' fs':'');
+function fasLeg(m,o){const ph=m.est||m.c.n>=2;return `<div class="lgd"><span><i class="lgm"></i>${ph?'Menstruação (fase folicular)':'Menstruação registrada'}</span>${m.win.length||m.est?'<span><i class="dsh"></i>Menstruação prevista</span>':''}${ph?'<span><i class="lgf"></i>Fase folicular</span><span><i class="lgo"></i>Ovulação</span><span><i class="lgl"></i>Fase lútea</span>':''}${m.abs?'<span><i class="lga"></i>Ausente</span>':''}${m.logs?'<span><u></u>Diário</span>':''}</div>${ph?'<p class="mu lgn">Cores cheias: registrado. Cores suaves ou com contorno tracejado: calculado a partir '+(o.ptn?'dos ciclos dela':'dos seus ciclos')+' ou previsto.'+(o.ptn?'':' A faixa dourada embaixo marca a janela fértil estimada.')+(m.c.can&&m.c.rel=='low'?' <b>Previsões com baixa confiança:</b> há poucos registros ou os ciclos variam bastante.':'')+'</p>':''}`}
 
-function fasMonth(n){const b=EL.fm||(EL.fm=new Date()),t=new Date(b.getFullYear(),b.getMonth()+n,1),now=new Date();
-  if(EL.mode=='ptn'){const d=(t.getFullYear()-now.getFullYear())*12+t.getMonth()-now.getMonth();if(d<-2||d>3)return}
-  EL.fm=t;const y=scrollY;render();scrollTo(0,y)}
+function fasMonth(n){const b=EL.fm||(EL.fm=new Date());EL.fm=new Date(b.getFullYear(),b.getMonth()+n,1);const y=scrollY;render(true);scrollTo(0,y)}
+function eHoje(){EL.fm=EL.cm=new Date();const y=scrollY;render(true);scrollTo(0,y)}
+const mTit=d=>{const n=new Date();return d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})+(d.getFullYear()==n.getFullYear()&&d.getMonth()==n.getMonth()?'':'<br><span class="hoje" role="button" tabindex="0" onclick="eHoje()">Voltar para hoje</span>')};
 /* ---- como o dia pode ser: usa o diário dela; sem registros suficientes, mostra só uma tendência geral ---- */
 const FCG={m:['🛋️','Pode ser um dia de menos energia','Cólicas e cansaço são comuns. Se precisar, pegue leve.'],f:['🌤️','Pode ser um dia de mais disposição','Muitas pessoas se sentem mais animadas nesta fase.'],o:['✨','Pode ser um dia animado','Algumas pessoas sentem mais energia e sociabilidade.'],l:['🍃','Pode ser um dia de ritmo mais calmo','O corpo pode pedir um pouco mais de pausa.'],p:['🫂','Pode ser um dia mais sensível','Nos dias antes da menstruação, algumas pessoas sentem irritação ou tristeza. Muitas não sentem nada diferente.']};
 const FCW={p:'nos dias antes da menstruação',m:'na menstruação',f:'na fase folicular',o:'na ovulação',l:'na fase lútea'};
@@ -1660,22 +1685,25 @@ function dpOpen(ds,m,o){
 function dpClose(){if(!DP.el)return;DP.el.remove();DP.el=null;document.body.classList.remove('dplock');document.removeEventListener('keydown',dpKey);if(DP.from&&DP.from.isConnected)DP.from.focus({preventScroll:true})}
 function dpKey(e){if($('ask'))return;if(e.key=='Escape')dpClose();else if(e.key=='ArrowRight')dpOpen(dsAdd(DP.ds,1));else if(e.key=='ArrowLeft')dpOpen(dsAdd(DP.ds,-1))}
 function dpHtml(ds){
-  const m=DP.m,o=DP.o,me_=!o.ptn,t=m.t,r=m.type(ds),dt=new Date(ds+'T00:00:00'),mens=r.per||r.pp,k=mens?'m':r.ph||'n';
-  const title=r.per?'Menstruação':r.pp?'Menstruação prevista':r.late?'Fim do ciclo':r.ph=='o'?'Ovulação estimada':r.ph?'Fase '+PH[r.ph][0].toLowerCase():'Sem informações';
-  const em=mens?'🩸':r.ph?PH[r.ph][1]:'🗓️',kind=r.per?'Registrado':r.kind=='pred'||r.pp?'Previsão':r.kind=='calc'?'Calculado':'';
+  const m=DP.m,o=DP.o,me_=!o.ptn,t=m.t,r=m.type(ds),dt=new Date(ds+'T00:00:00'),mens=r.per||r.pp,k=mens?'m':r.abs?'a':r.ph||'n';
+  const title=r.per?'Menstruação':r.pp?'Menstruação prevista':r.abs?'Ausente':r.late?'Fim do ciclo':r.ph=='o'?'Ovulação estimada':r.ph?'Fase '+PH[r.ph][0].toLowerCase():'Sem informações';
+  const em=mens?'🩸':r.abs?'⏳':r.ph?PH[r.ph][1]:'🗓️',kind=r.per?'Registrado':r.abs?(ds>t?'Sem previsão':'Sem registro'):r.kind=='pred'||r.pp?'Previsão':r.kind=='calc'?'Calculado':'';
   const rel=ds==t?'Hoje':ds==dsAdd(t,1)?'Amanhã':ds==dsAdd(t,-1)?'Ontem':dd2(t,ds)>0?'Daqui a '+dd2(t,ds)+' dias':'Há '+dd2(ds,t)+' dias';
-  const chips=[kind,r.d?'Dia '+r.d+' do ciclo':'',r.conf&&RELN[r.conf]&&!r.per?'Confiança '+RELN[r.conf][0].toLowerCase():''].filter(Boolean);
+  const chips=[kind,r.abs?pl(r.d-1,'dia','dias')+' desde o último início':r.d?'Dia '+r.d+' do ciclo':'',r.conf&&RELN[r.conf]&&!r.per?'Confiança '+RELN[r.conf][0].toLowerCase():''].filter(Boolean);
   let body='';
   if(r.ph&&r.cs&&r.L&&!r.late){let bar='';for(let i=0;i<r.L;i++){const d=dsAdd(r.cs,i),q=m.type(d);bar+=`<i class="k${q.per||q.pp?'m':q.ph||'n'}${d==ds?' on':''}"></i>`}
     const nx=dsAdd(r.cs,r.L),left=dd2(ds,nx);
     body+=`<div class="dpsec"><div class="dplb"><b>Onde você está no ciclo</b><span>${r.L} dias</span></div><div class="dpbar">${bar}</div><div class="dplb dpsm"><span>${fd2(r.cs)}</span><span>${fd2(dsAdd(nx,-1))}</span></div></div>`.replace('Onde você está no ciclo',me_?'Posição no ciclo':'Ciclo dela');
-    body+=`<div class="dpkp"><div><b>${fd2(nx)}</b>próximo ciclo${nx>t?' (estimado)':''}</div><div><b>${pl(left,'dia','dias')}</b>deste dia até lá</div></div>`}
+    body+=`<div class="dpkp"><div><b>${fd2(nx)}</b>${r.gap?'era esperada a próxima':'próximo ciclo'+(nx>t?' (estimado)':'')}</div><div><b>${pl(left,'dia','dias')}</b>deste dia até lá</div></div>`}
   const fc=me_?forecast(m,ds):null;
   if(fc)body+=`<div class="dpnote"><b>🔮 Como o dia pode ser</b><div class="fc"><b>${fc.ic}</b><div><strong>${esc(fc.t)}</strong><p>${esc(fc.x)}</p><small>${fc.b}</small></div></div></div>`;
   if(me_&&r.fw)body+=`<div class="dpnote gold"><b>✦ Janela fértil estimada</b><span>Há chance de engravidar. Esta estimativa não serve como método contraceptivo.</span></div>`;
   const w=ds>t&&m.win.find(w=>ds>=w[0]&&ds<=w[1]);
   if(w&&!r.per)body+=`<div class="dpnote"><b>🗓️ Margem de variação</b><span>A próxima menstruação pode começar entre ${fd2(w[0])} e ${fd2(w[1])}.</span></div>`;
-  if(r.ph)body+=`<div class="dpsec"><b>O que costuma acontecer</b><p>${PHD[r.ph]}</p></div>${me_?`<div class="dpnote"><b>💗 Um carinho para o dia</b><span>${DPT[r.ph]}</span></div>`:''}`;
+  if(r.abs){const long=dd2(r.cs,t)>=90;
+    body+=`<div class="dpsec"><b>Menstruação ausente</b><p>${r.nx?`Não há menstruação registrada entre a de ${fd2(r.cs)} e a de ${fd2(r.nx)}.`:ds>t?'Ainda não dá para prever este dia. Ele fica como ausente até uma nova menstruação ser registrada.':`Nenhuma menstruação nova foi registrada desde a de ${fd2(r.cs)}, por isso não há fase para este dia.`}</p></div>`;
+    if(!r.nx)body+=`<div class="dpnote"><b>💗 ${me_?'Um cuidado agora':'Como ajudar'}</b><span>${long?(me_?'Já passou de 3 meses: procure um ginecologista.':'Já passou de 3 meses: vale ela procurar um ginecologista.'):(me_?'Se você menstruou e não anotou, registre o dia.':'Pergunte com carinho se ela menstruou e não anotou.')} Se houver chance de gravidez, faça um teste.</span></div>`}
+  else if(r.ph)body+=`<div class="dpsec"><b>O que costuma acontecer</b><p>${PHD[r.ph]}</p></div>${me_?`<div class="dpnote"><b>💗 Um carinho para o dia</b><span>${DPT[r.ph]}</span></div>`:''}`;
   else body+=`<div class="dpsec"><p>${r.per?'Menstruação registrada neste dia.':'Ainda não há dados suficientes para estimar a fase deste dia.'}</p></div>`;
   let act='';
   if(me_){const l=EL.logs[ds],cs=EL.cons.filter(x=>x.day==ds);
@@ -1691,7 +1719,8 @@ function fasView(m,o){
   if(!o.ptn)h+=eOngoing();
   if(!c.has)h+=`<div class="card sit s-none"><small class="mu">Fase atual</small><h3 class="sit-t">Sem registros ainda</h3><p class="mu" style="margin:0">${o.ptn?'Ainda não há registros suficientes para mostrar fases ou previsões.':'Registre a data da última menstruação. As fases aparecem a partir de 3 menstruações registradas.'}</p>${o.ptn?'':'<button class="btn" style="margin-bottom:0" onclick="ePForm()">🩸 Registrar menstruação</button>'}</div>`;
   else{const cur=m.type(t),ph=cur.ph||(c.inP?'m':null);
-    if(ph&&!cur.late)h+=`<div class="card sit s-${ph=='m'?'period':'ok'}"><small class="mu">${o.ptn?'Fase estimada de '+who:'Em que fase você está'}</small><h3 class="sit-t">${PH[ph][1]} Fase ${PH[ph][0].toLowerCase()}</h3><p class="mu" style="margin:0">${PHD[ph]}</p><div class="kp3"><div><b>Dia ${cur.d||c.pday}</b>do ciclo</div>${m.L?`<div><b>≈ ${m.L} dias</b>duração típica do ciclo</div>`:''}<div><b>${cf}</b>confiança da estimativa</div></div><p class="mu" style="margin:8px 0 0;font-size:12.5px">${cur.kind=='reg'?'Menstruação registrada. ':''}As fases são calculadas a partir do histórico real de ciclos${o.ptn?' dela':''} (${pl(c.ni,'intervalo','intervalos')}) e podem variar de um ciclo para outro.</p></div>`;
+    if(cur.abs)h+=`<div class="card sit s-none"><small class="mu">Fase atual</small><h3 class="sit-t">⏳ Menstruação ausente</h3><p class="mu" style="margin:0">Já são ${c.days} dias desde o início da última menstruação registrada (${fd2(c.ls)}). No calendário, os dias em cinza ficam como Ausente até um novo registro.</p></div>`;
+    else if(ph&&!cur.late)h+=`<div class="card sit s-${ph=='m'?'period':'ok'}"><small class="mu">${o.ptn?'Fase estimada de '+who:'Em que fase você está'}</small><h3 class="sit-t">${PH[ph][1]} Fase ${PH[ph][0].toLowerCase()}</h3><p class="mu" style="margin:0">${PHD[ph]}</p><div class="kp3"><div><b>Dia ${cur.d||c.pday}</b>do ciclo</div>${m.L?`<div><b>≈ ${m.L} dias</b>duração típica do ciclo</div>`:''}<div><b>${cf}</b>confiança da estimativa</div></div><p class="mu" style="margin:8px 0 0;font-size:12.5px">${cur.kind=='reg'?'Menstruação registrada. ':''}As fases são calculadas a partir do histórico real de ciclos${o.ptn?' dela':''} (${pl(c.ni,'intervalo','intervalos')}) e podem variar de um ciclo para outro.</p></div>`;
     else if(cur.late)h+=`<div class="card sit s-ok"><small class="mu">${o.ptn?'Fase estimada de '+who:'Em que fase você está'}</small><h3 class="sit-t">🌙 Fim do ciclo</h3><p class="mu" style="margin:0">${o.ptn?'O ciclo atual passou da duração típica, mas ainda está dentro da variação dos registros dela (de '+c.lo+' a '+c.hi+' dias).':'Seu ciclo passou da duração típica, mas ainda está dentro da variação dos seus registros (de '+c.lo+' a '+c.hi+' dias). A menstruação pode chegar a qualquer momento.'}</p><div class="kp3"><div><b>Dia ${cur.d}</b>do ciclo</div><div><b>${cf}</b>confiança da estimativa</div></div></div>`;
     else{const why=c.ni<2?`Para estimar as fases são necessárias pelo menos 3 menstruações registradas (${o.ptn?'ela tem':'você tem'} ${c.n}). Continue registrando: a estimativa aparece automaticamente.`:c.tier!='ok'?'Com um período prolongado sem menstruar, o app não estima fases nem datas.':(c.hi-c.lo)>21?`Os ciclos registrados variaram demais (de ${c.lo} a ${c.hi} dias) para uma estimativa segura.`:c.days>c.hi?`O ciclo atual está mais longo do que os anteriores (dia ${c.days+1}; os registros vão de ${c.lo} a ${c.hi} dias).`:NOPRED+' '+relText(c);
       h+=`<div class="card sit s-none"><small class="mu">Fase atual</small><h3 class="sit-t">Sem estimativa no momento</h3><p class="mu" style="margin:0">${why}</p></div>`}
@@ -1699,11 +1728,11 @@ function fasView(m,o){
   let g=['D','S','T','Q','Q','S','S'].map(x=>`<i>${x}</i>`).join('');for(let i=0;i<f;i++)g+='<span></span>';
   for(let d=1;d<=n;d++){const ds=dsOf(y,mo,d),r=m.type(ds);
     g+=`<button class="ed${fasCls(r,ds,t,o,sel)}" onclick="fasPick('${ds}')" aria-label="${d}"><span>${d}</span>${m.logs&&m.logs[ds]?'<u></u>':''}</button>`}
-  h+=`<div class="agc" style="margin-top:12px"><div class="mh"><button onclick="fasMonth(-1)" aria-label="Mês anterior">‹</button><div>${fm.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</div><button onclick="fasMonth(1)" aria-label="Próximo mês">›</button></div><div class="cal2">${g}</div>${fasLeg(m,o)}</div>`;
+  h+=`<div class="agc" style="margin-top:12px"><div class="mh"><button onclick="fasMonth(-1)" aria-label="Mês anterior">‹</button><div style="text-align:center">${mTit(fm)}</div><button onclick="fasMonth(1)" aria-label="Próximo mês">›</button></div><div class="cal2">${g}</div>${fasLeg(m,o)}</div>`;
   return h}
 function eCal(){const m=fasModel(EL.per,EL.logs),y=EL.cm.getFullYear(),mo=EL.cm.getMonth(),f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),c=m.c,t=today();let g=['D','S','T','Q','Q','S','S'].map(x=>`<i>${x}</i>`).join('');for(let i=0;i<f;i++)g+='<span></span>';
   for(let d=1;d<=n;d++){const ds=dsOf(y,mo,d),r=m.type(ds);g+=`<button class="ed${fasCls(r,ds,t,{},'')}" onclick="eDay('${ds}')"><span>${d}</span>${EL.logs[ds]?'<u></u>':''}${EL.cons.some(x=>x.day==ds)?'<b class="cd"></b>':''}</button>`}
-  return eOngoing()+`<div class="agc"><div class="mh"><button onclick="eMonth(-1)" aria-label="Mês anterior">‹</button><div>${EL.cm.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</div><button onclick="eMonth(1)" aria-label="Próximo mês">›</button></div><div class="cal2">${g}</div>${fasLeg({...m,logs:EL.logs},{})}<div class="lgd" style="margin-top:6px"><span><b class="cd" style="position:static"></b>Consulta</span></div></div>${c.has&&!c.can?`<p class="mu" style="text-align:center;font-size:14px">${NOPRED} ${c.ni<2?'Com 3 menstruações registradas o app já estima as fases.':''} O calendário mostra o que você registrou.</p>`:''}<button class="btn" onclick="ePForm()">${ic('plus',22)}<span class="sp">Registrar menstruação</span></button>`}
+  return eOngoing()+`<div class="agc"><div class="mh"><button onclick="eMonth(-1)" aria-label="Mês anterior">‹</button><div style="text-align:center">${mTit(EL.cm)}</div><button onclick="eMonth(1)" aria-label="Próximo mês">›</button></div><div class="cal2">${g}</div>${fasLeg({...m,logs:EL.logs},{})}<div class="lgd" style="margin-top:6px"><span><b class="cd" style="position:static"></b>Consulta</span></div></div>${m.absNow?`<p class="mu" style="text-align:center;font-size:14px">Os dias em cinza estão como Ausente: ainda não há nova menstruação registrada.</p>`:c.has&&!c.can?`<p class="mu" style="text-align:center;font-size:14px">${NOPRED} ${c.ni<2?'Com 3 menstruações registradas o app já estima as fases.':''} O calendário mostra o que você registrou.</p>`:''}<button class="btn" onclick="ePForm()">${ic('plus',22)}<span class="sp">Registrar menstruação</span></button>`}
 function eDay(ds){dpOpen(ds,fasModel(EL.per,EL.logs),{})}
 /* ---- registro, edição e término da menstruação ---- */
 const eOpenP=()=>{const t=today();return EL.per.filter(x=>!x.end_date&&dd2(x.start_date,t)<=20).slice(-1)[0]};
@@ -1805,7 +1834,7 @@ function eCyc(){const c=emen();let h='';
   return h}
 
 /* calendário */
-function eMonth(n){EL.cm=new Date(EL.cm.getFullYear(),EL.cm.getMonth()+n,1);render()}
+function eMonth(n){EL.cm=new Date(EL.cm.getFullYear(),EL.cm.getMonth()+n,1);const y=scrollY;render(true);scrollTo(0,y)}
 function logSum(l){const a=[];if(l.flow)a.push('💧 Fluxo: '+FLOW[l.flow]);if(l.symptoms.length)a.push('🩹 '+l.symptoms.map(symL).join(', '));if(l.moods.length)a.push('💭 '+l.moods.map(x=>(MOOD[x]||[x])[0]).join(', '));if(l.energy)a.push('⚡ Energia '+l.energy+'/5');if(l.sleep)a.push('😴 Sono '+l.sleep+'/5');if(l.water)a.push('🚰 '+pl(l.water,'copo','copos'));if(l.notes)a.push('📝 '+l.notes);return a.map(x=>`<div class="li"><span>${esc(x)}</span></div>`).join('')}
 async function eStart(ds){if(ds>today())return T('O início não pode ser no futuro');const r=await sb.from('cycle_periods').upsert({owner:U.id,start_date:ds},{onConflict:'owner,start_date'});if(r.error)return eerr(r.error);close_();heart();T('Início registrado 🌸');await loadEla()}
 async function eEnd(ds){const p=EL.per.filter(x=>x.start_date<=ds).pop();if(!p)return T('Marque primeiro o início da menstruação');if(dd2(p.start_date,ds)>20)return T('O fim está muito distante do início');const r=await sb.from('cycle_periods').update({end_date:ds}).eq('id',p.id);if(r.error)return eerr(r.error);close_();T('Fim registrado');await loadEla()}
