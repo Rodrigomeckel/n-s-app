@@ -423,7 +423,7 @@ div.ph{position:relative;overflow:hidden;border-radius:30px;padding:22px 20px;ba
 .pcd{background:#fff;border-radius:28px;padding:16px;margin:14px 0;box-shadow:var(--sh);animation:efu .5s both}.pcd h3{margin:0 0 12px;font-size:18px;color:var(--wine);display:flex;align-items:center;gap:10px}.pcd h3 i{font-style:normal;width:38px;height:38px;border-radius:50%;background:#fde6ef;display:grid;place-items:center;font-size:19px}
 .pcd.c2{background:linear-gradient(160deg,#fff,#f6ecfd)}.pcd.c4{background:linear-gradient(160deg,#fff,#fff0f5)}
 .pchip{display:inline-flex;gap:6px;align-items:center;padding:8px 13px;border-radius:99px;background:#fdeaf2;font-weight:700;font-size:14px;margin:0 6px 8px 0;color:var(--wine)}.pchip.sy{background:#f1e6fc}.pchip.rd{background:var(--pri);color:#fff}.pchip.lc{background:#e8dcf7}
-.en{margin-top:6px}.en b{font-size:14px;color:var(--wine)}.batt{display:flex;gap:5px;margin-top:6px}.batt i{flex:1;height:16px;border-radius:6px;background:#f3e6f8}.batt i.on{background:linear-gradient(90deg,#f6b24a,#f08a4b)}
+.en{margin-top:6px}.en b{font-size:14px;color:var(--wine)}.batt{display:flex;gap:5px;margin-top:6px}.batt i{flex:1;height:16px;border-radius:6px;background:#f3e6f8}.batt i.on{background:linear-gradient(90deg,#f6b24a,#f08a4b)}.en+.en{margin-top:12px}.en.es .batt i.on{background:linear-gradient(90deg,#ef7ba6,#9273c9)}.es0{margin:10px 0 0;font-size:12.5px}
 .dt{margin-top:8px;font-size:14px;color:var(--mut)}.dt summary{font-weight:700;cursor:pointer}.dt p{margin:6px 0 0}
 .kn{display:flex;gap:10px;padding:12px;border-radius:18px;background:#fff;margin:8px 0;font-size:15px;line-height:1.5;box-shadow:0 2px 8px rgba(122,31,77,.06)}.kn b{flex:none}
 .ck{display:flex;gap:12px;align-items:flex-start;padding:13px;border-radius:18px;background:#fff6fa;margin:8px 0;font-size:15px;line-height:1.45;transition:all .2s}.ck::before{content:'';flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--pri);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
@@ -2304,10 +2304,11 @@ const PERM=[['general','Informações gerais sobre o ciclo','Ele vê somente se 
  ['absence','Períodos prolongados sem menstruação','Só aparece se você confirmou que ainda não menstruou e já se passaram cerca de 3 meses ou mais. Ele vê o tempo aproximado, em meses, e se você marcou que está preocupada. Nunca vê datas, histórico, sintomas associados nem suas observações.'],
  ['mood','Estado emocional','O que você registrar no diário hoje.'],
  ['energy','Nível de energia','Sua energia de hoje, de 1 a 5. A qualidade do sono não é compartilhada.'],
+ ['stress','Nível de estresse','Seu estresse de hoje, de 1 a 5, como você marcar no diário. Ele não vê o motivo nem suas observações.'],
  ['calendar','Calendário e fases','Ele passa a ver um calendário com as datas de menstruação dos últimos meses, a fase estimada em que você está e a previsão da próxima menstruação. Nunca vê diário, sintomas, peso, libido, corrimento nem suas observações. Você pode desativar quando quiser.'],
  ['tips','Orientações de apoio para o companheiro','Ele recebe sugestões de como apoiar você, baseadas só no que você autorizou. Sem informações suficientes, a sugestão é conversar com você.']];
-function ePerm(k,v){EL.pd=EL.pd||{};EL.pd[k]=v;const y=scrollY;render();scrollTo(0,y)}
-function ePermS(k,v){EL.pd=EL.pd||{};const a=Array.isArray(EL.pd.symptoms)?EL.pd.symptoms:[];EL.pd.symptoms=v?[...new Set([...a,k])]:a.filter(x=>x!=k);const y=scrollY;render();scrollTo(0,y)}
+function ePerm(k,v){EL.pd=EL.pd||{};EL.pd[k]=v;const y=scrollY;render(true);scrollTo(0,y)}
+function ePermS(k,v){EL.pd=EL.pd||{};const a=Array.isArray(EL.pd.symptoms)?EL.pd.symptoms:[];EL.pd.symptoms=v?[...new Set([...a,k])]:a.filter(x=>x!=k);const y=scrollY;render(true);scrollTo(0,y)}
 function ePerms(){const p=EL.pd||{},o={symptoms:(p.symptoms||[]).filter(k=>SYM[k])};PERM.forEach(x=>o[x[0]]=p[x[0]]===true);return o}
 const ePermList=()=>{const p=ePerms(),a=PERM.filter(x=>p[x[0]]).map(x=>x[1].toLowerCase());if(p.symptoms.length)a.push('sintomas selecionados ('+p.symptoms.map(k=>SYM[k][0].toLowerCase()).join(', ')+')');return a.length?a.join('; '):'nada'};
 function ePrev(){const p=ePerms(),c=emen(),l=EL.logs[today()],r=[];
@@ -2315,6 +2316,7 @@ function ePrev(){const p=ePerms(),c=emen(),l=EL.logs[today()],r=[];
   if(p.absence)r.push(['Ausência prolongada',c.has&&c.conf&&(c.tier=='prolonged'||c.tier=='long')?`Ficaria visível: ${moText(c.days)} sem menstruar${EL.abs.info&&EL.abs.info.concerned?', e que você está preocupada':''}.`:'Nada aparece agora: só aparece com confirmação sua e cerca de 3 meses ou mais sem menstruar.']);
   if(p.mood)r.push(['Estado emocional',l&&l.moods.length?l.moods.map(m=>(MOOD[m]||[m])[0]).join(', ')+'.':'Nada registrado hoje.']);
   if(p.energy)r.push(['Energia',l&&l.energy?l.energy+' de 5.':'Nada registrado hoje.']);
+  if(p.stress)r.push(['Estresse',l&&l.stress?l.stress+' de 5.':'Nada registrado hoje.']);
   if(p.symptoms.length){const s=l?l.symptoms.filter(k=>p.symptoms.includes(k)):[];r.push(['Sintomas',s.length?s.map(symL).join(', ')+'.':'Nenhum dos selecionados registrado hoje.'])}
   if(p.calendar)r.push(['Calendário e fases','Ele veria as datas de menstruação dos últimos meses, a fase estimada e a previsão da próxima menstruação.']);
   if(p.tips)r.push(['Orientações de apoio','Sugestões baseadas apenas nos itens acima.']);
@@ -2326,30 +2328,35 @@ function eCmp(){const sh=EL.share,o=other(),p=EL.pd||(EL.pd=sh?{...sh.perms}:{})
   h+=`<h4 class="h4">O que ele pode ver</h4><div class="card">${PERM.map(x=>`<label class="swt"><span><b>${x[1]}</b><small>${x[2]}</small></span><input type="checkbox" ${p[x[0]]===true?'checked':''} onchange="ePerm('${x[0]}',this.checked)"><i></i></label>`).join('')}<label class="swt" style="display:block"><span><b>Sintomas selecionados</b><small>Escolha quais sintomas ele pode ver, apenas quando você os registrar no dia. Sintomas personalizados nunca são compartilhados.</small></span></label><div class="em2" style="margin-top:6px">${Object.keys(SYM).map(k=>`<label class="tg" style="width:auto;padding:4px 6px"><input type="checkbox" ${(p.symptoms||[]).includes(k)?'checked':''} onchange="ePermS('${k}',this.checked)"><span>${SYM[k][1]} ${SYM[k][0]}</span></label>`).join('')}</div><p class="mu" style="font-size:13px">Nunca são compartilhados: diário, peso, libido, corrimento, observações pessoais, histórico menstrual e sintomas personalizados.</p></div>`+ePrev();
   h+=(st=='none'?`<button class="btn" ${o?'':'disabled'} onclick="eInvite()">Convidar ${on}</button>`:'')+(st=='accepted'?`<button class="btn" onclick="eConfirmShare()">Confirmar e começar a compartilhar</button>`:'')+(st!='none'?`<button class="btn s" onclick="ePSaveP()">Salvar permissões</button><button class="btn s" onclick="eRevoke()">Encerrar compartilhamento</button>`:'');
   return h+eAj()}
-async function eRpc(f,a,msg){const r=await sb.rpc(f,a);if(r.error)return eerr(r.error);if(msg)T(msg);heart();await loadEla()}
+/* sem o arquivo 007, o banco descarta a permissão de estresse: avisa em vez de parecer que salvou */
+const eSem007=q=>!!(q&&q.stress&&EL.share&&!('stress' in (EL.share.perms||{}))),AVISO007='Para ele ver o estresse, falta rodar o arquivo 007 no Supabase';
+async function eRpc(f,a,msg){const r=await sb.rpc(f,a);if(r.error)return eerr(r.error);heart();await loadEla();if(eSem007(a&&a.p_perms))T(AVISO007);else if(msg)T(msg)}
 async function eInvite(){if(!await askBox('Enviar o convite? Ele só passará a ver algo depois de aceitar e de você confirmar. Compartilhando: '+ePermList()+'.'))return;eRpc('cycle_invite',{p_perms:ePerms()},'Convite enviado 💌')}
 async function eConfirmShare(){if(!await askBox('Confirmar o compartilhamento? Ele passará a ver: '+ePermList()+'. Você pode alterar ou encerrar a qualquer momento.'))return;eRpc('cycle_confirm',{},'Compartilhamento confirmado ❤️')}
-async function ePSaveP(){const r=await sb.rpc('cycle_set_perms',{p_perms:ePerms()});if(r.error)return eerr(r.error);T('Permissões atualizadas');await loadEla()}
+async function ePSaveP(){const q=ePerms(),r=await sb.rpc('cycle_set_perms',{p_perms:q});if(r.error)return eerr(r.error);await loadEla();T(eSem007(q)?AVISO007:'Permissões atualizadas')}
 async function eRevoke(){if(!await askBox('Encerrar o compartilhamento? Ele perde o acesso imediatamente.'))return;EL.pd=null;await eRpc('cycle_revoke',{},'Compartilhamento encerrado')}
 
 /* ---------- painel do companheiro: "Como posso cuidar dela?" ---------- */
 const sdh=()=>[...today()].reduce((a,c)=>a+c.charCodeAt(0),0),pk=(a,o=0)=>a[(sdh()+o)%a.length];
-const enL=n=>n<=2?'baixa':n==3?'média':'alta';
+const enL=n=>n<=2?'baixa':n==3?'média':'alta',stL=n=>n<=2?'baixo':n==3?'médio':'alto';
 /* usa somente os campos autorizados que chegam de cycle_partner_view; sem estereótipos e sem atribuir humor a hormônios */
 function pcare(v){
-  const sy=v.symptoms||[],mo=v.moods||[],en=v.energy,ab=v.absence,mens=v.menstruating===true,P=v.perms||{};
-  const has=!!(sy.length||mo.length||en||ab||mens);
-  const low=mo.some(x=>['sad','anxious','down'].includes(x)),hard=mo.some(x=>['irritated','stressed'].includes(x)),sens=mo.includes('sensitive'),good=mo.some(x=>['happy','calm','motivated'].includes(x))||en>=4,tired=sy.includes('fatigue')||(en&&en<=2);
+  const sy=v.symptoms||[],mo=v.moods||[],en=v.energy,es=v.stress,ab=v.absence,mens=v.menstruating===true,P=v.perms||{};
+  const has=!!(sy.length||mo.length||en||es||ab||mens);
+  const low=mo.some(x=>['sad','anxious','down'].includes(x)),hard=mo.some(x=>['irritated','stressed'].includes(x)),sens=mo.includes('sensitive'),good=mo.some(x=>['happy','calm','motivated'].includes(x))||en>=4,tired=sy.includes('fatigue')||(en&&en<=2),tense=es>=4;
   const shared=[];if(ab)shared.push(`Ela compartilhou que está há cerca de ${pl(ab.months,'mês','meses')} sem menstruar.`+(ab.concerned?' Ela marcou que está preocupada com isso.':''));
   if(mens)shared.push('Ela está menstruada no momento.');
   if(mo.length)shared.push('Estado emocional de hoje: '+mo.map(x=>(MOOD[x]||[x])[0].toLowerCase()).join(', ')+'.');
   if(en)shared.push(`Energia de hoje: ${en} de 5 (${enL(en)}).`);
+  if(es)shared.push(`Estresse de hoje: ${es} de 5 (${stL(es)}).`);
   if(sy.length)shared.push('Sintomas de hoje: '+sy.map(x=>(SYM[x]||[x])[0].toLowerCase()).join(', ')+'.');
-  const feel=mo.length||en?'Hoje ela informou: '+[...(mo.length?['se sentindo '+mo.map(x=>(MOOD[x]||[x])[0].toLowerCase()).join(', ')]:[]),...(en?['energia '+enL(en)+' ('+en+'/5)']:[])].join(' e ')+'.':has?'Ela não compartilhou como está se sentindo emocionalmente hoje.':'Ela ainda não compartilhou como está hoje. Em vez de imaginar, o melhor caminho é conversar com ela.';
+  const inf=[...(mo.length?['se sentindo '+mo.map(x=>(MOOD[x]||[x])[0].toLowerCase()).join(', ')]:[]),...(en?['energia '+enL(en)+' ('+en+'/5)']:[]),...(es?['estresse '+stL(es)+' ('+es+'/5)']:[])];
+  const feel=inf.length?'Hoje ela informou: '+(inf.length>2?inf.slice(0,-1).join('; ')+' e '+inf[inf.length-1]:inf.join(' e '))+'.':has?'Ela não compartilhou como está se sentindo emocionalmente hoje.':'Ela ainda não compartilhou como está hoje. Em vez de imaginar, o melhor caminho é conversar com ela.';
   const know=[];
   if(ab)know.push('Ficar meses sem menstruar pode gerar preocupação, e é natural ela querer entender o que está acontecendo. Só um profissional de saúde pode avaliar. Seu papel não é descobrir a causa, e sim estar presente.');
   if(ab&&ab.concerned)know.push('Ela disse que está preocupada. Preocupação com a própria saúde pesa, mesmo quando as pessoas ao redor acham que “vai ficar tudo bem”.');
   if(tired)know.push('O cansaço pode ter muitos motivos (sono, rotina, saúde, emoções). Você não precisa saber o motivo para ajudar.');
+  if(tense)know.push('Estresse alto pode vir de trabalho, estudos, família, saúde ou do acúmulo de tudo. Deixe ela contar, se quiser.');
   if(mo.length)know.push('As emoções variam por muitos motivos, como rotina, preocupações, sono e acontecimentos do dia. Não presuma o motivo: pergunte.');
   if(sy.length)know.push('Sintomas físicos variam de pessoa para pessoa e de um dia para o outro. Não presuma a intensidade nem a gravidade, e não tente adivinhar a causa.');
   if(mens&&!ab)know.push('Cada pessoa vive a menstruação de um jeito: algumas quase não sentem diferença, outras precisam de mais cuidado. Só ela sabe como está.');
@@ -2358,6 +2365,7 @@ function pcare(v){
   if(ab&&ab.concerned)help.push('Escute sem minimizar a preocupação dela. Evite frases como “não é nada” ou “relaxa”.','Ofereça companhia para procurar atendimento médico, se ela quiser: ajudar a marcar a consulta ou ir junto.','Evite comentários que gerem medo ou pressão, como palpites sobre a causa, sobre gravidez ou sobre prazos.','Demonstre apoio e compreensão: deixe claro que ela não está sozinha.');
   else if(ab)help.push('Pergunte como ela se sente sobre isso e se gostaria de conversar, sem insistir.','Se ela quiser, ofereça ajuda para procurar atendimento de saúde.','Evite tentar descobrir a causa ou dar palpites: só um profissional pode avaliar.');
   if(tired)help.push('Ofereça ajuda com tarefas do dia a dia, sem esperar ela pedir.','Incentive momentos de descanso, sem pressionar.','Evite cobranças desnecessárias hoje.');
+  if(tense)help.push('Alivie o dia dela: resolva alguma pendência e evite cobranças.','Se ela quiser falar do que está preocupando, escute sem apressar nem minimizar.');
   if(sens||low||hard)help.push('Tenha paciência e escute com atenção, sem tentar resolver tudo.','Pergunte como ela gostaria de receber apoio: conversa, companhia, silêncio ou ajuda prática.');
   if(hard)help.push('Deixe assuntos pesados para um momento em que ela esteja disposta.');
   if(sy.length){help.push('Pergunte como ela está e o que ajuda, sem presumir intensidade ou gravidade, e sem tentar diagnosticar a causa.');
@@ -2368,23 +2376,24 @@ function pcare(v){
     if(sy.includes('backpain'))help.push('Ofereça uma massagem leve, apenas se ela quiser.');
     help.push('Se ela disser que algo está forte ou diferente do habitual, ofereça ajuda para procurar atendimento.')}
   if(mens&&!sy.length&&!ab)help.push('Pergunte com naturalidade se há algo que a deixaria mais confortável hoje.');
-  if(good&&!hard&&!low&&!sens&&!tired&&!ab)help.push('Se ela estiver bem-disposta, convide para algo de que ela goste, sem criar expectativa.');
+  if(good&&!hard&&!low&&!sens&&!tired&&!tense&&!ab)help.push('Se ela estiver bem-disposta, convide para algo de que ela goste, sem criar expectativa.');
   if(!help.length)help.push('Converse com ela: “Como você está hoje?” ou “Tem algo em que eu possa ajudar?”.','Escute com atenção e deixe ela dizer o que precisa, em vez de presumir.');
-  const small=(ab||low)?['Mande uma mensagem carinhosa perguntando como ela está, sem cobrar resposta.','Escreva uma cartinha para ela aqui no app 💌','Prepare algo de que ela gosta, sem ela pedir.']:tired?['Assuma uma tarefa da rotina hoje.','Prepare uma refeição ou um chá.','Ofereça um momento tranquilo, do jeito que ela preferir.']:sy.length?['Deixe água e algo para comer por perto.','Pergunte se ela quer companhia ou prefere ficar sozinha.']:good?['Convide-a para um programa a dois que ela goste.','Planeje uma pequena surpresa para hoje.']:['Faça um elogio sincero.','Pergunte como foi o dia dela e escute sem pressa.','Escreva uma cartinha para ela aqui no app 💌'];
+  const small=(ab||low)?['Mande uma mensagem carinhosa perguntando como ela está, sem cobrar resposta.','Escreva uma cartinha para ela aqui no app 💌','Prepare algo de que ela gosta, sem ela pedir.']:tired?['Assuma uma tarefa da rotina hoje.','Prepare uma refeição ou um chá.','Ofereça um momento tranquilo, do jeito que ela preferir.']:tense?['Proponha um momento calmo a dois, sem insistir.','Mande uma mensagem carinhosa, sem cobrar resposta.','Prepare um chá ou algo de que ela goste.']:sy.length?['Deixe água e algo para comer por perto.','Pergunte se ela quer companhia ou prefere ficar sozinha.']:good?['Convide-a para um programa a dois que ela goste.','Planeje uma pequena surpresa para hoje.']:['Faça um elogio sincero.','Pergunte como foi o dia dela e escute sem pressa.','Escreva uma cartinha para ela aqui no app 💌'];
   return{has,shared,feel,know,help:help.slice(0,14),small:[pk(small,6),...(small.length>1?[pk(small,7)]:[])].filter((x,i,a)=>a.indexOf(x)==i)}}
 function ePtn(){const i=EL.inc,o=other(),on=esc(o?o.name:'ela');
   if(!i)return `<div class="card eh" style="text-align:center"><div class="big">💞</div><h3 style="justify-content:center">Entenda seu amor ❤️</h3><p class="mu">Quando ${on} quiser compartilhar, o convite aparece aqui. Você verá apenas o que ela autorizar, e nunca o diário dela.</p>${EL.per.length?'':`<button class="btn s" onclick="eRoleReset()">Voltar</button>`}</div>`;
   if(i.status=='pending')return `<div class="card eh" style="text-align:center"><div class="big">💌</div><h3 style="justify-content:center">Convite de ${on}</h3><p class="mu">Ela quer compartilhar com você algumas informações para que você possa cuidar melhor dela. Você verá apenas o que ela autorizar e poderá sair quando quiser.</p><button class="btn" onclick="eRpc('cycle_accept',{},'Convite aceito ❤️')">Aceitar convite</button><button class="btn s" onclick="eRevoke()">Recusar</button></div>`;
   if(i.status=='accepted')return `<div class="card eh" style="text-align:center"><div class="big">⏳</div><h3 style="justify-content:center">Aguardando ${on}</h3><p class="mu">Você aceitou. Agora ela precisa confirmar o compartilhamento.</p><button class="btn s" onclick="eRevoke()">Cancelar</button></div>`;
   const v=EL.pv;if(!v||!v.active)return `<div class="empty big">💞<br>O compartilhamento foi encerrado.</div>`;
-  const P=v.perms||{},sh=[],mo=P.mood?(v.moods||[]):[],en=P.energy?v.energy:null,sy=(P.symptoms||[]).length?(v.symptoms||[]):[],ab=P.absence?v.absence:null,s=pcare({...v,moods:mo,energy:en,symptoms:sy,absence:ab,menstruating:P.general?v.menstruating:false});if(P.general)sh.push('informações gerais do ciclo');if(P.absence)sh.push('períodos prolongados sem menstruação');if(P.mood)sh.push('estado emocional');if(P.energy)sh.push('nível de energia');if((P.symptoms||[]).length)sh.push('sintomas selecionados');if(P.calendar)sh.push('calendário com fases e previsões');if(P.tips)sh.push('orientações de apoio');
+  const P=v.perms||{},sh=[],mo=P.mood?(v.moods||[]):[],en=P.energy?v.energy:null,es=P.stress?v.stress:null,sy=(P.symptoms||[]).length?(v.symptoms||[]):[],ab=P.absence?v.absence:null,s=pcare({...v,moods:mo,energy:en,stress:es,symptoms:sy,absence:ab,menstruating:P.general?v.menstruating:false});if(P.general)sh.push('informações gerais do ciclo');if(P.absence)sh.push('períodos prolongados sem menstruação');if(P.mood)sh.push('estado emocional');if(P.energy)sh.push('nível de energia');if(P.stress)sh.push('nível de estresse');if((P.symptoms||[]).length)sh.push('sintomas selecionados');if(P.calendar)sh.push('calendário com fases e previsões');if(P.tips)sh.push('orientações de apoio');
     const nm=esc(v.owner_name||'ela'),mens=P.general&&v.menstruating===true;
   const cd=(e,t,b,c)=>`<section class="pcd ${c||''}"><h3><i>${e}</i>${t}</h3>${b}</section>`,sl=k=>SYM[k]||['',String(k).replace(/^c:/,'')];
   let h=`<div class="ph"><svg class="hs" viewBox="0 0 120 50" aria-hidden="true"><g fill="#fff" opacity=".55"><path transform="translate(8 14) scale(1.4)" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/><path transform="translate(60 2) scale(1)" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/><path transform="translate(90 22) scale(.8)" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></g></svg><small>Hoje com ${nm}</small><h2>Como posso cuidar dela hoje? ❤️</h2><p>Aqui está só o que ela escolheu compartilhar com você.</p></div>`;
   h+='<div class="ptw"><div class="ptr"><div class="pgrid">';
   let st='';if(mens)st+='<span class="pchip rd">🩸 Menstruada hoje</span>';if(ab)st+=`<span class="pchip lc">🌙 ${pl(ab.months,'mês','meses')} sem menstruar</span>`;
   st+=mo.map(m=>`<span class="pchip">${(MOOD[m]||['','💭'])[1]} ${esc((MOOD[m]||[m])[0])}</span>`).join('')+sy.map(k=>`<span class="pchip sy">${sl(k)[0]?sl(k)[1]:'🩹'} ${esc(sl(k)[0]||sl(k)[1])}</span>`).join('');
-  h+=cd('💗','Como ela está hoje?',(st?`<div class="chs2">${st}</div>`:'')+(en?`<div class="en"><b>⚡ Energia: ${enL(en)}</b><div class="batt">${[1,2,3,4,5].map(i=>`<i class="${i<=en?'on':''}"></i>`).join('')}</div></div>`:'')+(!st&&!en?`<p class="mu" style="margin:0">${esc(s.feel)}</p>`:'')+(s.shared.length?`<details class="dt"><summary>Ver em texto</summary>${s.shared.map(x=>`<p>${esc(x)}</p>`).join('')}</details>`:''));
+  const bt=(c,t,n)=>`<div class="en${c}"><b>${t}</b><div class="batt">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div></div>`;
+  h+=cd('💗','Como ela está hoje?',(st?`<div class="chs2">${st}</div>`:'')+(P.energy?bt('',`⚡ Energia: ${en?enL(en):'ainda não marcada hoje'}`,en||0):'')+(P.stress?bt(' es',`🌬️ Estresse: ${es?stL(es):'ainda não marcado hoje'}`,es||0):'')+(!st&&!en&&!es?`<p class="mu" style="margin:${P.energy||P.stress?'12px':0} 0 0">${esc(s.feel)}</p>`:'')+(P.stress?'':'<p class="mu es0">🔒 Ela ainda não compartilha o nível de estresse. Se quiser, pode ativar em Compartilhar.</p>')+(s.shared.length?`<details class="dt"><summary>Ver em texto</summary>${s.shared.map(x=>`<p>${esc(x)}</p>`).join('')}</details>`:''));
   if(P.tips){const gi=['💐','☕','💌','🎶','🍫','🤗','🌙'];
     h+=cd('🔎','Entenda o momento dela',s.know.map(x=>`<div class="kn"><b>💡</b><span>${esc(x)}</span></div>`).join(''),'c2');
     h+=cd('🤝','Como posso ajudá-la?',`<p class="mu" style="margin:0 0 4px;font-size:13px">Toque para marcar o que você já fez.</p>`+s.help.map(x=>`<div class="ck" onclick="this.classList.toggle('done')"><span>${esc(x)}</span></div>`).join(''));
